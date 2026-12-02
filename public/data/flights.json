@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "Tue, Dec 01, 2026 at 06:08 AM MST",
-  "lastUpdatedAt": "2026-12-01T13:08:41.225390+00:00",
+  "lastUpdated": "Wed, Dec 02, 2026 at 06:07 AM MST",
+  "lastUpdatedAt": "2026-12-02T13:07:58.718938+00:00",
   "siteUrl": "https://flights.larrycorsini.com",
   "plannerUrl": "https://flights.larrycorsini.com",
   "intlTabs": [
@@ -51,7 +51,7 @@
   "deals": [
     {
       "region": "California Coast",
-      "price": 161
+      "price": 147
     },
     {
       "region": "DFW",
@@ -123,29 +123,6 @@
           "price": 199,
           "points": 15920,
           "earn": 995,
-          "outDate": "2027-01-27",
-          "retDate": "2027-01-30",
-          "outDateFmt": "Wed, Jan 27",
-          "retDateFmt": "Sat, Jan 30",
-          "dropPct": 0,
-          "priceDelta": 0,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 27, 02:24 PM",
-              "retArrFmt": "Sat, Jan 30, 02:03 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1BWVRIKMjAyNy0wMS0yNxoDREZXKgJBQTIENDk4MGoHCAESA1BWVXIHCAESA0RGVxpAEgoyMDI3LTAxLTMwIiAKA0RGVxIKMjAyNy0wMS0zMBoDUFZVKgJBQTIENjMyMWoHCAESA0RGV3IHCAESA1BWVUABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20DFW%20on%202027-01-27%20through%202027-01-30"
-            }
-          ]
-        },
-        {
-          "origin": "PVU",
-          "destination": "DFW",
-          "airline": "American Airlines",
-          "price": 199,
-          "points": 15920,
-          "earn": 995,
           "outDate": "2027-02-03",
           "retDate": "2027-02-06",
           "outDateFmt": "Wed, Feb 03",
@@ -169,29 +146,6 @@
           "price": 315,
           "points": 25200,
           "earn": 1575,
-          "outDate": "2027-01-06",
-          "retDate": "2027-01-09",
-          "outDateFmt": "Wed, Jan 06",
-          "retDateFmt": "Sat, Jan 09",
-          "dropPct": 0,
-          "priceDelta": -116,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 06, 01:40 PM",
-              "retArrFmt": "Sat, Jan 09, 10:15 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDREZXKgJETDIEMjgxMWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTA5IiAKA0RGVxIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-06%20through%202027-01-09"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "DFW",
-          "airline": "Delta Air Lines",
-          "price": 315,
-          "points": 25200,
-          "earn": 1575,
           "outDate": "2027-02-03",
           "retDate": "2027-02-06",
           "outDateFmt": "Wed, Feb 03",
@@ -205,6 +159,29 @@
               "retArrFmt": "Sat, Feb 06, 10:15 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTAzIiAKA1NMQxIKMjAyNy0wMi0wMxoDREZXKgJETDIEMjgxMWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAyLTA2IiAKA0RGVxIKMjAyNy0wMi0wNhoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-02-03%20through%202027-02-06"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "DFW",
+          "airline": "Delta Air Lines",
+          "price": 315,
+          "points": 25200,
+          "earn": 1575,
+          "outDate": "2027-02-10",
+          "retDate": "2027-02-13",
+          "outDateFmt": "Wed, Feb 10",
+          "retDateFmt": "Sat, Feb 13",
+          "dropPct": 0,
+          "priceDelta": -116,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Feb 10, 01:40 PM",
+              "retArrFmt": "Sat, Feb 13, 10:15 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDREZXKgJETDIEMjgxMWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAyLTEzIiAKA0RGVxIKMjAyNy0wMi0xMxoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-02-10%20through%202027-02-13"
             }
           ]
         },
@@ -238,6 +215,29 @@
           "price": 323,
           "points": 25840,
           "earn": 1615,
+          "outDate": "2027-01-27",
+          "retDate": "2027-01-30",
+          "outDateFmt": "Wed, Jan 27",
+          "retDateFmt": "Sat, Jan 30",
+          "dropPct": 0,
+          "priceDelta": -124,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Jan 27, 02:24 PM",
+              "retArrFmt": "Sat, Jan 30, 02:03 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1BWVRIKMjAyNy0wMS0yNxoDREZXKgJBQTIENDk4MGoHCAESA1BWVXIHCAESA0RGVxpAEgoyMDI3LTAxLTMwIiAKA0RGVxIKMjAyNy0wMS0zMBoDUFZVKgJBQTIENjMyMWoHCAESA0RGV3IHCAESA1BWVUABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20DFW%20on%202027-01-27%20through%202027-01-30"
+            }
+          ]
+        },
+        {
+          "origin": "PVU",
+          "destination": "DFW",
+          "airline": "American Airlines",
+          "price": 323,
+          "points": 25840,
+          "earn": 1615,
           "outDate": "2027-02-10",
           "retDate": "2027-02-13",
           "outDateFmt": "Wed, Feb 10",
@@ -251,41 +251,6 @@
               "retArrFmt": "Sat, Feb 13, 12:27 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1BWVRIKMjAyNy0wMi0xMBoDREZXKgJBQTIENDk4MGoHCAESA1BWVXIHCAESA0RGVxpAEgoyMDI3LTAyLTEzIiAKA0RGVxIKMjAyNy0wMi0xMxoDUFZVKgJBQTIENjIyMmoHCAESA0RGV3IHCAESA1BWVUABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20DFW%20on%202027-02-10%20through%202027-02-13"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "DFW",
-          "airline": "Delta Air Lines",
-          "price": 355,
-          "points": 28400,
-          "earn": 1775,
-          "outDate": "2027-01-07",
-          "retDate": "2027-01-10",
-          "outDateFmt": "Thu, Jan 07",
-          "retDateFmt": "Sun, Jan 10",
-          "dropPct": 0,
-          "priceDelta": -156,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 07, 07:45 AM",
-              "retArrFmt": "Sun, Jan 10, 10:15 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 07:45 AM",
-              "retArrFmt": "Sun, Jan 10, 02:30 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 10:00 AM",
-              "retArrFmt": "Sun, Jan 10, 10:15 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
             }
           ]
         },
@@ -306,20 +271,55 @@
           "times": [
             {
               "outDepFmt": "Thu, Jan 07, 08:15 AM",
-              "retArrFmt": "Sun, Jan 10, 10:38 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJBQTIEMjE3OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 08:15 AM",
               "retArrFmt": "Sun, Jan 10, 01:49 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
             },
             {
-              "outDepFmt": "Thu, Jan 07, 06:00 AM",
+              "outDepFmt": "Thu, Jan 07, 08:15 AM",
               "retArrFmt": "Sun, Jan 10, 10:38 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJBQTIEMjE5NWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJBQTIEMjE3OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJBQTIEMjE3OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
+            },
+            {
+              "outDepFmt": "Thu, Jan 07, 06:00 AM",
+              "retArrFmt": "Sun, Jan 10, 01:49 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJBQTIEMjE5NWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "DFW",
+          "airline": "Delta Air Lines",
+          "price": 355,
+          "points": 28400,
+          "earn": 1775,
+          "outDate": "2027-01-07",
+          "retDate": "2027-01-10",
+          "outDateFmt": "Thu, Jan 07",
+          "retDateFmt": "Sun, Jan 10",
+          "dropPct": 0,
+          "priceDelta": -156,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Jan 07, 10:00 AM",
+              "retArrFmt": "Sun, Jan 10, 10:15 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
+            },
+            {
+              "outDepFmt": "Thu, Jan 07, 10:00 AM",
+              "retArrFmt": "Sun, Jan 10, 02:30 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
+            },
+            {
+              "outDepFmt": "Thu, Jan 07, 07:45 AM",
+              "retArrFmt": "Sun, Jan 10, 10:15 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTEwIiAKA0RGVxIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-07%20through%202027-01-10"
             }
           ]
@@ -385,41 +385,6 @@
         {
           "origin": "SLC",
           "destination": "DFW",
-          "airline": "Delta Air Lines",
-          "price": 355,
-          "points": 28400,
-          "earn": 1775,
-          "outDate": "2027-01-21",
-          "retDate": "2027-01-24",
-          "outDateFmt": "Thu, Jan 21",
-          "retDateFmt": "Sun, Jan 24",
-          "dropPct": 0,
-          "priceDelta": -156,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 21, 07:45 AM",
-              "retArrFmt": "Sun, Jan 24, 02:30 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 07:45 AM",
-              "retArrFmt": "Sun, Jan 24, 10:15 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 10:00 AM",
-              "retArrFmt": "Sun, Jan 24, 02:30 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "DFW",
           "airline": "American Airlines",
           "price": 355,
           "points": 28400,
@@ -448,6 +413,41 @@
               "outDepFmt": "Thu, Jan 21, 06:00 AM",
               "retArrFmt": "Sun, Jan 24, 01:49 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJBQTIEMjE5NWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "DFW",
+          "airline": "Delta Air Lines",
+          "price": 355,
+          "points": 28400,
+          "earn": 1775,
+          "outDate": "2027-01-21",
+          "retDate": "2027-01-24",
+          "outDateFmt": "Thu, Jan 21",
+          "retDateFmt": "Sun, Jan 24",
+          "dropPct": 0,
+          "priceDelta": -156,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Jan 21, 10:00 AM",
+              "retArrFmt": "Sun, Jan 24, 02:30 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
+            },
+            {
+              "outDepFmt": "Thu, Jan 21, 10:00 AM",
+              "retArrFmt": "Sun, Jan 24, 10:15 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjgwMGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTI5MWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
+            },
+            {
+              "outDepFmt": "Thu, Jan 21, 07:45 AM",
+              "retArrFmt": "Sun, Jan 24, 02:30 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDREZXKgJETDIEMjc5OGoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTI0IiAKA0RGVxIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMjc5OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-21%20through%202027-01-24"
             }
           ]
@@ -498,20 +498,20 @@
           "times": [
             {
               "outDepFmt": "Thu, Jan 28, 08:15 AM",
-              "retArrFmt": "Sun, Jan 31, 01:56 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTMxIiAKA0RGVxIKMjAyNy0wMS0zMRoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-28%20through%202027-01-31"
-            },
-            {
-              "outDepFmt": "Thu, Jan 28, 08:15 AM",
               "retArrFmt": "Sun, Jan 31, 10:38 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTMxIiAKA0RGVxIKMjAyNy0wMS0zMRoDU0xDKgJBQTIEMjE3OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-28%20through%202027-01-31"
             },
             {
-              "outDepFmt": "Thu, Jan 28, 06:00 AM",
+              "outDepFmt": "Thu, Jan 28, 08:15 AM",
               "retArrFmt": "Sun, Jan 31, 01:56 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDREZXKgJBQTIEMjE5NWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTMxIiAKA0RGVxIKMjAyNy0wMS0zMRoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDREZXKgJBQTIEMjA2NmoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTMxIiAKA0RGVxIKMjAyNy0wMS0zMRoDU0xDKgJBQTIEMjg0NWoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-28%20through%202027-01-31"
+            },
+            {
+              "outDepFmt": "Thu, Jan 28, 06:00 AM",
+              "retArrFmt": "Sun, Jan 31, 10:38 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDREZXKgJBQTIEMjE5NWoHCAESA1NMQ3IHCAESA0RGVxpAEgoyMDI3LTAxLTMxIiAKA0RGVxIKMjAyNy0wMS0zMRoDU0xDKgJBQTIEMjE3OGoHCAESA0RGV3IHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20DFW%20on%202027-01-28%20through%202027-01-31"
             }
           ]
@@ -539,7 +539,7 @@
           "retDate": "2027-01-09",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sat, Jan 09",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -574,7 +574,7 @@
           "retDate": "2027-01-09",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sat, Jan 09",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -588,12 +588,6 @@
               "outDepFmt": "Wed, Jan 06, 02:29 PM",
               "retArrFmt": "Sat, Jan 09, 10:12 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA2Ih8KA1NMQxIKMjAyNy0wMS0wNhoDU0VBKgJBUzIDNzMzagcIARIDU0xDcgcIARIDU0VBGkASCjIwMjctMDEtMDkiIAoDU0VBEgoyMDI3LTAxLTA5GgNTTEMqAkFTMgQyMDA5agcIARIDU0VBcgcIARIDU0xDQAFAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SEA%20on%202027-01-06%20through%202027-01-09"
-            },
-            {
-              "outDepFmt": "Wed, Jan 06, 06:51 PM",
-              "retArrFmt": "Sat, Jan 09, 01:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA2Ih8KA1NMQxIKMjAyNy0wMS0wNhoDU0VBKgJBUzIDNjY1agcIARIDU0xDcgcIARIDU0VBGj8SCjIwMjctMDEtMDkiHwoDU0VBEgoyMDI3LTAxLTA5GgNTTEMqAkFTMgM3MzNqBwgBEgNTRUFyBwgBEgNTTENAAUABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SEA%20on%202027-01-06%20through%202027-01-09"
             }
           ]
@@ -609,7 +603,7 @@
           "retDate": "2027-01-16",
           "outDateFmt": "Wed, Jan 13",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -644,7 +638,7 @@
           "retDate": "2027-01-16",
           "outDateFmt": "Wed, Jan 13",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -673,7 +667,7 @@
           "retDate": "2027-01-23",
           "outDateFmt": "Wed, Jan 20",
           "retDateFmt": "Sat, Jan 23",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -708,7 +702,7 @@
           "retDate": "2027-01-30",
           "outDateFmt": "Wed, Jan 27",
           "retDateFmt": "Sat, Jan 30",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -743,7 +737,7 @@
           "retDate": "2027-02-06",
           "outDateFmt": "Wed, Feb 03",
           "retDateFmt": "Sat, Feb 06",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -778,7 +772,7 @@
           "retDate": "2027-02-13",
           "outDateFmt": "Wed, Feb 10",
           "retDateFmt": "Sat, Feb 13",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -813,7 +807,7 @@
           "retDate": "2027-02-13",
           "outDateFmt": "Wed, Feb 10",
           "retDateFmt": "Sat, Feb 13",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -842,7 +836,7 @@
           "retDate": "2027-01-09",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Sat, Jan 09",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -877,7 +871,7 @@
           "retDate": "2027-01-16",
           "outDateFmt": "Thu, Jan 14",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -912,7 +906,7 @@
           "retDate": "2027-01-23",
           "outDateFmt": "Thu, Jan 21",
           "retDateFmt": "Sat, Jan 23",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -947,7 +941,7 @@
           "retDate": "2027-01-30",
           "outDateFmt": "Thu, Jan 28",
           "retDateFmt": "Sat, Jan 30",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -982,7 +976,7 @@
           "retDate": "2027-02-06",
           "outDateFmt": "Thu, Feb 04",
           "retDateFmt": "Sat, Feb 06",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -1017,7 +1011,7 @@
           "retDate": "2027-02-13",
           "outDateFmt": "Thu, Feb 11",
           "retDateFmt": "Sat, Feb 13",
-          "dropPct": 25,
+          "dropPct": 23,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
@@ -1056,6 +1050,29 @@
         {
           "origin": "SLC",
           "destination": "SAN",
+          "airline": "Southwest Airlines",
+          "price": 147,
+          "points": 11760,
+          "earn": 735,
+          "outDate": "2027-02-04",
+          "retDate": "2027-02-07",
+          "outDateFmt": "Thu, Feb 04",
+          "retDateFmt": "Sun, Feb 07",
+          "dropPct": 24,
+          "priceDelta": 14,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Feb 04, 10:00 AM",
+              "retArrFmt": "Sun, Feb 07, 11:10 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTA0IiAKA1NMQxIKMjAyNy0wMi0wNBoDU0FOKgJXTjIEMzE4MWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTA3IiAKA1NBThIKMjAyNy0wMi0wNxoDU0xDKgJXTjIEMzYxMmoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-04%20through%202027-02-07"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAN",
           "airline": "Delta Air Lines",
           "price": 161,
           "points": 12880,
@@ -1064,20 +1081,26 @@
           "retDate": "2027-01-09",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sat, Jan 09",
-          "dropPct": 18,
-          "priceDelta": 36,
+          "dropPct": 17,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Jan 06, 10:55 PM",
+              "outDepFmt": "Wed, Jan 06, 03:06 PM",
               "retArrFmt": "Sat, Jan 09, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTA5IiAKA1NBThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDU0FOKgJETDIEMTIxMGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTA5IiAKA1NBThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-06%20through%202027-01-09"
+            },
+            {
+              "outDepFmt": "Wed, Jan 06, 03:06 PM",
+              "retArrFmt": "Sat, Jan 09, 12:54 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDU0FOKgJETDIEMTIxMGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTA5IiAKA1NBThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-06%20through%202027-01-09"
             },
             {
               "outDepFmt": "Wed, Jan 06, 10:55 PM",
-              "retArrFmt": "Sat, Jan 09, 12:54 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTA5IiAKA1NBThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "retArrFmt": "Sat, Jan 09, 09:25 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTA5IiAKA1NBThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-06%20through%202027-01-09"
             }
           ]
@@ -1093,20 +1116,14 @@
           "retDate": "2027-01-16",
           "outDateFmt": "Wed, Jan 13",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 18,
-          "priceDelta": 36,
+          "dropPct": 17,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
               "outDepFmt": "Wed, Jan 13, 10:55 PM",
               "retArrFmt": "Sat, Jan 16, 09:25 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTE2IiAKA1NBThIKMjAyNy0wMS0xNhoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-13%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 13, 10:55 PM",
-              "retArrFmt": "Sat, Jan 16, 11:17 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTE2IiAKA1NBThIKMjAyNy0wMS0xNhoDU0xDKgJBUzIEMzA0NGoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-13%20through%202027-01-16"
             },
             {
@@ -1128,8 +1145,8 @@
           "retDate": "2027-01-23",
           "outDateFmt": "Wed, Jan 20",
           "retDateFmt": "Sat, Jan 23",
-          "dropPct": 18,
-          "priceDelta": 36,
+          "dropPct": 17,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -1142,12 +1159,6 @@
               "outDepFmt": "Wed, Jan 20, 03:06 PM",
               "retArrFmt": "Sat, Jan 23, 12:54 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIwIiAKA1NMQxIKMjAyNy0wMS0yMBoDU0FOKgJETDIEMTIxMGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTIzIiAKA1NBThIKMjAyNy0wMS0yMxoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-20%20through%202027-01-23"
-            },
-            {
-              "outDepFmt": "Wed, Jan 20, 05:10 PM",
-              "retArrFmt": "Sat, Jan 23, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIwIiAKA1NMQxIKMjAyNy0wMS0yMBoDU0FOKgJETDIEMTI1MmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTIzIiAKA1NBThIKMjAyNy0wMS0yMxoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-20%20through%202027-01-23"
             }
           ]
@@ -1163,8 +1174,8 @@
           "retDate": "2027-01-30",
           "outDateFmt": "Wed, Jan 27",
           "retDateFmt": "Sat, Jan 30",
-          "dropPct": 18,
-          "priceDelta": 36,
+          "dropPct": 17,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -1192,8 +1203,8 @@
           "retDate": "2027-02-06",
           "outDateFmt": "Wed, Feb 03",
           "retDateFmt": "Sat, Feb 06",
-          "dropPct": 18,
-          "priceDelta": 36,
+          "dropPct": 17,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -1221,8 +1232,8 @@
           "retDate": "2027-01-31",
           "outDateFmt": "Thu, Jan 28",
           "retDateFmt": "Sun, Jan 31",
-          "dropPct": 13,
-          "priceDelta": 25,
+          "dropPct": 11,
+          "priceDelta": -11,
           "weekendEscape": true,
           "times": [
             {
@@ -1230,41 +1241,6 @@
               "retArrFmt": "Sun, Jan 31, 11:10 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA1NMQxIKMjAyNy0wMS0yOBoDU0FOKgJXTjIEMzYyOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMxIiAKA1NBThIKMjAyNy0wMS0zMRoDU0xDKgJXTjIEMzYxMmoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-28%20through%202027-01-31"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAN",
-          "airline": "Southwest Airlines",
-          "price": 173,
-          "points": 13840,
-          "earn": 865,
-          "outDate": "2027-01-21",
-          "retDate": "2027-01-24",
-          "outDateFmt": "Thu, Jan 21",
-          "retDateFmt": "Sun, Jan 24",
-          "dropPct": 12,
-          "priceDelta": 24,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 21, 09:00 AM",
-              "retArrFmt": "Sun, Jan 24, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJXTjIEMzYyOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 09:00 AM",
-              "retArrFmt": "Sun, Jan 24, 01:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJXTjIEMzYyOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 09:00 AM",
-              "retArrFmt": "Sun, Jan 24, 11:28 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJXTjIEMzYyOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJBUzIEMzExOGoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
             }
           ]
         },
@@ -1279,8 +1255,8 @@
           "retDate": "2027-01-31",
           "outDateFmt": "Thu, Jan 28",
           "retDateFmt": "Sun, Jan 31",
-          "dropPct": 6,
-          "priceDelta": 11,
+          "dropPct": 4,
+          "priceDelta": -25,
           "weekendEscape": true,
           "times": [
             {
@@ -1302,22 +1278,10 @@
           "retDate": "2027-01-24",
           "outDateFmt": "Thu, Jan 21",
           "retDateFmt": "Sun, Jan 24",
-          "dropPct": 6,
-          "priceDelta": 11,
+          "dropPct": 4,
+          "priceDelta": -25,
           "weekendEscape": true,
           "times": [
-            {
-              "outDepFmt": "Thu, Jan 21, 08:45 AM",
-              "retArrFmt": "Sun, Jan 24, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJBUzIEMzAxOGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 08:45 AM",
-              "retArrFmt": "Sun, Jan 24, 01:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJBUzIEMzAxOGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
             {
               "outDepFmt": "Thu, Jan 21, 08:45 AM",
               "retArrFmt": "Sun, Jan 24, 11:28 AM",
@@ -1329,58 +1293,23 @@
         {
           "origin": "SLC",
           "destination": "SAN",
-          "airline": "Delta Air Lines",
-          "price": 187,
-          "points": 14960,
-          "earn": 935,
-          "outDate": "2027-01-21",
-          "retDate": "2027-01-24",
-          "outDateFmt": "Thu, Jan 21",
-          "retDateFmt": "Sun, Jan 24",
-          "dropPct": 5,
-          "priceDelta": 10,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 21, 07:45 AM",
-              "retArrFmt": "Sun, Jan 24, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJETDIEMTE3N2oHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 07:45 AM",
-              "retArrFmt": "Sun, Jan 24, 01:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJETDIEMTE3N2oHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            },
-            {
-              "outDepFmt": "Thu, Jan 21, 07:45 AM",
-              "retArrFmt": "Sun, Jan 24, 11:28 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTIxIiAKA1NMQxIKMjAyNy0wMS0yMRoDU0FOKgJETDIEMTE3N2oHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTI0IiAKA1NBThIKMjAyNy0wMS0yNBoDU0xDKgJBUzIEMzExOGoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-21%20through%202027-01-24"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAN",
           "airline": "Alaska Airlines",
           "price": 195,
           "points": 15600,
           "earn": 975,
-          "outDate": "2027-02-10",
-          "retDate": "2027-02-13",
-          "outDateFmt": "Wed, Feb 10",
-          "retDateFmt": "Sat, Feb 13",
-          "dropPct": 1,
-          "priceDelta": 2,
+          "outDate": "2027-01-27",
+          "retDate": "2027-01-30",
+          "outDateFmt": "Wed, Jan 27",
+          "retDateFmt": "Sat, Jan 30",
+          "dropPct": 0,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Feb 10, 12:05 PM",
-              "retArrFmt": "Sat, Feb 13, 11:24 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDU0FOKgJBUzIEMzExOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTEzIiAKA1NBThIKMjAyNy0wMi0xMxoDU0xDKgJBUzIEMzAxOWoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-10%20through%202027-02-13"
+              "outDepFmt": "Wed, Jan 27, 12:05 PM",
+              "retArrFmt": "Sat, Jan 30, 11:17 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1NMQxIKMjAyNy0wMS0yNxoDU0FOKgJBUzIEMzExOWoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMwIiAKA1NBThIKMjAyNy0wMS0zMBoDU0xDKgJBUzIEMzA0NGoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-27%20through%202027-01-30"
             }
           ]
         },
@@ -1395,8 +1324,8 @@
           "retDate": "2027-02-07",
           "outDateFmt": "Thu, Feb 04",
           "retDateFmt": "Sun, Feb 07",
-          "dropPct": 1,
-          "priceDelta": 2,
+          "dropPct": 0,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -1410,41 +1339,6 @@
               "retArrFmt": "Sun, Feb 07, 09:25 AM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTA0IiAKA1NMQxIKMjAyNy0wMi0wNBoDU0FOKgJETDIEMTI5NmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTA3IiAKA1NBThIKMjAyNy0wMi0wNxoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-04%20through%202027-02-07"
-            },
-            {
-              "outDepFmt": "Thu, Feb 04, 07:45 AM",
-              "retArrFmt": "Sun, Feb 07, 01:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTA0IiAKA1NMQxIKMjAyNy0wMi0wNBoDU0FOKgJETDIEMTE3N2oHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTA3IiAKA1NBThIKMjAyNy0wMi0wNxoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-04%20through%202027-02-07"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAN",
-          "airline": "Delta Air Lines",
-          "price": 195,
-          "points": 15600,
-          "earn": 975,
-          "outDate": "2027-01-27",
-          "retDate": "2027-01-31",
-          "outDateFmt": "Wed, Jan 27",
-          "retDateFmt": "Sun, Jan 31",
-          "dropPct": 1,
-          "priceDelta": 2,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 27, 10:55 PM",
-              "retArrFmt": "Sun, Jan 31, 09:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1NMQxIKMjAyNy0wMS0yNxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMxIiAKA1NBThIKMjAyNy0wMS0zMRoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-27%20through%202027-01-31"
-            },
-            {
-              "outDepFmt": "Wed, Jan 27, 10:55 PM",
-              "retArrFmt": "Sun, Jan 31, 01:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1NMQxIKMjAyNy0wMS0yNxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMxIiAKA1NBThIKMjAyNy0wMS0zMRoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-27%20through%202027-01-31"
             }
           ]
         },
@@ -1459,8 +1353,8 @@
           "retDate": "2027-02-07",
           "outDateFmt": "Wed, Feb 03",
           "retDateFmt": "Sun, Feb 07",
-          "dropPct": 1,
-          "priceDelta": 2,
+          "dropPct": 0,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -1484,12 +1378,70 @@
           "price": 195,
           "points": 15600,
           "earn": 975,
+          "outDate": "2027-02-10",
+          "retDate": "2027-02-13",
+          "outDateFmt": "Wed, Feb 10",
+          "retDateFmt": "Sat, Feb 13",
+          "dropPct": 0,
+          "priceDelta": -34,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Feb 10, 03:06 PM",
+              "retArrFmt": "Sat, Feb 13, 09:21 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDU0FOKgJETDIEMTIxMGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTEzIiAKA1NBThIKMjAyNy0wMi0xMxoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-10%20through%202027-02-13"
+            },
+            {
+              "outDepFmt": "Wed, Feb 10, 03:06 PM",
+              "retArrFmt": "Sat, Feb 13, 12:50 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDU0FOKgJETDIEMTIxMGoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAyLTEzIiAKA1NBThIKMjAyNy0wMi0xMxoDU0xDKgJETDIEMzg5OGoHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-02-10%20through%202027-02-13"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAN",
+          "airline": "Delta Air Lines",
+          "price": 195,
+          "points": 15600,
+          "earn": 975,
+          "outDate": "2027-01-27",
+          "retDate": "2027-01-31",
+          "outDateFmt": "Wed, Jan 27",
+          "retDateFmt": "Sun, Jan 31",
+          "dropPct": 0,
+          "priceDelta": -34,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Jan 27, 10:55 PM",
+              "retArrFmt": "Sun, Jan 31, 01:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1NMQxIKMjAyNy0wMS0yNxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMxIiAKA1NBThIKMjAyNy0wMS0zMRoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-27%20through%202027-01-31"
+            },
+            {
+              "outDepFmt": "Wed, Jan 27, 10:55 PM",
+              "retArrFmt": "Sun, Jan 31, 09:25 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTI3IiAKA1NMQxIKMjAyNy0wMS0yNxoDU0FOKgJETDIEMTIwMmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTMxIiAKA1NBThIKMjAyNy0wMS0zMRoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-27%20through%202027-01-31"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAN",
+          "airline": "Delta Air Lines",
+          "price": 195,
+          "points": 15600,
+          "earn": 975,
           "outDate": "2027-01-07",
           "retDate": "2027-01-10",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Sun, Jan 10",
-          "dropPct": 1,
-          "priceDelta": 2,
+          "dropPct": 0,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -1503,50 +1455,27 @@
               "retArrFmt": "Sun, Jan 10, 01:05 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDU0FOKgJETDIEMTE3N2oHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTEwIiAKA1NBThIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTE3N2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-07%20through%202027-01-10"
+            },
+            {
+              "outDepFmt": "Thu, Jan 07, 11:26 AM",
+              "retArrFmt": "Sun, Jan 10, 09:25 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDU0FOKgJETDIEMTI5NmoHCAESA1NMQ3IHCAESA1NBThpAEgoyMDI3LTAxLTEwIiAKA1NBThIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTExN2oHCAESA1NBTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAN%20on%202027-01-07%20through%202027-01-10"
             }
           ]
         }
       ],
       "groupCount": 15,
       "best": {
-        "airline": "Delta Air Lines",
+        "airline": "Southwest Airlines",
         "destination": "SAN",
-        "price": 161,
-        "outDateFmt": "Wed, Jan 06",
-        "retDateFmt": "Sat, Jan 09"
+        "price": 147,
+        "outDateFmt": "Thu, Feb 04",
+        "retDateFmt": "Sun, Feb 07"
       }
     },
     "Georgia": {
       "groups": [
-        {
-          "origin": "SLC",
-          "destination": "ATL",
-          "airline": "American Airlines",
-          "price": 257,
-          "points": 20560,
-          "earn": 1285,
-          "outDate": "2027-01-06",
-          "retDate": "2027-01-09",
-          "outDateFmt": "Wed, Jan 06",
-          "retDateFmt": "Sat, Jan 09",
-          "dropPct": 7,
-          "priceDelta": 224,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 06, 01:33 PM",
-              "retArrFmt": "Sat, Jan 09, 10:38 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDUEhYKgJBQTIENjIyOSIgCgNQSFgSCjIwMjctMDEtMDYaA0FUTCoCQUEyBDIzOTFqBwgBEgNTTENyBwgBEgNBVEwaYhIKMjAyNy0wMS0wOSIgCgNBVEwSCjIwMjctMDEtMDkaA0RGVyoCQUEyBDI3NzAiIAoDREZXEgoyMDI3LTAxLTA5GgNTTEMqAkFBMgQyMTc4agcIARIDQVRMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-01-06%20through%202027-01-09"
-            },
-            {
-              "outDepFmt": "Wed, Jan 06, 01:33 PM",
-              "retArrFmt": "Sat, Jan 09, 01:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDUEhYKgJBQTIENjIyOSIgCgNQSFgSCjIwMjctMDEtMDYaA0FUTCoCQUEyBDIzOTFqBwgBEgNTTENyBwgBEgNBVEwaYhIKMjAyNy0wMS0wOSIgCgNBVEwSCjIwMjctMDEtMDkaA0NMVCoCQUEyBDI3NzgiIAoDQ0xUEgoyMDI3LTAxLTA5GgNTTEMqAkFBMgQyODc4agcIARIDQVRMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-01-06%20through%202027-01-09"
-            }
-          ]
-        },
         {
           "origin": "SLC",
           "destination": "ATL",
@@ -1559,13 +1488,13 @@
           "outDateFmt": "Wed, Feb 10",
           "retDateFmt": "Sat, Feb 13",
           "dropPct": 7,
-          "priceDelta": 224,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
               "outDepFmt": "Wed, Feb 10, 01:33 PM",
               "retArrFmt": "Sat, Feb 13, 12:12 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDUEhYKgJBQTIENjIyOSIgCgNQSFgSCjIwMjctMDItMTAaA0FUTCoCQUEyBDIzOTFqBwgBEgNTTENyBwgBEgNBVEwaYhIKMjAyNy0wMi0xMyIgCgNBVEwSCjIwMjctMDItMTMaA0NMVCoCQUEyBDUxMTgiIAoDQ0xUEgoyMDI3LTAyLTEzGgNTTEMqAkFBMgQyNjc2agcIARIDQVRMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTEwIiAKA1NMQxIKMjAyNy0wMi0xMBoDUEhYKgJBQTIENjIyOSIgCgNQSFgSCjIwMjctMDItMTAaA0FUTCoCQUEyBDIzOTFqBwgBEgNTTENyBwgBEgNBVEwaYhIKMjAyNy0wMi0xMyIgCgNBVEwSCjIwMjctMDItMTMaA0NMVCoCQUEyBDI0MzgiIAoDQ0xUEgoyMDI3LTAyLTEzGgNTTEMqAkFBMgQyNjc2agcIARIDQVRMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-02-10%20through%202027-02-13"
             },
             {
@@ -1589,41 +1518,12 @@
           "price": 285,
           "points": 22800,
           "earn": 1425,
-          "outDate": "2027-01-13",
-          "retDate": "2027-01-16",
-          "outDateFmt": "Wed, Jan 13",
-          "retDateFmt": "Sat, Jan 16",
-          "dropPct": 0,
-          "priceDelta": 196,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 13, 02:24 PM",
-              "retArrFmt": "Sat, Jan 16, 02:03 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1BWVRIKMjAyNy0wMS0xMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMTMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0xNiIgCgNBVEwSCjIwMjctMDEtMTYaA0RGVyoCQUEyBDE1NjciIAoDREZXEgoyMDI3LTAxLTE2GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-13%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 13, 02:24 PM",
-              "retArrFmt": "Sun, Jan 17, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1BWVRIKMjAyNy0wMS0xMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMTMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNiIgCgNBVEwSCjIwMjctMDEtMTYaA0RGVyoCQUEyBDEwNTEiHwoDREZXEgoyMDI3LTAxLTE3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-13%20through%202027-01-16"
-            }
-          ]
-        },
-        {
-          "origin": "PVU",
-          "destination": "ATL",
-          "airline": "American Airlines",
-          "price": 285,
-          "points": 22800,
-          "earn": 1425,
           "outDate": "2027-01-20",
           "retDate": "2027-01-23",
           "outDateFmt": "Wed, Jan 20",
           "retDateFmt": "Sat, Jan 23",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1652,7 +1552,7 @@
           "outDateFmt": "Thu, Jan 21",
           "retDateFmt": "Sun, Jan 24",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1675,7 +1575,7 @@
           "outDateFmt": "Wed, Jan 27",
           "retDateFmt": "Sat, Jan 30",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1704,7 +1604,7 @@
           "outDateFmt": "Thu, Jan 28",
           "retDateFmt": "Sun, Jan 31",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1727,7 +1627,7 @@
           "outDateFmt": "Wed, Feb 03",
           "retDateFmt": "Sat, Feb 06",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1751,12 +1651,41 @@
           "price": 285,
           "points": 22800,
           "earn": 1425,
+          "outDate": "2027-02-04",
+          "retDate": "2027-02-07",
+          "outDateFmt": "Thu, Feb 04",
+          "retDateFmt": "Sun, Feb 07",
+          "dropPct": 0,
+          "priceDelta": -28,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Sun, Feb 07, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDEwMDhqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAyLTA3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
+            },
+            {
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Mon, Feb 08, 01:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDEwMDhqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAyLTA4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
+            }
+          ]
+        },
+        {
+          "origin": "PVU",
+          "destination": "ATL",
+          "airline": "American Airlines",
+          "price": 285,
+          "points": 22800,
+          "earn": 1425,
           "outDate": "2027-01-13",
           "retDate": "2027-01-17",
           "outDateFmt": "Wed, Jan 13",
           "retDateFmt": "Sun, Jan 17",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1779,7 +1708,7 @@
           "outDateFmt": "Wed, Jan 20",
           "retDateFmt": "Sun, Jan 24",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1802,7 +1731,7 @@
           "outDateFmt": "Wed, Jan 27",
           "retDateFmt": "Sun, Jan 31",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1825,7 +1754,7 @@
           "outDateFmt": "Wed, Feb 03",
           "retDateFmt": "Sun, Feb 07",
           "dropPct": 0,
-          "priceDelta": 196,
+          "priceDelta": -28,
           "weekendEscape": true,
           "times": [
             {
@@ -1843,48 +1772,25 @@
           ]
         },
         {
-          "origin": "SLC",
+          "origin": "PVU",
           "destination": "ATL",
           "airline": "American Airlines",
-          "price": 286,
-          "points": 22880,
-          "earn": 1430,
-          "outDate": "2027-02-11",
-          "retDate": "2027-02-14",
-          "outDateFmt": "Thu, Feb 11",
-          "retDateFmt": "Sun, Feb 14",
+          "price": 316,
+          "points": 25280,
+          "earn": 1580,
+          "outDate": "2027-01-14",
+          "retDate": "2027-01-17",
+          "outDateFmt": "Thu, Jan 14",
+          "retDateFmt": "Sun, Jan 17",
           "dropPct": 0,
-          "priceDelta": 195,
+          "priceDelta": -59,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Thu, Feb 11, 05:31 AM",
-              "retArrFmt": "Sun, Feb 14, 10:25 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAyLTExIh8KA1NMQxIKMjAyNy0wMi0xMRoDT1JEKgJBQTIDNjg3IiAKA09SRBIKMjAyNy0wMi0xMRoDQVRMKgJBQTIEMzkzOGoHCAESA1NMQ3IHCAESA0FUTBpiEgoyMDI3LTAyLTE0IiAKA0FUTBIKMjAyNy0wMi0xNBoDREZXKgJBQTIEMjc3MCIgCgNERlcSCjIwMjctMDItMTQaA1NMQyoCQUEyBDIxNzhqBwgBEgNBVExyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-02-11%20through%202027-02-14"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "ATL",
-          "airline": "United Airlines",
-          "price": 286,
-          "points": 22880,
-          "earn": 1430,
-          "outDate": "2027-02-11",
-          "retDate": "2027-02-14",
-          "outDateFmt": "Thu, Feb 11",
-          "retDateFmt": "Sun, Feb 14",
-          "dropPct": 0,
-          "priceDelta": 195,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Feb 11, 08:58 AM",
-              "retArrFmt": "Sun, Feb 14, 12:06 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAyLTExIiAKA1NMQxIKMjAyNy0wMi0xMRoDT1JEKgJVQTIEMTYxMyIfCgNPUkQSCjIwMjctMDItMTEaA0FUTCoCVUEyAzM5NmoHCAESA1NMQ3IHCAESA0FUTBphEgoyMDI3LTAyLTE0Ih8KA0FUTBIKMjAyNy0wMi0xNBoDSUFIKgJVQTIDNTMyIiAKA0lBSBIKMjAyNy0wMi0xNBoDU0xDKgJVQTIEMjI0MmoHCAESA0FUTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-02-11%20through%202027-02-14"
+              "outDepFmt": "Thu, Jan 14, 07:00 AM",
+              "retArrFmt": "Sun, Jan 17, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTE0IiAKA1BWVRIKMjAyNy0wMS0xNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMTQaA0FUTCoCQUEyBDEwMDhqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTE3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-14%20through%202027-01-17"
             }
           ]
         },
@@ -1895,25 +1801,77 @@
           "price": 316,
           "points": 25280,
           "earn": 1580,
+          "outDate": "2027-02-04",
+          "retDate": "2027-02-07",
+          "outDateFmt": "Thu, Feb 04",
+          "retDateFmt": "Sun, Feb 07",
+          "dropPct": 0,
+          "priceDelta": -59,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Sun, Feb 07, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAyLTA3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
+            },
+            {
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Mon, Feb 08, 01:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAyLTA4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
+            }
+          ]
+        },
+        {
+          "origin": "PVU",
+          "destination": "ATL",
+          "airline": "American Airlines",
+          "price": 413,
+          "points": 33040,
+          "earn": 2065,
           "outDate": "2027-01-07",
           "retDate": "2027-01-10",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Sun, Jan 10",
           "dropPct": 0,
-          "priceDelta": 165,
+          "priceDelta": -156,
           "weekendEscape": true,
           "times": [
             {
               "outDepFmt": "Thu, Jan 07, 07:00 AM",
               "retArrFmt": "Sun, Jan 10, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA3IiAKA1BWVRIKMjAyNy0wMS0wNxoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMDcaA0FUTCoCQUEyBDEwMDhqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xMCIgCgNBVEwSCjIwMjctMDEtMTAaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTEwGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA3IiAKA1BWVRIKMjAyNy0wMS0wNxoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMDcaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xMCIgCgNBVEwSCjIwMjctMDEtMTAaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTEwGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-07%20through%202027-01-10"
             },
             {
               "outDepFmt": "Thu, Jan 07, 07:00 AM",
               "retArrFmt": "Mon, Jan 11, 01:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA3IiAKA1BWVRIKMjAyNy0wMS0wNxoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMDcaA0FUTCoCQUEyBDEwMDhqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0xMCIgCgNBVEwSCjIwMjctMDEtMTAaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAxLTExGgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA3IiAKA1BWVRIKMjAyNy0wMS0wNxoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMDcaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0xMCIgCgNBVEwSCjIwMjctMDEtMTAaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAxLTExGgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-07%20through%202027-01-10"
+            }
+          ]
+        },
+        {
+          "origin": "PVU",
+          "destination": "ATL",
+          "airline": "American Airlines",
+          "price": 413,
+          "points": 33040,
+          "earn": 2065,
+          "outDate": "2027-01-14",
+          "retDate": "2027-01-17",
+          "outDateFmt": "Thu, Jan 14",
+          "retDateFmt": "Sun, Jan 17",
+          "dropPct": 0,
+          "priceDelta": -156,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Thu, Jan 14, 07:00 AM",
+              "retArrFmt": "Sun, Jan 17, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTE0IiAKA1BWVRIKMjAyNy0wMS0xNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMTQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTE3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-14%20through%202027-01-17"
             }
           ]
         }
@@ -1923,8 +1881,8 @@
         "airline": "American Airlines",
         "destination": "ATL",
         "price": 257,
-        "outDateFmt": "Wed, Jan 06",
-        "retDateFmt": "Sat, Jan 09"
+        "outDateFmt": "Wed, Feb 10",
+        "retDateFmt": "Sat, Feb 13"
       }
     },
     "Cancun": {
@@ -1940,8 +1898,8 @@
           "retDate": "2027-01-14",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Thu, Jan 14",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -1958,8 +1916,8 @@
             },
             {
               "outDepFmt": "Thu, Jan 07, 08:04 AM",
-              "retArrFmt": "Fri, Jan 15, 10:33 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTE0Ih8KA0NVThIKMjAyNy0wMS0xNBoDTEFYKgJETDIDNjE0IiAKA0xBWBIKMjAyNy0wMS0xNRoDU0xDKgJETDIEMjkwNmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "retArrFmt": "Thu, Jan 14, 05:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTE0IiAKA0NVThIKMjAyNy0wMS0xNBoDQVRMKgJETDIEMjAxMyIfCgNBVEwSCjIwMjctMDEtMTQaA1NMQyoCREwyAzUyNmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-14"
             }
           ]
@@ -1975,8 +1933,8 @@
           "retDate": "2027-01-14",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Thu, Jan 14",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2000,12 +1958,82 @@
           "price": 568,
           "points": 45440,
           "earn": 2840,
+          "outDate": "2027-01-08",
+          "retDate": "2027-01-15",
+          "outDateFmt": "Fri, Jan 08",
+          "retDateFmt": "Fri, Jan 15",
+          "dropPct": 5,
+          "priceDelta": 0,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Fri, Jan 08, 08:04 AM",
+              "retArrFmt": "Fri, Jan 15, 08:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTE1Ih8KA0NVThIKMjAyNy0wMS0xNRoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            },
+            {
+              "outDepFmt": "Fri, Jan 08, 08:04 AM",
+              "retArrFmt": "Sat, Jan 16, 10:33 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTE1Ih8KA0NVThIKMjAyNy0wMS0xNRoDTEFYKgJETDIDNjE0IiAKA0xBWBIKMjAyNy0wMS0xNhoDU0xDKgJETDIEMjkwNmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            },
+            {
+              "outDepFmt": "Fri, Jan 08, 08:04 AM",
+              "retArrFmt": "Fri, Jan 15, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTE1IiAKA0NVThIKMjAyNy0wMS0xNRoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "CUN",
+          "airline": "AeroMexico",
+          "price": 568,
+          "points": 45440,
+          "earn": 2840,
+          "outDate": "2027-01-08",
+          "retDate": "2027-01-15",
+          "outDateFmt": "Fri, Jan 08",
+          "retDateFmt": "Fri, Jan 15",
+          "dropPct": 5,
+          "priceDelta": 0,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Fri, Jan 08, 03:15 PM",
+              "retArrFmt": "Fri, Jan 15, 08:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTA4Ih8KA1NMQxIKMjAyNy0wMS0wOBoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wORoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMTUiHwoDQ1VOEgoyMDI3LTAxLTE1GgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            },
+            {
+              "outDepFmt": "Fri, Jan 08, 03:15 PM",
+              "retArrFmt": "Sat, Jan 16, 10:33 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTA4Ih8KA1NMQxIKMjAyNy0wMS0wOBoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wORoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGmESCjIwMjctMDEtMTUiHwoDQ1VOEgoyMDI3LTAxLTE1GgNMQVgqAkRMMgM2MTQiIAoDTEFYEgoyMDI3LTAxLTE2GgNTTEMqAkRMMgQyOTA2agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            },
+            {
+              "outDepFmt": "Fri, Jan 08, 03:15 PM",
+              "retArrFmt": "Fri, Jan 15, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTA4Ih8KA1NMQxIKMjAyNy0wMS0wOBoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wORoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMTUiIAoDQ1VOEgoyMDI3LTAxLTE1GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-08%20through%202027-01-15"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "CUN",
+          "airline": "Delta Air Lines",
+          "price": 568,
+          "points": 45440,
+          "earn": 2840,
           "outDate": "2027-01-09",
           "retDate": "2027-01-16",
           "outDateFmt": "Sat, Jan 09",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2039,8 +2067,8 @@
           "retDate": "2027-01-17",
           "outDateFmt": "Sun, Jan 10",
           "retDateFmt": "Sun, Jan 17",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2051,43 +2079,14 @@
             },
             {
               "outDepFmt": "Sun, Jan 10, 08:04 AM",
-              "retArrFmt": "Sun, Jan 17, 04:08 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTEwIiAKA1NMQxIKMjAyNy0wMS0xMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpgEgoyMDI3LTAxLTE3Ih8KA0NVThIKMjAyNy0wMS0xNxoDQVRMKgJETDIDNjA5Ih8KA0FUTBIKMjAyNy0wMS0xNxoDU0xDKgJETDIDNDIzagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Sun, Jan 17, 05:32 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTEwIiAKA1NMQxIKMjAyNy0wMS0xMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpgEgoyMDI3LTAxLTE3Ih8KA0NVThIKMjAyNy0wMS0xNxoDQVRMKgJETDIDNjA5Ih8KA0FUTBIKMjAyNy0wMS0xNxoDU0xDKgJETDIDNTI2agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-10%20through%202027-01-17"
             },
             {
               "outDepFmt": "Sun, Jan 10, 08:04 AM",
               "retArrFmt": "Sun, Jan 17, 07:10 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTEwIiAKA1NMQxIKMjAyNy0wMS0xMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTE3IiAKA0NVThIKMjAyNy0wMS0xNxoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-10%20through%202027-01-17"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "CUN",
-          "airline": "AeroMexico",
-          "price": 568,
-          "points": 45440,
-          "earn": 2840,
-          "outDate": "2027-01-10",
-          "retDate": "2027-01-17",
-          "outDateFmt": "Sun, Jan 10",
-          "retDateFmt": "Sun, Jan 17",
-          "dropPct": 6,
-          "priceDelta": 2,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Sun, Jan 10, 03:15 PM",
-              "retArrFmt": "Sun, Jan 17, 08:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTEwIh8KA1NMQxIKMjAyNy0wMS0xMBoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0xMBoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMTciHwoDQ1VOEgoyMDI3LTAxLTE3GgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-10%20through%202027-01-17"
-            },
-            {
-              "outDepFmt": "Sun, Jan 10, 03:15 PM",
-              "retArrFmt": "Sun, Jan 17, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTEwIh8KA1NMQxIKMjAyNy0wMS0xMBoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0xMBoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMTciIAoDQ1VOEgoyMDI3LTAxLTE3GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-10%20through%202027-01-17"
             }
           ]
@@ -2103,26 +2102,26 @@
           "retDate": "2027-01-14",
           "outDateFmt": "Mon, Jan 04",
           "retDateFmt": "Thu, Jan 14",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Mon, Jan 04, 09:36 AM",
+              "outDepFmt": "Mon, Jan 04, 08:04 AM",
               "retArrFmt": "Thu, Jan 14, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA0Ih8KA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIDNjQ5agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMTQiIAoDQ1VOEgoyMDI3LTAxLTE0GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA0IiAKA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTE0IiAKA0NVThIKMjAyNy0wMS0xNBoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-04%20through%202027-01-14"
             },
             {
-              "outDepFmt": "Mon, Jan 04, 09:36 AM",
+              "outDepFmt": "Mon, Jan 04, 08:04 AM",
               "retArrFmt": "Thu, Jan 14, 08:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA0Ih8KA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIDNjQ5agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMTQiHwoDQ1VOEgoyMDI3LTAxLTE0GgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA0IiAKA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTE0Ih8KA0NVThIKMjAyNy0wMS0xNBoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-04%20through%202027-01-14"
             },
             {
-              "outDepFmt": "Mon, Jan 04, 09:36 AM",
+              "outDepFmt": "Mon, Jan 04, 08:04 AM",
               "retArrFmt": "Fri, Jan 15, 10:33 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA0Ih8KA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIDNjQ5agcIARIDU0xDcgcIARIDQ1VOGmESCjIwMjctMDEtMTQiHwoDQ1VOEgoyMDI3LTAxLTE0GgNMQVgqAkRMMgM2MTQiIAoDTEFYEgoyMDI3LTAxLTE1GgNTTEMqAkRMMgQyOTA2agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAxLTA0IiAKA1NMQxIKMjAyNy0wMS0wNBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTE0Ih8KA0NVThIKMjAyNy0wMS0xNBoDTEFYKgJETDIDNjE0IiAKA0xBWBIKMjAyNy0wMS0xNRoDU0xDKgJETDIEMjkwNmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-04%20through%202027-01-14"
             }
           ]
@@ -2138,8 +2137,8 @@
           "retDate": "2027-01-16",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sat, Jan 16",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2173,8 +2172,8 @@
           "retDate": "2027-01-17",
           "outDateFmt": "Thu, Jan 07",
           "retDateFmt": "Sun, Jan 17",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2200,35 +2199,6 @@
         {
           "origin": "SLC",
           "destination": "CUN",
-          "airline": "AeroMexico",
-          "price": 568,
-          "points": 45440,
-          "earn": 2840,
-          "outDate": "2027-01-07",
-          "retDate": "2027-01-17",
-          "outDateFmt": "Thu, Jan 07",
-          "retDateFmt": "Sun, Jan 17",
-          "dropPct": 6,
-          "priceDelta": 2,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 07, 03:15 PM",
-              "retArrFmt": "Sun, Jan 17, 08:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wNxoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMTciHwoDQ1VOEgoyMDI3LTAxLTE3GgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-17"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 03:15 PM",
-              "retArrFmt": "Sun, Jan 17, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wNxoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMTciIAoDQ1VOEgoyMDI3LTAxLTE3GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-17"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "CUN",
           "airline": "Delta Air Lines",
           "price": 568,
           "points": 45440,
@@ -2237,8 +2207,8 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 6,
-          "priceDelta": 2,
+          "dropPct": 5,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2272,10 +2242,16 @@
           "retDate": "2027-01-07",
           "outDateFmt": "Thu, Dec 31",
           "retDateFmt": "Thu, Jan 07",
-          "dropPct": 6,
-          "priceDelta": 1,
+          "dropPct": 5,
+          "priceDelta": -1,
           "weekendEscape": true,
           "times": [
+            {
+              "outDepFmt": "Thu, Dec 31, 07:57 AM",
+              "retArrFmt": "Thu, Jan 07, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTA3IiAKA0NVThIKMjAyNy0wMS0wNxoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+            },
             {
               "outDepFmt": "Thu, Dec 31, 07:57 AM",
               "retArrFmt": "Fri, Jan 08, 08:41 AM",
@@ -2284,15 +2260,44 @@
             },
             {
               "outDepFmt": "Thu, Dec 31, 07:57 AM",
-              "retArrFmt": "Thu, Jan 07, 01:20 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpgEgoyMDI3LTAxLTA3Ih8KA0NVThIKMjAyNy0wMS0wNxoDTUVYKgJBTTIDNTA1Ih8KA01FWBIKMjAyNy0wMS0wNxoDU0xDKgJBTTIDNzkwagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Thu, Jan 07, 10:04 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpgEgoyMDI3LTAxLTA3Ih8KA0NVThIKMjAyNy0wMS0wNxoDTUlBKgJBTTIDNDI2Ih8KA01JQRIKMjAyNy0wMS0wNxoDU0xDKgJETDIDNjUyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "CUN",
+          "airline": "Delta Air Lines",
+          "price": 569,
+          "points": 45520,
+          "earn": 2845,
+          "outDate": "2026-12-29",
+          "retDate": "2027-01-08",
+          "outDateFmt": "Tue, Dec 29",
+          "retDateFmt": "Fri, Jan 08",
+          "dropPct": 5,
+          "priceDelta": -1,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Tue, Dec 29, 07:57 AM",
+              "retArrFmt": "Sat, Jan 09, 08:41 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTI5IiAKA1NMQxIKMjAyNi0xMi0yORoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTA4Ih8KA0NVThIKMjAyNy0wMS0wOBoDU0VBKgJETDIDNjA0IiAKA1NFQRIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTEyOGoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
             },
             {
-              "outDepFmt": "Thu, Dec 31, 07:57 AM",
-              "retArrFmt": "Thu, Jan 07, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTA3IiAKA0NVThIKMjAyNy0wMS0wNxoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+              "outDepFmt": "Tue, Dec 29, 07:57 AM",
+              "retArrFmt": "Fri, Jan 08, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTI5IiAKA1NMQxIKMjAyNi0xMi0yORoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTA4IiAKA0NVThIKMjAyNy0wMS0wOBoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
+            },
+            {
+              "outDepFmt": "Tue, Dec 29, 07:57 AM",
+              "retArrFmt": "Fri, Jan 08, 08:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTI5IiAKA1NMQxIKMjAyNi0xMi0yORoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTA4Ih8KA0NVThIKMjAyNy0wMS0wOBoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
             }
           ]
         },
@@ -2303,31 +2308,31 @@
           "price": 569,
           "points": 45520,
           "earn": 2845,
-          "outDate": "2026-12-31",
-          "retDate": "2027-01-07",
-          "outDateFmt": "Thu, Dec 31",
-          "retDateFmt": "Thu, Jan 07",
-          "dropPct": 6,
-          "priceDelta": 1,
+          "outDate": "2026-12-29",
+          "retDate": "2027-01-08",
+          "outDateFmt": "Tue, Dec 29",
+          "retDateFmt": "Fri, Jan 08",
+          "dropPct": 5,
+          "priceDelta": -1,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Thu, Jan 07, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMDciIAoDQ1VOEgoyMDI3LTAxLTA3GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+              "outDepFmt": "Tue, Dec 29, 03:20 PM",
+              "retArrFmt": "Sat, Jan 09, 08:41 AM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTI5Ih8KA1NMQxIKMjAyNi0xMi0yORoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNi0xMi0yORoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGmESCjIwMjctMDEtMDgiHwoDQ1VOEgoyMDI3LTAxLTA4GgNTRUEqAkRMMgM2MDQiIAoDU0VBEgoyMDI3LTAxLTA5GgNTTEMqAkRMMgQxMTI4agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
             },
             {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Fri, Jan 08, 08:41 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGmESCjIwMjctMDEtMDciHwoDQ1VOEgoyMDI3LTAxLTA3GgNTRUEqAkRMMgM2MDQiIAoDU0VBEgoyMDI3LTAxLTA4GgNTTEMqAkRMMgQxMTI4agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+              "outDepFmt": "Tue, Dec 29, 03:20 PM",
+              "retArrFmt": "Fri, Jan 08, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTI5Ih8KA1NMQxIKMjAyNi0xMi0yORoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNi0xMi0yORoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMDgiIAoDQ1VOEgoyMDI3LTAxLTA4GgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
             },
             {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Thu, Jan 07, 04:08 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGmASCjIwMjctMDEtMDciHwoDQ1VOEgoyMDI3LTAxLTA3GgNBVEwqAkRMMgM2MDkiHwoDQVRMEgoyMDI3LTAxLTA3GgNTTEMqAkRMMgM0MjNqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-07"
+              "outDepFmt": "Tue, Dec 29, 03:20 PM",
+              "retArrFmt": "Fri, Jan 08, 08:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTI5Ih8KA1NMQxIKMjAyNi0xMi0yORoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNi0xMi0yORoDQ1VOKgJBTTIDNTY0agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMDgiHwoDQ1VOEgoyMDI3LTAxLTA4GgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-29%20through%202027-01-08"
             }
           ]
         },
@@ -2342,8 +2347,8 @@
           "retDate": "2027-01-09",
           "outDateFmt": "Wed, Dec 30",
           "retDateFmt": "Sat, Jan 09",
-          "dropPct": 6,
-          "priceDelta": 1,
+          "dropPct": 5,
+          "priceDelta": -1,
           "weekendEscape": true,
           "times": [
             {
@@ -2354,14 +2359,14 @@
             },
             {
               "outDepFmt": "Wed, Dec 30, 07:57 AM",
-              "retArrFmt": "Sat, Jan 09, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMwIiAKA1NMQxIKMjAyNi0xMi0zMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTA5IiAKA0NVThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "retArrFmt": "Sat, Jan 09, 08:09 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMwIiAKA1NMQxIKMjAyNi0xMi0zMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpiEgoyMDI3LTAxLTA5IiAKA0NVThIKMjAyNy0wMS0wORoDQVVTKgJETDIEMjQ5OSIgCgNBVVMSCjIwMjctMDEtMDkaA1NMQyoCREwyBDI1ODFqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-30%20through%202027-01-09"
             },
             {
               "outDepFmt": "Wed, Dec 30, 07:57 AM",
-              "retArrFmt": "Sat, Jan 09, 08:34 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMwIiAKA1NMQxIKMjAyNi0xMi0zMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTA5Ih8KA0NVThIKMjAyNy0wMS0wORoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Sat, Jan 09, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMwIiAKA1NMQxIKMjAyNi0xMi0zMBoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTA5IiAKA0NVThIKMjAyNy0wMS0wORoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-30%20through%202027-01-09"
             }
           ]
@@ -2370,69 +2375,34 @@
           "origin": "SLC",
           "destination": "CUN",
           "airline": "Delta Air Lines",
-          "price": 569,
-          "points": 45520,
-          "earn": 2845,
-          "outDate": "2026-12-31",
-          "retDate": "2027-01-10",
-          "outDateFmt": "Thu, Dec 31",
-          "retDateFmt": "Sun, Jan 10",
-          "dropPct": 6,
-          "priceDelta": 1,
+          "price": 573,
+          "points": 45840,
+          "earn": 2865,
+          "outDate": "2027-01-07",
+          "retDate": "2027-01-14",
+          "outDateFmt": "Thu, Jan 07",
+          "retDateFmt": "Thu, Jan 14",
+          "dropPct": 4,
+          "priceDelta": -5,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Thu, Dec 31, 07:57 AM",
-              "retArrFmt": "Mon, Jan 11, 08:41 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThphEgoyMDI3LTAxLTEwIh8KA0NVThIKMjAyNy0wMS0xMBoDU0VBKgJETDIDNjA0IiAKA1NFQRIKMjAyNy0wMS0xMRoDU0xDKgJETDIEMTEyOGoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
+              "outDepFmt": "Thu, Jan 07, 11:25 PM",
+              "retArrFmt": "Thu, Jan 14, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDQVRMKgJETDIDOTEyIiAKA0FUTBIKMjAyNy0wMS0wOBoDQ1VOKgJETDIEMjAxNGoHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTE0IiAKA0NVThIKMjAyNy0wMS0xNBoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-14"
             },
             {
-              "outDepFmt": "Thu, Dec 31, 07:57 AM",
-              "retArrFmt": "Sun, Jan 10, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTEwIiAKA0NVThIKMjAyNy0wMS0xMBoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
+              "outDepFmt": "Thu, Jan 07, 11:25 PM",
+              "retArrFmt": "Thu, Jan 14, 08:33 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDQVRMKgJETDIDOTEyIiAKA0FUTBIKMjAyNy0wMS0wOBoDQ1VOKgJETDIEMjAxNGoHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTE0Ih8KA0NVThIKMjAyNy0wMS0xNBoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-14"
             },
             {
-              "outDepFmt": "Thu, Dec 31, 07:57 AM",
-              "retArrFmt": "Sun, Jan 10, 08:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI2LTEyLTMxIiAKA1NMQxIKMjAyNi0xMi0zMRoDQ1VOKgJETDIEMTkzM2oHCAESA1NMQ3IHCAESA0NVTho_EgoyMDI3LTAxLTEwIh8KA0NVThIKMjAyNy0wMS0xMBoDU0xDKgJETDIDNjQ3agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "CUN",
-          "airline": "AeroMexico",
-          "price": 569,
-          "points": 45520,
-          "earn": 2845,
-          "outDate": "2026-12-31",
-          "retDate": "2027-01-10",
-          "outDateFmt": "Thu, Dec 31",
-          "retDateFmt": "Sun, Jan 10",
-          "dropPct": 6,
-          "priceDelta": 1,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Mon, Jan 11, 08:41 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGmESCjIwMjctMDEtMTAiHwoDQ1VOEgoyMDI3LTAxLTEwGgNTRUEqAkRMMgM2MDQiIAoDU0VBEgoyMDI3LTAxLTExGgNTTEMqAkRMMgQxMTI4agcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
-            },
-            {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Sun, Jan 10, 07:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGkASCjIwMjctMDEtMTAiIAoDQ1VOEgoyMDI3LTAxLTEwGgNTTEMqAkRMMgQxOTMyagcIARIDQ1VOcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
-            },
-            {
-              "outDepFmt": "Thu, Dec 31, 03:20 PM",
-              "retArrFmt": "Sun, Jan 10, 08:33 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI2LTEyLTMxIh8KA1NMQxIKMjAyNi0xMi0zMRoDTUVYKgJBTTIDNzkxIh8KA01FWBIKMjAyNy0wMS0wMRoDQ1VOKgJBTTIDNTA4agcIARIDU0xDcgcIARIDQ1VOGj8SCjIwMjctMDEtMTAiHwoDQ1VOEgoyMDI3LTAxLTEwGgNTTEMqAkRMMgM2NDdqBwgBEgNDVU5yBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202026-12-31%20through%202027-01-10"
+              "outDepFmt": "Thu, Jan 07, 11:30 PM",
+              "retArrFmt": "Thu, Jan 14, 07:10 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3IiAKA1NMQxIKMjAyNy0wMS0wNxoDTUlBKgJETDIEMjA0MCIfCgNNSUESCjIwMjctMDEtMDgaA0NVTioCQU0yAzQyN2oHCAESA1NMQ3IHCAESA0NVThpAEgoyMDI3LTAxLTE0IiAKA0NVThIKMjAyNy0wMS0xNBoDU0xDKgJETDIEMTkzMmoHCAESA0NVTnIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20CUN%20on%202027-01-07%20through%202027-01-14"
             }
           ]
         }
@@ -2459,8 +2429,8 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 30,
-          "priceDelta": 1454,
+          "dropPct": 29,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2495,7 +2465,7 @@
           "outDateFmt": "Tue, Jan 12",
           "retDateFmt": "Fri, Jan 22",
           "dropPct": 29,
-          "priceDelta": 1450,
+          "priceDelta": -4,
           "weekendEscape": true,
           "times": [
             {
@@ -2530,7 +2500,7 @@
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
           "dropPct": 29,
-          "priceDelta": 1448,
+          "priceDelta": -6,
           "weekendEscape": true,
           "times": [
             {
@@ -2541,14 +2511,14 @@
             },
             {
               "outDepFmt": "Mon, Jan 11, 01:58 PM",
-              "retArrFmt": "Thu, Jan 21, 11:44 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTExIh8KA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMhoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmISCjIwMjctMDEtMjEiIAoDU0FMEgoyMDI3LTAxLTIxGgNERlcqAkFBMgQxMTA0IiAKA0RGVxIKMjAyNy0wMS0yMRoDU0xDKgJBQTIEMTY4M2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "retArrFmt": "Fri, Jan 22, 12:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTExIh8KA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMhoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmESCjIwMjctMDEtMjEiHwoDU0FMEgoyMDI3LTAxLTIxGgNNSUEqAkFBMgMzNTYiIAoDTUlBEgoyMDI3LTAxLTIyGgNTTEMqAkFBMgQzMjU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
             },
             {
               "outDepFmt": "Mon, Jan 11, 01:58 PM",
-              "retArrFmt": "Fri, Jan 22, 12:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTExIh8KA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMhoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmESCjIwMjctMDEtMjEiHwoDU0FMEgoyMDI3LTAxLTIxGgNNSUEqAkFBMgMzNTYiIAoDTUlBEgoyMDI3LTAxLTIyGgNTTEMqAkFBMgQzMjU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Thu, Jan 21, 11:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTExIh8KA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMhoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmISCjIwMjctMDEtMjEiIAoDU0FMEgoyMDI3LTAxLTIxGgNERlcqAkFBMgQxMTA0IiAKA0RGVxIKMjAyNy0wMS0yMRoDU0xDKgJBQTIEMTY4M2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
             }
           ]
@@ -2564,8 +2534,8 @@
           "retDate": "2027-01-22",
           "outDateFmt": "Tue, Jan 12",
           "retDateFmt": "Fri, Jan 22",
-          "dropPct": 28,
-          "priceDelta": 1436,
+          "dropPct": 27,
+          "priceDelta": -18,
           "weekendEscape": true,
           "times": [
             {
@@ -2600,7 +2570,7 @@
           "outDateFmt": "Tue, Jan 12",
           "retDateFmt": "Fri, Jan 22",
           "dropPct": 27,
-          "priceDelta": 1430,
+          "priceDelta": -24,
           "weekendEscape": true,
           "times": [
             {
@@ -2611,14 +2581,43 @@
             },
             {
               "outDepFmt": "Tue, Jan 12, 06:45 AM",
-              "retArrFmt": "Fri, Jan 22, 10:45 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMiIgCgNTQUwSCjIwMjctMDEtMjIaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIyGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Sat, Jan 23, 12:26 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMiIgCgNTQUwSCjIwMjctMDEtMjIaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTIzGgNTTEMqAlVBMgQzOTk2agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-22"
             },
             {
               "outDepFmt": "Tue, Jan 12, 06:45 AM",
-              "retArrFmt": "Fri, Jan 22, 01:23 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMiIgCgNTQUwSCjIwMjctMDEtMjIaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTIyGgNTTEMqAlVBMgQxODI4agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Fri, Jan 22, 10:45 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMiIgCgNTQUwSCjIwMjctMDEtMjIaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIyGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-22"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAL",
+          "airline": "American Airlines",
+          "price": 700,
+          "points": 56000,
+          "earn": 3500,
+          "outDate": "2027-01-12",
+          "retDate": "2027-01-22",
+          "outDateFmt": "Tue, Jan 12",
+          "retDateFmt": "Fri, Jan 22",
+          "dropPct": 27,
+          "priceDelta": -24,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Tue, Jan 12, 01:58 PM",
+              "retArrFmt": "Sat, Jan 23, 12:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTEyIh8KA1NMQxIKMjAyNy0wMS0xMhoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMxoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmESCjIwMjctMDEtMjIiHwoDU0FMEgoyMDI3LTAxLTIyGgNNSUEqAkFBMgMzNTYiIAoDTUlBEgoyMDI3LTAxLTIzGgNTTEMqAkFBMgQzMjU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-22"
+            },
+            {
+              "outDepFmt": "Tue, Jan 12, 01:58 PM",
+              "retArrFmt": "Fri, Jan 22, 11:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTAxLTEyIh8KA1NMQxIKMjAyNy0wMS0xMhoDTUlBKgJBQTIDNTA4Ih8KA01JQRIKMjAyNy0wMS0xMxoDU0FMKgJBQTIDMzM5agcIARIDU0xDcgcIARIDU0FMGmISCjIwMjctMDEtMjIiIAoDU0FMEgoyMDI3LTAxLTIyGgNERlcqAkFBMgQxMTA0IiAKA0RGVxIKMjAyNy0wMS0yMhoDU0xDKgJBQTIEMTY4M2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-22"
             }
           ]
@@ -2634,8 +2633,8 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 27,
-          "priceDelta": 1428,
+          "dropPct": 26,
+          "priceDelta": -26,
           "weekendEscape": true,
           "times": [
             {
@@ -2646,14 +2645,14 @@
             },
             {
               "outDepFmt": "Mon, Jan 11, 12:50 AM",
-              "retArrFmt": "Thu, Jan 21, 11:44 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTIxIiAKA1NBTBIKMjAyNy0wMS0yMRoDREZXKgJBQTIEMTEwNCIgCgNERlcSCjIwMjctMDEtMjEaA1NMQyoCQUEyBDE2ODNqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "retArrFmt": "Fri, Jan 22, 12:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBphEgoyMDI3LTAxLTIxIh8KA1NBTBIKMjAyNy0wMS0yMRoDTUlBKgJBQTIDMzU2IiAKA01JQRIKMjAyNy0wMS0yMhoDU0xDKgJBQTIEMzI1N2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
             },
             {
               "outDepFmt": "Mon, Jan 11, 12:50 AM",
-              "retArrFmt": "Fri, Jan 22, 12:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBphEgoyMDI3LTAxLTIxIh8KA1NBTBIKMjAyNy0wMS0yMRoDTUlBKgJBQTIDMzU2IiAKA01JQRIKMjAyNy0wMS0yMhoDU0xDKgJBQTIEMzI1N2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "retArrFmt": "Thu, Jan 21, 11:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTIxIiAKA1NBTBIKMjAyNy0wMS0yMRoDREZXKgJBQTIEMTEwNCIgCgNERlcSCjIwMjctMDEtMjEaA1NMQyoCQUEyBDE2ODNqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
             }
           ]
@@ -2669,16 +2668,10 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 27,
-          "priceDelta": 1427,
+          "dropPct": 26,
+          "priceDelta": -27,
           "weekendEscape": true,
           "times": [
-            {
-              "outDepFmt": "Mon, Jan 11, 06:45 AM",
-              "retArrFmt": "Thu, Jan 21, 10:45 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMSIgCgNTQUwSCjIwMjctMDEtMjEaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIxGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
-            },
             {
               "outDepFmt": "Mon, Jan 11, 06:45 AM",
               "retArrFmt": "Fri, Jan 22, 12:11 PM",
@@ -2687,9 +2680,131 @@
             },
             {
               "outDepFmt": "Mon, Jan 11, 06:45 AM",
-              "retArrFmt": "Thu, Jan 21, 01:23 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMSIgCgNTQUwSCjIwMjctMDEtMjEaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTIxGgNTTEMqAlVBMgQxODI4agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "retArrFmt": "Thu, Jan 21, 10:45 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMSIgCgNTQUwSCjIwMjctMDEtMjEaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIxGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
+            },
+            {
+              "outDepFmt": "Mon, Jan 11, 06:45 AM",
+              "retArrFmt": "Thu, Jan 21, 03:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0yMSIgCgNTQUwSCjIwMjctMDEtMjEaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTIxGgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-21"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAL",
+          "airline": "United Airlines",
+          "price": 723,
+          "points": 57840,
+          "earn": 3615,
+          "outDate": "2027-01-13",
+          "retDate": "2027-01-23",
+          "outDateFmt": "Wed, Jan 13",
+          "retDateFmt": "Sat, Jan 23",
+          "dropPct": 24,
+          "priceDelta": -47,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Jan 13, 06:45 AM",
+              "retArrFmt": "Sun, Jan 24, 12:17 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTMaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTI0GgNTTEMqAlVBMgQyMjQyagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            },
+            {
+              "outDepFmt": "Wed, Jan 13, 06:45 AM",
+              "retArrFmt": "Sat, Jan 23, 10:45 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTMaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIzGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            },
+            {
+              "outDepFmt": "Wed, Jan 13, 06:45 AM",
+              "retArrFmt": "Sat, Jan 23, 03:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTMaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTIzGgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAL",
+          "airline": "United Airlines",
+          "price": 739,
+          "points": 59120,
+          "earn": 3695,
+          "outDate": "2027-01-13",
+          "retDate": "2027-01-23",
+          "outDateFmt": "Wed, Jan 13",
+          "retDateFmt": "Sat, Jan 23",
+          "dropPct": 23,
+          "priceDelta": -63,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Wed, Jan 13, 04:17 PM",
+              "retArrFmt": "Sun, Jan 24, 12:17 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjE5OCIgCgNJQUgSCjIwMjctMDEtMTQaA1NBTCoCVUEyBDE0NDFqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTI0GgNTTEMqAlVBMgQyMjQyagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            },
+            {
+              "outDepFmt": "Wed, Jan 13, 04:17 PM",
+              "retArrFmt": "Sat, Jan 23, 10:45 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjE5OCIgCgNJQUgSCjIwMjctMDEtMTQaA1NBTCoCVUEyBDE0NDFqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTIzGgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            },
+            {
+              "outDepFmt": "Wed, Jan 13, 04:17 PM",
+              "retArrFmt": "Sat, Jan 23, 03:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDSUFIKgJVQTIEMjE5OCIgCgNJQUgSCjIwMjctMDEtMTQaA1NBTCoCVUEyBDE0NDFqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0yMyIgCgNTQUwSCjIwMjctMDEtMjMaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTIzGgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-13%20through%202027-01-23"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAL",
+          "airline": "American Airlines",
+          "price": 741,
+          "points": 59280,
+          "earn": 3705,
+          "outDate": "2027-01-12",
+          "retDate": "2027-01-19",
+          "outDateFmt": "Tue, Jan 12",
+          "retDateFmt": "Tue, Jan 19",
+          "dropPct": 22,
+          "priceDelta": -65,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Tue, Jan 12, 12:50 AM",
+              "retArrFmt": "Tue, Jan 19, 11:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTIaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTE5IiAKA1NBTBIKMjAyNy0wMS0xORoDREZXKgJBQTIEMTEwNCIgCgNERlcSCjIwMjctMDEtMTkaA1NMQyoCQUEyBDE2ODNqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-19"
+            }
+          ]
+        },
+        {
+          "origin": "SLC",
+          "destination": "SAL",
+          "airline": "American Airlines",
+          "price": 756,
+          "points": 60480,
+          "earn": 3780,
+          "outDate": "2027-01-12",
+          "retDate": "2027-01-19",
+          "outDateFmt": "Tue, Jan 12",
+          "retDateFmt": "Tue, Jan 19",
+          "dropPct": 21,
+          "priceDelta": -80,
+          "weekendEscape": true,
+          "times": [
+            {
+              "outDepFmt": "Tue, Jan 12, 04:58 PM",
+              "retArrFmt": "Tue, Jan 19, 11:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDREZXKgJBQTIEMTQ1NiIgCgNERlcSCjIwMjctMDEtMTMaA1NBTCoCQUEyBDEwMzVqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0RGVyoCQUEyBDExMDQiIAoDREZXEgoyMDI3LTAxLTE5GgNTTEMqAkFBMgQxNjgzagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-19"
             }
           ]
         },
@@ -2700,31 +2815,31 @@
           "price": 761,
           "points": 60880,
           "earn": 3805,
-          "outDate": "2027-01-11",
-          "retDate": "2027-01-18",
-          "outDateFmt": "Mon, Jan 11",
-          "retDateFmt": "Mon, Jan 18",
-          "dropPct": 21,
-          "priceDelta": 1369,
+          "outDate": "2027-01-12",
+          "retDate": "2027-01-19",
+          "outDateFmt": "Tue, Jan 12",
+          "retDateFmt": "Tue, Jan 19",
+          "dropPct": 20,
+          "priceDelta": -85,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Mon, Jan 11, 06:45 AM",
-              "retArrFmt": "Mon, Jan 18, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
+              "outDepFmt": "Tue, Jan 12, 06:45 AM",
+              "retArrFmt": "Tue, Jan 19, 10:45 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-19"
             },
             {
-              "outDepFmt": "Mon, Jan 11, 06:45 AM",
-              "retArrFmt": "Tue, Jan 19, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDExMzAiHwoDSUFIEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
+              "outDepFmt": "Tue, Jan 12, 06:45 AM",
+              "retArrFmt": "Wed, Jan 20, 12:11 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTIwGgNTTEMqAlVBMgQyMjQyagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-19"
             },
             {
-              "outDepFmt": "Mon, Jan 11, 06:45 AM",
-              "retArrFmt": "Mon, Jan 18, 01:23 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgQxODI4agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
+              "outDepFmt": "Tue, Jan 12, 06:45 AM",
+              "retArrFmt": "Tue, Jan 19, 01:30 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEyIiAKA1NMQxIKMjAyNy0wMS0xMhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTIaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgQ1NjgxagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-12%20through%202027-01-19"
             }
           ]
         },
@@ -2740,7 +2855,7 @@
           "outDateFmt": "Fri, Jan 08",
           "retDateFmt": "Mon, Jan 18",
           "dropPct": 20,
-          "priceDelta": 1362,
+          "priceDelta": -92,
           "weekendEscape": true,
           "times": [
             {
@@ -2766,197 +2881,34 @@
         {
           "origin": "SLC",
           "destination": "SAL",
-          "airline": "American Airlines",
-          "price": 785,
-          "points": 62800,
-          "earn": 3925,
-          "outDate": "2027-01-09",
-          "retDate": "2027-01-19",
-          "outDateFmt": "Sat, Jan 09",
-          "retDateFmt": "Tue, Jan 19",
-          "dropPct": 18,
-          "priceDelta": 1345,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Sat, Jan 09, 04:58 PM",
-              "retArrFmt": "Tue, Jan 19, 11:44 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA5IiAKA1NMQxIKMjAyNy0wMS0wORoDREZXKgJBQTIEMTQ1NiIgCgNERlcSCjIwMjctMDEtMTAaA1NBTCoCQUEyBDEwMzVqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0RGVyoCQUEyBDExMDQiIAoDREZXEgoyMDI3LTAxLTE5GgNTTEMqAkFBMgQxNjgzagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-09%20through%202027-01-19"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAL",
           "airline": "United Airlines",
-          "price": 786,
-          "points": 62880,
-          "earn": 3930,
-          "outDate": "2027-01-08",
-          "retDate": "2027-01-18",
-          "outDateFmt": "Fri, Jan 08",
-          "retDateFmt": "Mon, Jan 18",
-          "dropPct": 18,
-          "priceDelta": 1344,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Fri, Jan 08, 06:45 AM",
-              "retArrFmt": "Mon, Jan 18, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDgaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-08%20through%202027-01-18"
-            },
-            {
-              "outDepFmt": "Fri, Jan 08, 06:45 AM",
-              "retArrFmt": "Tue, Jan 19, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDgaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDExMzAiHwoDSUFIEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-08%20through%202027-01-18"
-            },
-            {
-              "outDepFmt": "Fri, Jan 08, 06:45 AM",
-              "retArrFmt": "Mon, Jan 18, 01:23 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA4IiAKA1NMQxIKMjAyNy0wMS0wOBoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDgaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgQxODI4agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-08%20through%202027-01-18"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAL",
-          "airline": "United Airlines",
-          "price": 786,
-          "points": 62880,
-          "earn": 3930,
-          "outDate": "2027-01-09",
-          "retDate": "2027-01-19",
-          "outDateFmt": "Sat, Jan 09",
-          "retDateFmt": "Tue, Jan 19",
-          "dropPct": 18,
-          "priceDelta": 1344,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Sat, Jan 09, 06:45 AM",
-              "retArrFmt": "Tue, Jan 19, 10:45 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA5IiAKA1NMQxIKMjAyNy0wMS0wORoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDkaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-09%20through%202027-01-19"
-            },
-            {
-              "outDepFmt": "Sat, Jan 09, 06:45 AM",
-              "retArrFmt": "Wed, Jan 20, 12:11 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA5IiAKA1NMQxIKMjAyNy0wMS0wORoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDkaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTIwGgNTTEMqAlVBMgQyMjQyagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-09%20through%202027-01-19"
-            },
-            {
-              "outDepFmt": "Sat, Jan 09, 06:45 AM",
-              "retArrFmt": "Tue, Jan 19, 01:30 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA5IiAKA1NMQxIKMjAyNy0wMS0wORoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDkaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOSIgCgNTQUwSCjIwMjctMDEtMTkaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgQ1NjgxagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-09%20through%202027-01-19"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAL",
-          "airline": "United Airlines",
-          "price": 787,
-          "points": 62960,
-          "earn": 3935,
-          "outDate": "2027-01-06",
-          "retDate": "2027-01-16",
-          "outDateFmt": "Wed, Jan 06",
-          "retDateFmt": "Sat, Jan 16",
-          "dropPct": 18,
-          "priceDelta": 1343,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 06, 06:45 AM",
-              "retArrFmt": "Sun, Jan 17, 12:17 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDYaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xNiIgCgNTQUwSCjIwMjctMDEtMTYaA0lBSCoCVUEyBDExMzAiIAoDSUFIEgoyMDI3LTAxLTE3GgNTTEMqAlVBMgQyMjQyagcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-06%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 06, 06:45 AM",
-              "retArrFmt": "Sat, Jan 16, 10:45 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDYaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xNiIgCgNTQUwSCjIwMjctMDEtMTYaA0lBSCoCVUEyBDE0NjgiIAoDSUFIEgoyMDI3LTAxLTE2GgNTTEMqAlVBMgQyMTU3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-06%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 06, 06:45 AM",
-              "retArrFmt": "Sat, Jan 16, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1NMQxIKMjAyNy0wMS0wNhoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMDYaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xNiIgCgNTQUwSCjIwMjctMDEtMTYaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTE2GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-06%20through%202027-01-16"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAL",
-          "airline": "United Airlines",
-          "price": 787,
-          "points": 62960,
-          "earn": 3935,
-          "outDate": "2027-01-07",
-          "retDate": "2027-01-17",
-          "outDateFmt": "Thu, Jan 07",
-          "retDateFmt": "Sun, Jan 17",
-          "dropPct": 18,
-          "priceDelta": 1343,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Thu, Jan 07, 01:17 PM",
-              "retArrFmt": "Mon, Jan 18, 12:11 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDSUFIKgJVQTIDNDk3IiAKA0lBSBIKMjAyNy0wMS0wNxoDU0FMKgJVQTIEMTQ2MWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTE3IiAKA1NBTBIKMjAyNy0wMS0xNxoDSUFIKgJVQTIEMTEzMCIgCgNJQUgSCjIwMjctMDEtMTgaA1NMQyoCVUEyBDIyNDJqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-07%20through%202027-01-17"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 01:17 PM",
-              "retArrFmt": "Sun, Jan 17, 03:05 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDSUFIKgJVQTIDNDk3IiAKA0lBSBIKMjAyNy0wMS0wNxoDU0FMKgJVQTIEMTQ2MWoHCAESA1NMQ3IHCAESA1NBTBphEgoyMDI3LTAxLTE3IiAKA1NBTBIKMjAyNy0wMS0xNxoDSUFIKgJVQTIEMTQ2NyIfCgNJQUgSCjIwMjctMDEtMTcaA1NMQyoCVUEyAzY1NWoHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-07%20through%202027-01-17"
-            },
-            {
-              "outDepFmt": "Thu, Jan 07, 01:17 PM",
-              "retArrFmt": "Sun, Jan 17, 10:45 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDSUFIKgJVQTIDNDk3IiAKA0lBSBIKMjAyNy0wMS0wNxoDU0FMKgJVQTIEMTQ2MWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTE3IiAKA1NBTBIKMjAyNy0wMS0xNxoDSUFIKgJVQTIEMTQ2OCIgCgNJQUgSCjIwMjctMDEtMTcaA1NMQyoCVUEyBDIxNTdqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-07%20through%202027-01-17"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "SAL",
-          "airline": "American Airlines",
-          "price": 794,
-          "points": 63520,
-          "earn": 3970,
+          "price": 780,
+          "points": 62400,
+          "earn": 3900,
           "outDate": "2027-01-11",
           "retDate": "2027-01-18",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Mon, Jan 18",
-          "dropPct": 17,
-          "priceDelta": 1336,
+          "dropPct": 18,
+          "priceDelta": -104,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Mon, Jan 11, 12:50 AM",
-              "retArrFmt": "Mon, Jan 18, 11:44 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBpiEgoyMDI3LTAxLTE4IiAKA1NBTBIKMjAyNy0wMS0xOBoDREZXKgJBQTIEMTEwNCIgCgNERlcSCjIwMjctMDEtMTgaA1NMQyoCQUEyBDE2ODNqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
+              "outDepFmt": "Mon, Jan 11, 06:45 AM",
+              "retArrFmt": "Mon, Jan 18, 03:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDE0NjciHwoDSUFIEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
             },
             {
-              "outDepFmt": "Mon, Jan 11, 12:50 AM",
-              "retArrFmt": "Mon, Jan 18, 11:16 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBpgEgoyMDI3LTAxLTE4Ih8KA1NBTBIKMjAyNy0wMS0xOBoDTUlBKgJBQTIDMzQ4Ih8KA01JQRIKMjAyNy0wMS0xOBoDU0xDKgJBQTIDNTA3agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
+              "outDepFmt": "Mon, Jan 11, 06:45 AM",
+              "retArrFmt": "Tue, Jan 19, 03:05 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYRIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0lBSCoCVUEyBDExMzAiHwoDSUFIEgoyMDI3LTAxLTE5GgNTTEMqAlVBMgM2NTVqBwgBEgNTQUxyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
             },
             {
-              "outDepFmt": "Mon, Jan 11, 12:50 AM",
-              "retArrFmt": "Tue, Jan 19, 12:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDTUlBKgJBQTIEMzExOSIfCgNNSUESCjIwMjctMDEtMTEaA1NBTCoCQUEyAzMzOWoHCAESA1NMQ3IHCAESA1NBTBphEgoyMDI3LTAxLTE4Ih8KA1NBTBIKMjAyNy0wMS0xOBoDTUlBKgJBQTIDMzU2IiAKA01JQRIKMjAyNy0wMS0xORoDU0xDKgJBQTIEMzI1N2oHCAESA1NBTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
+              "outDepFmt": "Mon, Jan 11, 06:45 AM",
+              "retArrFmt": "Mon, Jan 18, 01:23 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTExIiAKA1NMQxIKMjAyNy0wMS0xMRoDSUFIKgJVQTIEMjM2NiIgCgNJQUgSCjIwMjctMDEtMTEaA1NBTCoCVUEyBDEyOTBqBwgBEgNTTENyBwgBEgNTQUwaYhIKMjAyNy0wMS0xOCIgCgNTQUwSCjIwMjctMDEtMTgaA0xBWCoCVUEyBDE2NzAiIAoDTEFYEgoyMDI3LTAxLTE4GgNTTEMqAlVBMgQxODI4agcIARIDU0FMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20SAL%20on%202027-01-11%20through%202027-01-18"
             }
           ]
