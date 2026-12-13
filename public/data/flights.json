@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "Sat, Dec 12, 2026 at 06:25 AM MST",
-  "lastUpdatedAt": "2026-12-12T13:25:41.551231+00:00",
+  "lastUpdated": "Sun, Dec 13, 2026 at 06:35 AM MST",
+  "lastUpdatedAt": "2026-12-13T13:35:48.068960+00:00",
   "siteUrl": "https://flights.larrycorsini.com",
   "plannerUrl": "https://flights.larrycorsini.com",
   "intlTabs": [
@@ -330,19 +330,19 @@
           "price": 281,
           "points": 22480,
           "earn": 1405,
-          "outDate": "2027-02-03",
-          "retDate": "2027-02-07",
-          "outDateFmt": "Wed, Feb 03",
-          "retDateFmt": "Sun, Feb 07",
+          "outDate": "2027-02-10",
+          "retDate": "2027-02-14",
+          "outDateFmt": "Wed, Feb 10",
+          "retDateFmt": "Sun, Feb 14",
           "dropPct": 0,
           "priceDelta": -82,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Feb 03, 02:24 PM",
-              "retArrFmt": "Sun, Feb 07, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTAzIiAKA1BWVRIKMjAyNy0wMi0wMxoDREZXKgJBQTIENDk4MGoHCAESA1BWVXIHCAESA0RGVxo_EgoyMDI3LTAyLTA3Ih8KA0RGVxIKMjAyNy0wMi0wNxoDUFZVKgJBQTIDNzUzagcIARIDREZXcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20DFW%20on%202027-02-03%20through%202027-02-07"
+              "outDepFmt": "Wed, Feb 10, 02:24 PM",
+              "retArrFmt": "Sun, Feb 14, 12:44 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAyLTEwIiAKA1BWVRIKMjAyNy0wMi0xMBoDREZXKgJBQTIENDk4MGoHCAESA1BWVXIHCAESA0RGVxpAEgoyMDI3LTAyLTE0IiAKA0RGVxIKMjAyNy0wMi0xNBoDUFZVKgJBQTIEMTMzOWoHCAESA0RGV3IHCAESA1BWVUABSAFwAYIBCwj___________8BmAEB",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20DFW%20on%202027-02-10%20through%202027-02-14"
             }
           ]
         },
@@ -373,15 +373,15 @@
           "origin": "PVU",
           "destination": "DFW",
           "airline": "American Airlines",
-          "price": 363,
-          "points": 29040,
-          "earn": 1815,
+          "price": 301,
+          "points": 24080,
+          "earn": 1505,
           "outDate": "2027-01-06",
           "retDate": "2027-01-09",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sat, Jan 09",
           "dropPct": 0,
-          "priceDelta": -164,
+          "priceDelta": -102,
           "weekendEscape": true,
           "times": [
             {
@@ -396,15 +396,15 @@
           "origin": "PVU",
           "destination": "DFW",
           "airline": "American Airlines",
-          "price": 363,
-          "points": 29040,
-          "earn": 1815,
+          "price": 301,
+          "points": 24080,
+          "earn": 1505,
           "outDate": "2027-01-06",
           "retDate": "2027-01-10",
           "outDateFmt": "Wed, Jan 06",
           "retDateFmt": "Sun, Jan 10",
           "dropPct": 0,
-          "priceDelta": -164,
+          "priceDelta": -102,
           "weekendEscape": true,
           "times": [
             {
@@ -1409,35 +1409,6 @@
           "price": 285,
           "points": 22800,
           "earn": 1425,
-          "outDate": "2027-01-27",
-          "retDate": "2027-01-30",
-          "outDateFmt": "Wed, Jan 27",
-          "retDateFmt": "Sat, Jan 30",
-          "dropPct": 4,
-          "priceDelta": 0,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 27, 02:24 PM",
-              "retArrFmt": "Sat, Jan 30, 02:03 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTI3IiAKA1BWVRIKMjAyNy0wMS0yNxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMjcaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0zMCIgCgNBVEwSCjIwMjctMDEtMzAaA0RGVyoCQUEyBDE1NjciIAoDREZXEgoyMDI3LTAxLTMwGgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-27%20through%202027-01-30"
-            },
-            {
-              "outDepFmt": "Wed, Jan 27, 02:24 PM",
-              "retArrFmt": "Sun, Jan 31, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTI3IiAKA1BWVRIKMjAyNy0wMS0yNxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMjcaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0zMCIgCgNBVEwSCjIwMjctMDEtMzAaA0RGVyoCQUEyBDEwNTEiHwoDREZXEgoyMDI3LTAxLTMxGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-27%20through%202027-01-30"
-            }
-          ]
-        },
-        {
-          "origin": "PVU",
-          "destination": "ATL",
-          "airline": "American Airlines",
-          "price": 285,
-          "points": 22800,
-          "earn": 1425,
           "outDate": "2027-01-28",
           "retDate": "2027-01-31",
           "outDateFmt": "Thu, Jan 28",
@@ -1450,6 +1421,12 @@
               "outDepFmt": "Thu, Jan 28, 07:00 AM",
               "retArrFmt": "Sun, Jan 31, 01:38 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTI4IiAKA1BWVRIKMjAyNy0wMS0yOBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMjgaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0zMSIgCgNBVEwSCjIwMjctMDEtMzEaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTMxGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-28%20through%202027-01-31"
+            },
+            {
+              "outDepFmt": "Thu, Jan 28, 07:00 AM",
+              "retArrFmt": "Mon, Feb 01, 01:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTI4IiAKA1BWVRIKMjAyNy0wMS0yOBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMjgaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0zMSIgCgNBVEwSCjIwMjctMDEtMzEaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAyLTAxGgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-28%20through%202027-01-31"
             }
           ]
@@ -1490,48 +1467,25 @@
           "price": 285,
           "points": 22800,
           "earn": 1425,
-          "outDate": "2027-01-13",
-          "retDate": "2027-01-17",
-          "outDateFmt": "Wed, Jan 13",
-          "retDateFmt": "Sun, Jan 17",
+          "outDate": "2027-02-03",
+          "retDate": "2027-02-07",
+          "outDateFmt": "Wed, Feb 03",
+          "retDateFmt": "Sun, Feb 07",
           "dropPct": 4,
           "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Jan 13, 02:24 PM",
-              "retArrFmt": "Sun, Jan 17, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1BWVRIKMjAyNy0wMS0xMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMTMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTE3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-13%20through%202027-01-17"
+              "outDepFmt": "Wed, Feb 03, 02:24 PM",
+              "retArrFmt": "Sun, Feb 07, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTAzIiAKA1BWVRIKMjAyNy0wMi0wMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDItMDMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAyLTA3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-03%20through%202027-02-07"
             },
             {
-              "outDepFmt": "Wed, Jan 13, 02:24 PM",
-              "retArrFmt": "Mon, Jan 18, 01:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1BWVRIKMjAyNy0wMS0xMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMTMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAxLTE4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-13%20through%202027-01-17"
-            }
-          ]
-        },
-        {
-          "origin": "PVU",
-          "destination": "ATL",
-          "airline": "American Airlines",
-          "price": 285,
-          "points": 22800,
-          "earn": 1425,
-          "outDate": "2027-01-27",
-          "retDate": "2027-01-31",
-          "outDateFmt": "Wed, Jan 27",
-          "retDateFmt": "Sun, Jan 31",
-          "dropPct": 4,
-          "priceDelta": 0,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 27, 02:24 PM",
-              "retArrFmt": "Sun, Jan 31, 01:38 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTI3IiAKA1BWVRIKMjAyNy0wMS0yNxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMjcaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0zMSIgCgNBVEwSCjIwMjctMDEtMzEaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTMxGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-27%20through%202027-01-31"
+              "outDepFmt": "Wed, Feb 03, 02:24 PM",
+              "retArrFmt": "Mon, Feb 08, 01:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTAzIiAKA1BWVRIKMjAyNy0wMi0wMxoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDItMDMaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAyLTA4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-03%20through%202027-02-07"
             }
           ]
         },
@@ -1542,25 +1496,25 @@
           "price": 316,
           "points": 25280,
           "earn": 1580,
-          "outDate": "2027-02-17",
-          "retDate": "2027-02-20",
-          "outDateFmt": "Wed, Feb 17",
-          "retDateFmt": "Sat, Feb 20",
+          "outDate": "2027-02-04",
+          "retDate": "2027-02-07",
+          "outDateFmt": "Thu, Feb 04",
+          "retDateFmt": "Sun, Feb 07",
           "dropPct": 0,
           "priceDelta": -31,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Feb 17, 12:57 PM",
-              "retArrFmt": "Sat, Feb 20, 12:27 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTE3IiAKA1BWVRIKMjAyNy0wMi0xNxoDREZXKgJBQTIENjIyMiIgCgNERlcSCjIwMjctMDItMTcaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0yMCIgCgNBVEwSCjIwMjctMDItMjAaA0RGVyoCQUEyBDE1NjciIAoDREZXEgoyMDI3LTAyLTIwGgNQVlUqAkFBMgQ2MjIyagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-17%20through%202027-02-20"
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Sun, Feb 07, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAyLTA3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
             },
             {
-              "outDepFmt": "Wed, Feb 17, 12:57 PM",
-              "retArrFmt": "Sun, Feb 21, 12:44 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTE3IiAKA1BWVRIKMjAyNy0wMi0xNxoDREZXKgJBQTIENjIyMiIgCgNERlcSCjIwMjctMDItMTcaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0yMCIgCgNBVEwSCjIwMjctMDItMjAaA0RGVyoCQUEyBDI0MDMiIAoDREZXEgoyMDI3LTAyLTIxGgNQVlUqAkFBMgQxMzM5agcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-17%20through%202027-02-20"
+              "outDepFmt": "Thu, Feb 04, 07:00 AM",
+              "retArrFmt": "Mon, Feb 08, 01:53 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAyLTA0IiAKA1BWVRIKMjAyNy0wMi0wNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDItMDQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMi0wNyIgCgNBVEwSCjIwMjctMDItMDcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAyLTA4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-02-04%20through%202027-02-07"
             }
           ]
         },
@@ -1588,66 +1542,25 @@
           ]
         },
         {
-          "origin": "SLC",
+          "origin": "PVU",
           "destination": "ATL",
-          "airline": "Southwest Airlines",
-          "price": 406,
-          "points": 32480,
-          "earn": 2030,
-          "outDate": "2027-02-03",
-          "retDate": "2027-02-06",
-          "outDateFmt": "Wed, Feb 03",
-          "retDateFmt": "Sat, Feb 06",
+          "airline": "American Airlines",
+          "price": 387,
+          "points": 30960,
+          "earn": 1935,
+          "outDate": "2027-01-06",
+          "retDate": "2027-01-10",
+          "outDateFmt": "Wed, Jan 06",
+          "retDateFmt": "Sun, Jan 10",
           "dropPct": 0,
-          "priceDelta": -121,
+          "priceDelta": -102,
           "weekendEscape": true,
           "times": [
             {
-              "outDepFmt": "Wed, Feb 03, 12:30 PM",
-              "retArrFmt": "Sat, Feb 06, 02:30 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAyLTAzIh8KA1NMQxIKMjAyNy0wMi0wMxoDTURXKgJXTjIDNjQxIiAKA01EVxIKMjAyNy0wMi0wMxoDQVRMKgJXTjIEMjYyMmoHCAESA1NMQ3IHCAESA0FUTBphEgoyMDI3LTAyLTA2IiAKA0FUTBIKMjAyNy0wMi0wNhoDTEFTKgJXTjIEMjI5NSIfCgNMQVMSCjIwMjctMDItMDYaA1NMQyoCV04yAzk2M2oHCAESA0FUTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-02-03%20through%202027-02-06"
-            },
-            {
-              "outDepFmt": "Wed, Feb 03, 12:30 PM",
-              "retArrFmt": "Sat, Feb 06, 03:50 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTAyLTAzIh8KA1NMQxIKMjAyNy0wMi0wMxoDTURXKgJXTjIDNjQxIiAKA01EVxIKMjAyNy0wMi0wMxoDQVRMKgJXTjIEMjYyMmoHCAESA1NMQ3IHCAESA0FUTBphEgoyMDI3LTAyLTA2Ih8KA0FUTBIKMjAyNy0wMi0wNhoDREVOKgJXTjIDMjAwIiAKA0RFThIKMjAyNy0wMi0wNhoDU0xDKgJXTjIENDIwMmoHCAESA0FUTHIHCAESA1NMQ0ABSAFwAYIBCwj___________8BmAEB",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-02-03%20through%202027-02-06"
-            }
-          ]
-        },
-        {
-          "origin": "SLC",
-          "destination": "ATL",
-          "airline": "Southwest Airlines",
-          "price": 410,
-          "points": 32800,
-          "earn": 2050,
-          "outDate": "2027-01-13",
-          "retDate": "2027-01-16",
-          "outDateFmt": "Wed, Jan 13",
-          "retDateFmt": "Sat, Jan 16",
-          "dropPct": 0,
-          "priceDelta": -125,
-          "weekendEscape": true,
-          "times": [
-            {
-              "outDepFmt": "Wed, Jan 13, 03:15 PM",
-              "retArrFmt": "Sat, Jan 16, 03:10 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDREVOKgJXTjIEMzYxNCIgCgNERU4SCjIwMjctMDEtMTMaA0FUTCoCV04yBDEzODdqBwgBEgNTTENyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNiIfCgNBVEwSCjIwMjctMDEtMTYaA0JOQSoCV04yAzIzNyIgCgNCTkESCjIwMjctMDEtMTYaA1NMQyoCV04yBDIyNzRqBwgBEgNBVExyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-01-13%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 13, 03:15 PM",
-              "retArrFmt": "Sat, Jan 16, 10:40 AM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDREVOKgJXTjIEMzYxNCIgCgNERU4SCjIwMjctMDEtMTMaA0FUTCoCV04yBDEzODdqBwgBEgNTTENyBwgBEgNBVEwaYhIKMjAyNy0wMS0xNiIgCgNBVEwSCjIwMjctMDEtMTYaA0hPVSoCV04yBDEyMjUiIAoDSE9VEgoyMDI3LTAxLTE2GgNTTEMqAldOMgQ0NDAzagcIARIDQVRMcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-01-13%20through%202027-01-16"
-            },
-            {
-              "outDepFmt": "Wed, Jan 13, 03:15 PM",
-              "retArrFmt": "Sat, Jan 16, 12:40 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTEzIiAKA1NMQxIKMjAyNy0wMS0xMxoDREVOKgJXTjIEMzYxNCIgCgNERU4SCjIwMjctMDEtMTMaA0FUTCoCV04yBDEzODdqBwgBEgNTTENyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNiIfCgNBVEwSCjIwMjctMDEtMTYaA01EVyoCV04yAzU0MSIgCgNNRFcSCjIwMjctMDEtMTYaA1NMQyoCV04yBDM5NzBqBwgBEgNBVExyBwgBEgNTTENAAUgBcAGCAQsI____________AZgBAQ",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20ATL%20on%202027-01-13%20through%202027-01-16"
+              "outDepFmt": "Wed, Jan 06, 02:24 PM",
+              "retArrFmt": "Sun, Jan 10, 01:38 PM",
+              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTA2IiAKA1BWVRIKMjAyNy0wMS0wNhoDREZXKgJBQTIENDk4MCIgCgNERlcSCjIwMjctMDEtMDYaA0FUTCoCQUEyBDMxNjdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xMCIgCgNBVEwSCjIwMjctMDEtMTAaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTEwGgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
+              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-06%20through%202027-01-10"
             }
           ]
         },
@@ -1694,12 +1607,6 @@
               "retArrFmt": "Sun, Jan 17, 01:38 PM",
               "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTE0IiAKA1BWVRIKMjAyNy0wMS0xNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMTQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYRIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDE1NjciHwoDREZXEgoyMDI3LTAxLTE3GgNQVlUqAkFBMgM3NTNqBwgBEgNBVExyBwgBEgNQVlVAAUgBcAGCAQsI____________AZgBAQ",
               "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-14%20through%202027-01-17"
-            },
-            {
-              "outDepFmt": "Thu, Jan 14, 07:00 AM",
-              "retArrFmt": "Mon, Jan 18, 01:53 PM",
-              "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTE0IiAKA1BWVRIKMjAyNy0wMS0xNBoDREZXKgJBQTIENDkyOCIgCgNERlcSCjIwMjctMDEtMTQaA0FUTCoCQUEyBDI4ODdqBwgBEgNQVlVyBwgBEgNBVEwaYhIKMjAyNy0wMS0xNyIgCgNBVEwSCjIwMjctMDEtMTcaA0RGVyoCQUEyBDEwNTEiIAoDREZXEgoyMDI3LTAxLTE4GgNQVlUqAkFBMgQ2MzIxagcIARIDQVRMcgcIARIDUFZVQAFIAXABggELCP___________wGYAQE",
-              "searchUrl": "https://www.google.com/travel/flights?q=Flights%20from%20PVU%20to%20ATL%20on%202027-01-14%20through%202027-01-17"
             }
           ]
         },
@@ -1733,7 +1640,7 @@
           ]
         }
       ],
-      "groupCount": 15,
+      "groupCount": 12,
       "best": {
         "airline": "American Airlines",
         "destination": "ATL",
@@ -2214,8 +2121,8 @@
           "retDate": "2027-02-01",
           "outDateFmt": "Fri, Jan 22",
           "retDateFmt": "Mon, Feb 01",
-          "dropPct": 23,
-          "priceDelta": -13,
+          "dropPct": 14,
+          "priceDelta": 0,
           "weekendEscape": true,
           "times": [
             {
@@ -2249,8 +2156,8 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 22,
-          "priceDelta": -27,
+          "dropPct": 13,
+          "priceDelta": -14,
           "weekendEscape": true,
           "times": [
             {
@@ -2284,8 +2191,8 @@
           "retDate": "2027-02-01",
           "outDateFmt": "Fri, Jan 22",
           "retDateFmt": "Mon, Feb 01",
-          "dropPct": 21,
-          "priceDelta": -31,
+          "dropPct": 12,
+          "priceDelta": -18,
           "weekendEscape": true,
           "times": [
             {
@@ -2319,8 +2226,8 @@
           "retDate": "2027-01-22",
           "outDateFmt": "Fri, Jan 15",
           "retDateFmt": "Fri, Jan 22",
-          "dropPct": 21,
-          "priceDelta": -37,
+          "dropPct": 11,
+          "priceDelta": -24,
           "weekendEscape": true,
           "times": [
             {
@@ -2354,8 +2261,8 @@
           "retDate": "2027-01-25",
           "outDateFmt": "Mon, Jan 18",
           "retDateFmt": "Mon, Jan 25",
-          "dropPct": 20,
-          "priceDelta": -44,
+          "dropPct": 10,
+          "priceDelta": -31,
           "weekendEscape": true,
           "times": [
             {
@@ -2389,8 +2296,8 @@
           "retDate": "2027-01-28",
           "outDateFmt": "Thu, Jan 21",
           "retDateFmt": "Thu, Jan 28",
-          "dropPct": 20,
-          "priceDelta": -44,
+          "dropPct": 10,
+          "priceDelta": -31,
           "weekendEscape": true,
           "times": [
             {
@@ -2424,8 +2331,8 @@
           "retDate": "2027-01-28",
           "outDateFmt": "Mon, Jan 18",
           "retDateFmt": "Thu, Jan 28",
-          "dropPct": 20,
-          "priceDelta": -44,
+          "dropPct": 10,
+          "priceDelta": -31,
           "weekendEscape": true,
           "times": [
             {
@@ -2459,8 +2366,8 @@
           "retDate": "2027-01-22",
           "outDateFmt": "Tue, Jan 12",
           "retDateFmt": "Fri, Jan 22",
-          "dropPct": 20,
-          "priceDelta": -45,
+          "dropPct": 10,
+          "priceDelta": -32,
           "weekendEscape": true,
           "times": [
             {
@@ -2488,8 +2395,8 @@
           "retDate": "2027-01-21",
           "outDateFmt": "Mon, Jan 11",
           "retDateFmt": "Thu, Jan 21",
-          "dropPct": 20,
-          "priceDelta": -47,
+          "dropPct": 10,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -2523,8 +2430,8 @@
           "retDate": "2027-01-28",
           "outDateFmt": "Mon, Jan 18",
           "retDateFmt": "Thu, Jan 28",
-          "dropPct": 20,
-          "priceDelta": -47,
+          "dropPct": 10,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -2558,8 +2465,8 @@
           "retDate": "2027-01-25",
           "outDateFmt": "Fri, Jan 15",
           "retDateFmt": "Mon, Jan 25",
-          "dropPct": 20,
-          "priceDelta": -47,
+          "dropPct": 10,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -2593,8 +2500,8 @@
           "retDate": "2027-01-27",
           "outDateFmt": "Sun, Jan 17",
           "retDateFmt": "Wed, Jan 27",
-          "dropPct": 20,
-          "priceDelta": -47,
+          "dropPct": 10,
+          "priceDelta": -34,
           "weekendEscape": true,
           "times": [
             {
@@ -2616,8 +2523,8 @@
           "retDate": "2027-01-18",
           "outDateFmt": "Fri, Jan 08",
           "retDateFmt": "Mon, Jan 18",
-          "dropPct": 19,
-          "priceDelta": -51,
+          "dropPct": 10,
+          "priceDelta": -38,
           "weekendEscape": true,
           "times": [
             {
@@ -2651,8 +2558,8 @@
           "retDate": "2027-01-25",
           "outDateFmt": "Mon, Jan 18",
           "retDateFmt": "Mon, Jan 25",
-          "dropPct": 19,
-          "priceDelta": -54,
+          "dropPct": 9,
+          "priceDelta": -41,
           "weekendEscape": true,
           "times": [
             {
@@ -2686,8 +2593,8 @@
           "retDate": "2027-01-28",
           "outDateFmt": "Mon, Jan 18",
           "retDateFmt": "Thu, Jan 28",
-          "dropPct": 19,
-          "priceDelta": -54,
+          "dropPct": 9,
+          "priceDelta": -41,
           "weekendEscape": true,
           "times": [
             {
