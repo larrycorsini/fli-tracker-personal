@@ -47,12 +47,14 @@ def search_airports(query: str, limit: int = 15) -> list[dict]:
     # Check for exact state match → offer bulk selection
     state_matches = [a for a in _airports if a.get("state", "").lower() == q]
     if state_matches:
-        results.append({
-            "type": "STATE_BULK",
-            "title": f"All {len(state_matches)} airports in {state_matches[0]['state']}",
-            "subtitle": ", ".join(a["iata"] for a in state_matches[:20]),
-            "code": ", ".join(a["iata"] for a in state_matches),
-        })
+        results.append(
+            {
+                "type": "STATE_BULK",
+                "title": f"All {len(state_matches)} airports in {state_matches[0]['state']}",
+                "subtitle": ", ".join(a["iata"] for a in state_matches[:20]),
+                "code": ", ".join(a["iata"] for a in state_matches),
+            }
+        )
 
     # Individual airport matches
     count = 0
@@ -65,12 +67,14 @@ def search_airports(query: str, limit: int = 15) -> list[dict]:
             or q in a.get("state", "").lower()
             or q in a.get("name", "").lower()
         ):
-            results.append({
-                "type": "SINGLE",
-                "title": f"{a['name']} ({a['iata']})",
-                "subtitle": f"{a.get('city', '')}, {a.get('state', '')}",
-                "code": a["iata"],
-            })
+            results.append(
+                {
+                    "type": "SINGLE",
+                    "title": f"{a['name']} ({a['iata']})",
+                    "subtitle": f"{a.get('city', '')}, {a.get('state', '')}",
+                    "code": a["iata"],
+                }
+            )
             count += 1
 
     return results

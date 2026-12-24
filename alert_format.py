@@ -149,11 +149,7 @@ def _format_economy_deal_imessage(deal: dict) -> str:
     dates = format_short_date_range(deal["out_date"], deal["ret_date"])
     airline = deal.get("airline") or "—"
     board = region_deep_link(region, deal)
-    return (
-        f"{region} · ${price}\n"
-        f"{origin}→{dest} · {dates} · {airline}\n"
-        f"{board}"
-    )
+    return f"{region} · ${price}\n{origin}→{dest} · {dates} · {airline}\n{board}"
 
 
 def format_morning_digest_plain(deals: list[dict]) -> str:
@@ -187,8 +183,7 @@ def format_morning_digest_imessage(deals: list[dict]) -> str:
 
     lowest = min(int(d["price"]) for d in deals)
     header = (
-        f"✈️ FLI-TRACKER · {len(deals)} morning deal"
-        f"{'' if len(deals) == 1 else 's'} from ${lowest}"
+        f"✈️ FLI-TRACKER · {len(deals)} morning deal{'' if len(deals) == 1 else 's'} from ${lowest}"
     )
     blocks = [_format_economy_deal_imessage(deal) for deal in deals]
     return header + "\n\n" + "\n\n".join(blocks) + f"\n\n{SITE_URL}"
@@ -196,7 +191,9 @@ def format_morning_digest_imessage(deals: list[dict]) -> str:
 
 def _format_premium_deal_plain(deal: dict, index: int, *, include_booking_url: bool) -> list[str]:
     dest = deal.get("destination") or deal.get("airport", "")
-    cabin = str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS").replace("_", " ").title()
+    cabin = (
+        str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS").replace("_", " ").title()
+    )
     origin = deal.get("origin", "SLC")
     dates = format_short_date_range(deal.get("out_date", ""), deal.get("ret_date", ""))
     price_part = format_money(deal["price"]) if deal.get("price") is not None else ""
@@ -217,7 +214,9 @@ def _format_premium_deal_plain(deal: dict, index: int, *, include_booking_url: b
 
 def _format_premium_deal_imessage(deal: dict) -> str:
     dest = deal.get("destination") or deal.get("airport", "")
-    cabin = str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS").replace("_", " ").title()
+    cabin = (
+        str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS").replace("_", " ").title()
+    )
     origin = deal.get("origin", "SLC")
     dates = format_short_date_range(deal.get("out_date", ""), deal.get("ret_date", ""))
     price_part = format_money(deal["price"]) if deal.get("price") is not None else ""
@@ -349,7 +348,11 @@ def _premium_digest_cards(deals: list[dict]) -> str:
     cards = []
     for deal in deals:
         dest = deal.get("destination") or deal.get("airport", "")
-        cabin = str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS").replace("_", " ").title()
+        cabin = (
+            str(deal.get("cabin") or deal.get("cabin_class") or "BUSINESS")
+            .replace("_", " ")
+            .title()
+        )
         origin = deal.get("origin", "SLC")
         dates = format_short_date_range(deal.get("out_date", ""), deal.get("ret_date", ""))
         price_part = format_money(deal["price"]) if deal.get("price") is not None else ""

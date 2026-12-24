@@ -73,7 +73,9 @@ class EmailNotifier:
         self.smtp_port = smtp_port or int(os.environ.get("FLI_SMTP_PORT", "587"))
         self.smtp_user = smtp_user or os.environ.get("FLI_SMTP_USER", "")
         self.smtp_password = smtp_password or os.environ.get("FLI_SMTP_PASSWORD", "")
-        self.from_address = from_address or os.environ.get("FLI_ALERT_FROM", self.smtp_user or to_address)
+        self.from_address = from_address or os.environ.get(
+            "FLI_ALERT_FROM", self.smtp_user or to_address
+        )
 
     def send(
         self,
