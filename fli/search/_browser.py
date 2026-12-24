@@ -144,9 +144,7 @@ def calendar_rows(
         session = _get_session()
         priced = session.calendar(spec)
     rows: list[Any] = []
-    duration = (
-        _round_trip_days(filters) if filters.trip_type == TripType.ROUND_TRIP else None
-    )
+    duration = _round_trip_days(filters) if filters.trip_type == TripType.ROUND_TRIP else None
     for day, price in priced:
         returned = None
         if duration:
