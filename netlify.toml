@@ -4,13 +4,11 @@
 [build]
   command = "echo 'Publishing committed public/'; test -f public/index.html"
   publish = "public"
-  # Skip Git builds only when public/ (or this file) is unchanged vs last deploy.
-  # Exit 0 = skip, exit 1 = build.
-  # Netlify treats a skipped ignore as a failed deploy and emails "Deploy failed".
-  # A fresh clone has no cache, so CACHED_COMMIT_REF is empty or equal to
-  # COMMIT_REF; `git diff --quiet` then exits 0 and every daily push is skipped.
-  # Build in that case, and whenever git cannot compare the two SHAs.
-  ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- public netlify.toml; status=$?; if [ \"$status\" -eq 0 ]; then exit 0; else exit 1; fi"
+  # No ignore command: Netlify records an ignore-skip as a failed deploy
+  # ("Canceled build due to no content change") and emails "Deploy failed",
+  # so skipping code-only pushes still generated failure emails (verified
+  # 2026-12-24 on 980ce4a). The build is just an echo plus publishing the
+  # committed public/, so always building costs seconds and stays silent.
 
 # Security headers for the public flight dashboard
 [[headers]]
