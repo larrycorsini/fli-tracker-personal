@@ -253,8 +253,8 @@ function renderAutocomplete(input, list, items, multi, cityFill) {
     const li = document.createElement('li');
     li.className = `autocomplete-item${item.type === 'STATE_BULK' ? ' state-bulk' : ''}`;
     li.setAttribute('role', 'option');
-    li.innerHTML = `<div class="autocomplete-title">${item.title}</div>
-                    <div class="autocomplete-sub">${item.subtitle || ''}</div>`;
+    li.innerHTML = `<div class="autocomplete-title">${escapeAttr(item.title)}</div>
+                    <div class="autocomplete-sub">${escapeAttr(item.subtitle || '')}</div>`;
     li.addEventListener('mousedown', e => {
       e.preventDefault();
       const val = cityFill ? item.subtitle : item.code;

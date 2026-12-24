@@ -687,7 +687,12 @@ def check_flight_price(db: TrackerDB, flight_id: int) -> Optional[dict]:
                     try:
                         import subprocess
                         msg = f"Price dropped ${drop_amount:.0f}! {flight['origin']}→{flight['destination']} is now ${cheapest:.0f}"
-                        subprocess.run(["osascript", "-e", f'display notification "{msg}" with title "Travel Planner Pro"'])
+                        # Pass msg via argv, never interpolated into the script.
+                        subprocess.run([
+                            "osascript", "-e",
+                            'on run argv\n display notification (item 1 of argv) with title "Travel Planner Pro"\nend run',
+                            msg,
+                        ])
                     except Exception as e:
                         logger.error(f"Failed to send notification: {e}")
 

@@ -1,0 +1,9 @@
+# Ruff on commit so format/lint failures never reach CI (see 980ce4a).
+# Install once: uv tool install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format

@@ -18,6 +18,10 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Dashboard uses inline script/style plus Tailwind/Alpine CDNs, Google
+    # Fonts and an Unsplash hero; Alpine needs unsafe-eval. Still blocks
+    # framing, plugins, and any other origin from loading or exfiltrating.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 
 # Service worker must revalidate so daily deploys reach installed PWAs
 [[headers]]
@@ -30,6 +34,12 @@
   for = "/manifest.json"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# Icon changes rarely; let browsers and the CDN hold it for a week
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
 
 # Daily fare JSON must revalidate so Book links never serve departed itineraries
 [[headers]]

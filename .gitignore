@@ -204,3 +204,8 @@ flight_options_report.*
 
 # Local Netlify folder
 .netlify
+
+# One-off route search dumps at repo root (tracked copies predate this)
+/slc_*.json
+/pvu_*.json
+/flight_price_log.csv

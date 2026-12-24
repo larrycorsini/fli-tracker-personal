@@ -1,6 +1,20 @@
-# Applied from the publish directory so CLI deploys get the same cache rules as git deploys.
+# Mirrors netlify.toml so CLI deploys (netlify deploy --dir=public) get the
+# same security and cache headers as Git deploys. Keep the two in sync.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+/manifest.json
+  Cache-Control: public, max-age=3600
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
 
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
