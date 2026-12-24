@@ -505,10 +505,16 @@ def cap_region_results(flights: list[dict]) -> list[dict]:
         )
         groups.setdefault(key, []).append(flight)
 
-    sorted_keys = sorted(groups.keys(), key=lambda k: k[3])[:MAX_FARE_GROUPS_PER_REGION]
+    # Cap per origin-destination pair, not per region: a cheaper origin
+    # (PVU) would otherwise fill every slot and hide the other origin (SLC).
+    by_pair: dict[tuple, list[tuple]] = {}
+    for key in sorted(groups.keys(), key=lambda k: k[3]):
+        by_pair.setdefault((key[0], key[1]), []).append(key)
     capped: list[dict] = []
-    for key in sorted_keys:
-        capped.extend(groups[key][:MAX_TIMES_PER_GROUP])
+    for pair_keys in by_pair.values():
+        for key in pair_keys[:MAX_FARE_GROUPS_PER_REGION]:
+            capped.extend(groups[key][:MAX_TIMES_PER_GROUP])
+    capped.sort(key=lambda row: row["price"])
     return capped
 
 

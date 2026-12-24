@@ -418,12 +418,26 @@ class _ChromeSession:
 
     def calendar(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         """Return ``(YYYY-MM-DD, price)`` pairs shown by the date picker."""
+        for attempt in range(2):
+            priced = self._calendar_once(spec)
+            if priced:
+                return priced
+            logger.info("Chrome calendar attempt %d found no priced dates", attempt + 1)
+        return []
+
+    def _calendar_once(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         self._open_home(spec["home"])
         self._run_form(spec, calendar=True)
         try:
             self._wait_for_rpc(_CALENDAR, timeout=20)
         except SearchClientError:
             logger.info("Calendar RPC was not observed; reading prices from the picker")
+        # Prices can render after the RPC lands (slower in CI); poll the
+        # picker instead of scraping once immediately.
+        for _ in range(15):
+            if self._scrape_calendar():
+                break
+            time.sleep(1.0)
         found: dict[str, float] = {}
         for _ in range(14):
             for day, price in self._scrape_calendar():
@@ -461,8 +475,18 @@ class _ChromeSession:
                 const label = cell.getAttribute('aria-label') || '';
                 const match = label.match(/, ([A-Za-z]+) (\\d{1,2}), (\\d{4})/);
                 if (!match || !months[match[1]]) continue;
-                const parent = cell.parentElement ? (cell.parentElement.innerText || '') : '';
-                const price = parent.match(/\\$([0-9,]+)/);
+                // Price placement varies by page variant: cell text,
+                // aria-label, parent, or grandparent may carry it.
+                const sources = [
+                  cell.innerText || '',
+                  label,
+                  cell.parentElement ? (cell.parentElement.innerText || '') : '',
+                ];
+                let price = null;
+                for (const source of sources) {
+                  price = source.match(/\\$([0-9,]+)/);
+                  if (price) break;
+                }
                 if (!price) continue;
                 const month = months[match[1]];
                 const day = String(match[2]).padStart(2, '0');
