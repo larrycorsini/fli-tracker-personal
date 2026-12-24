@@ -383,7 +383,8 @@ def apply_client_side_filters(flights: list[Any], filters: Any) -> list[Any]:
     out = []
     for flight in flights:
         carriers = {_iata(leg.airline) for leg in flight.legs}
-        if airlines and not carriers & airlines:
+        # Include means every leg on a listed carrier, not just any leg.
+        if airlines and not carriers <= airlines:
             continue
         if excluded and carriers & excluded:
             continue
@@ -391,9 +392,13 @@ def apply_client_side_filters(flights: list[Any], filters: Any) -> list[Any]:
             continue
         if excluded_alliances and any(carriers & members for members in excluded_alliances):
             continue
-        if max_duration is not None and flight.duration and flight.duration > max_duration:
+        if (
+            max_duration is not None
+            and flight.duration is not None
+            and flight.duration > max_duration
+        ):
             continue
-        if max_price is not None and flight.price and flight.price > max_price:
+        if max_price is not None and flight.price is not None and flight.price > max_price:
             continue
         if stop_limit is not None and flight.stops > stop_limit:
             continue

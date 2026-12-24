@@ -171,10 +171,13 @@ def collect_premium_deals() -> list[dict]:
 def digest_already_sent(
     last_alerts: dict, today_str: str, deals: list[dict], key: str = "_digest"
 ) -> bool:
-    """True when today's digest was already sent for the same deal set."""
+    """True when this exact deal set was already alerted, any day.
+
+    Prices are part of the snapshot, so a price drop changes the set and
+    re-alerts; an unchanged deal staying under threshold does not spam
+    every morning.
+    """
     prior = last_alerts.get(key, {})
-    if prior.get("date") != today_str:
-        return False
     if key == "_digest":
         snapshot = sorted((d["region"], d["price"]) for d in deals)
     else:
@@ -198,8 +201,12 @@ def run_alerts(*, force: bool = False, preview: bool = False) -> int:
     sections: list[tuple[str, str, str, str, str]] = []
 
     if os.path.exists(OUTPUT_JSON):
-        with open(OUTPUT_JSON, encoding="utf-8") as handle:
-            all_results = json.load(handle)
+        try:
+            with open(OUTPUT_JSON, encoding="utf-8") as handle:
+                all_results = json.load(handle)
+        except (json.JSONDecodeError, OSError) as exc:
+            print(f"Could not read {OUTPUT_JSON}: {exc} — skipping economy alerts.")
+            all_results = {}
         if isinstance(all_results, list):
             all_results = {"DFW": all_results}
         economy_deals = collect_deals_under_threshold(all_results)
@@ -232,9 +239,9 @@ def run_alerts(*, force: bool = False, preview: bool = False) -> int:
                 print(f"{region_name}: ${lowest:.0f} above threshold ${threshold:.0f}")
 
     premium_deals = collect_premium_deals()
-    if premium_deals and (force or not digest_already_sent(
-        last_alerts, today_str, premium_deals, "_premium_digest"
-    )):
+    if premium_deals and (
+        force or not digest_already_sent(last_alerts, today_str, premium_deals, "_premium_digest")
+    ):
         sections.append(
             (
                 premium_digest_subject(premium_deals),

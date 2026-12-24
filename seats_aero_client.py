@@ -81,8 +81,13 @@ def _load_usage() -> dict[str, Any]:
         with USAGE_PATH.open(encoding="utf-8") as handle:
             data = json.load(handle)
     except (json.JSONDecodeError, OSError) as exc:
+        # Fail closed: a corrupt usage file must not reset the quota to 0.
         log.warning("Could not read seats.aero usage file: %s", exc)
-        return {"utc_date": _utc_today(), "daily_count": 0, "run_count": 0}
+        return {
+            "utc_date": _utc_today(),
+            "daily_count": SEATS_AERO_DAILY_LIMIT,
+            "run_count": 0,
+        }
     if not isinstance(data, dict):
         return {"utc_date": _utc_today(), "daily_count": 0, "run_count": 0}
     if data.get("utc_date") != _utc_today():
@@ -231,6 +236,8 @@ def cached_search(
     }
     headers = {"Partner-Authorization": api_key}
 
+    # Count the attempt: failed calls still consume real API quota.
+    _record_call()
     try:
         with httpx.Client(timeout=30.0) as client:
             response = client.get(BASE_URL, params=params, headers=headers)
@@ -243,7 +250,6 @@ def cached_search(
         log.warning("seats.aero invalid JSON %s→%s: %s", origin, dest, exc)
         return []
 
-    _record_call()
     rows = payload.get("data", []) if isinstance(payload, dict) else []
     if not isinstance(rows, list):
         rows = []
@@ -282,6 +288,7 @@ def cached_search_destination(
     }
     headers = {"Partner-Authorization": api_key}
 
+    _record_call()
     try:
         with httpx.Client(timeout=30.0) as client:
             response = client.get(BASE_URL, params=params, headers=headers)
@@ -294,7 +301,6 @@ def cached_search_destination(
         log.warning("seats.aero invalid JSON →%s: %s", dest, exc)
         return []
 
-    _record_call()
     rows = payload.get("data", []) if isinstance(payload, dict) else []
     if not isinstance(rows, list):
         rows = []

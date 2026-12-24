@@ -41,6 +41,20 @@ UV="${UV:-$(command -v uv)}"
 mkdir -p "$LOG_DIR"
 cd "$PROJECT" || exit 1
 
+# Single-run lock: a manual catch-up overlapping the launchd run would
+# interleave checkpoint writes and competing git pushes.
+LOCK_DIR="$PROJECT/.daily-search.lock"
+if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+  echo "ERROR: another daily search run holds $LOCK_DIR — exiting" >>"$LOG_FILE"
+  exit 1
+fi
+trap 'rmdir "$LOCK_DIR" 2>/dev/null' EXIT
+
+# Rotate the log when it passes ~5 MB so it cannot grow forever.
+if [[ -f "$LOG_FILE" ]] && [[ $(stat -f%z "$LOG_FILE" 2>/dev/null || echo 0) -gt 5242880 ]]; then
+  mv "$LOG_FILE" "$LOG_FILE.1"
+fi
+
 exec >>"$LOG_FILE" 2>&1
 
 echo "=== Fli-Tracker run at $(date) ==="
@@ -55,7 +69,7 @@ deploy_public_via_git() {
   report_date="$(date +%Y-%m-%d)"
   remote_url="$(git remote get-url personal 2>/dev/null || echo "personal (unknown)")"
 
-  git add public/index.html public/heatmap.html public/history.html public/manifest.json public/sw.js public/_headers public/data/flights.json public/data/premium-deals.json
+  git add public/index.html public/heatmap.html public/history.html public/manifest.json public/sw.js public/_headers public/data/flights.json public/data/premium-deals.json public/data/prior_prices.json
 
   if git diff --staged --quiet; then
     echo "INFO: No public/ changes to commit — skipping git push"
@@ -73,22 +87,10 @@ deploy_public_via_git() {
     return 1
   fi
 
-  echo "INFO: Pushed to personal/main"
-
-  local netlify_bin="${NETLIFY_BIN:-$(command -v netlify || true)}"
-  if [[ -z "$netlify_bin" && -x /opt/homebrew/bin/netlify ]]; then
-    netlify_bin=/opt/homebrew/bin/netlify
-  fi
-  if [[ -n "$netlify_bin" ]]; then
-    if "$netlify_bin" deploy --prod --dir=public --message "daily flight report ${report_date}"; then
-      echo "INFO: Netlify CLI production deploy succeeded"
-    else
-      echo "ERROR: netlify deploy --prod failed — Git-linked build may still publish if it is not skipped"
-      return 1
-    fi
-  else
-    echo "WARN: netlify CLI not on PATH — relying on Git-linked Netlify build"
-  fi
+  echo "INFO: Pushed to personal/main — Git-linked Netlify build publishes it"
+  # No CLI deploy here: it raced the Git-linked build (two production
+  # deploys, last finisher wins) and failed the script even when the
+  # Git build would publish. The push alone is the deploy trigger.
   return 0
 }
 

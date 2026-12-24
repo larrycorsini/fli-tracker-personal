@@ -93,9 +93,11 @@ line-length = 100
 indent-width = 4
 include = [
     "fli/**/*.py",
+    "app/**/*.py",
     "examples/**/*.py",
     "tests/**/*.py",
     "scripts/**/*.py",
+    "*.py",
 ]
 exclude = [
     "__pycache__",

@@ -557,6 +557,9 @@ def main(argv: list[str] | None = None) -> int:
     for region_name, config in REGIONS.items():
         if not region_active(region_name, today):
             log.info("Skipping %s — off-season for month %d", region_name, today.month)
+            # Keep still-bookable prior fares instead of checkpointing an
+            # empty region for the whole off-season.
+            restore_prior_region_if_empty(region_name, all_results, prior_results)
             continue
         if all_results[region_name] and not args.force:
             log.info(
@@ -635,7 +638,10 @@ def main(argv: list[str] | None = None) -> int:
             _count_flights(kept_prior),
         )
         atomic_write_json(OUTPUT_JSON, kept_prior)
-        return 0
+        # Distinct exit code: data is preserved but stale. The daily script
+        # treats non-zero as failure, so alerts/report/deploy are skipped
+        # instead of re-publishing yesterday's fares as fresh.
+        return 3
 
     return _compute_exit_code(all_results)
 

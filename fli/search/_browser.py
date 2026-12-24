@@ -279,7 +279,14 @@ def _get_session() -> _ChromeSession:
         if _session is not None:
             _session.close()
         _session = _ChromeSession()
-        _session.start()
+        try:
+            _session.start()
+        except Exception:
+            # Never leak a half-started Chrome/Xvfb/profile: clean up and
+            # forget the session so the next call starts fresh.
+            _session.close()
+            _session = None
+            raise
     return _session
 
 
@@ -377,6 +384,10 @@ class _ChromeSession:
         self._proc = None
         if self._xvfb is not None and self._xvfb.poll() is None:
             self._xvfb.terminate()
+            try:
+                self._xvfb.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._xvfb.kill()
         self._xvfb = None
         if self._profile is not None:
             try:

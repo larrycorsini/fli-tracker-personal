@@ -166,7 +166,10 @@ def get_refund_eligibility(airline_identifier: str, fare_class: str = "main_cabi
     if not policy:
         # Try fuzzy match
         for name, p in AIRLINE_POLICIES.items():
-            if airline_identifier.lower() in name.lower() or airline_identifier.upper() == p["code"]:
+            if (
+                airline_identifier.lower() in name.lower()
+                or airline_identifier.upper() == p["code"]
+            ):
                 policy = p
                 airline_name = name
                 break
@@ -229,6 +232,7 @@ def get_refund_eligibility_by_code(airline_code: str) -> dict:
 
 # ── SQLite Database ──────────────────────────────────────────────────────────
 
+
 class TrackerDB:
     """Lightweight SQLite database for tracking booked flights and price history."""
 
@@ -243,6 +247,8 @@ class TrackerDB:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode=WAL")
+        # Without this, ON DELETE CASCADE is dead and deletes orphan rows.
+        conn.execute("PRAGMA foreign_keys=ON")
         return conn
 
     def _init_db(self):
@@ -304,13 +310,13 @@ class TrackerDB:
                     FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
                 );
             """)
-            
+
             # Migration: add order_index if it doesn't exist
             try:
                 conn.execute("ALTER TABLE trip_items ADD COLUMN order_index INTEGER DEFAULT 0")
             except sqlite3.OperationalError:
-                pass # Column already exists
-                
+                pass  # Column already exists
+
             conn.commit()
         finally:
             conn.close()
@@ -341,12 +347,22 @@ class TrackerDB:
                     refund_eligible, refund_type, confirmation_code, created_at, last_checked_at)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
-                    origin.upper(), destination.upper(), departure_date, return_date,
-                    eligibility.get("airline", airline), airline_code,
-                    cabin_class, fare_class, booked_price, booked_price, booked_price,
+                    origin.upper(),
+                    destination.upper(),
+                    departure_date,
+                    return_date,
+                    eligibility.get("airline", airline),
+                    airline_code,
+                    cabin_class,
+                    fare_class,
+                    booked_price,
+                    booked_price,
+                    booked_price,
                     1 if eligibility["eligible"] else 0,
                     eligibility.get("refund_type", "N/A"),
-                    confirmation_code, now, None,
+                    confirmation_code,
+                    now,
+                    None,
                 ),
             )
             conn.commit()
@@ -367,9 +383,7 @@ class TrackerDB:
         """Get all tracked flights with enriched eligibility info and price history."""
         conn = self._get_conn()
         try:
-            rows = conn.execute(
-                "SELECT * FROM tracked_flights ORDER BY created_at DESC"
-            ).fetchall()
+            rows = conn.execute("SELECT * FROM tracked_flights ORDER BY created_at DESC").fetchall()
             flights = [self._enrich_flight(dict(r)) for r in rows]
             # Attach price history to each flight
             for f in flights:
@@ -486,9 +500,7 @@ class TrackerDB:
 
     def _get_flight_by_id(self, conn: sqlite3.Connection, flight_id: int) -> Optional[dict]:
         """Internal: get flight by ID."""
-        row = conn.execute(
-            "SELECT * FROM tracked_flights WHERE id = ?", (flight_id,)
-        ).fetchone()
+        row = conn.execute("SELECT * FROM tracked_flights WHERE id = ?", (flight_id,)).fetchone()
         if not row:
             return None
         return self._enrich_flight(dict(row))
@@ -498,7 +510,9 @@ class TrackerDB:
         booked = flight.get("booked_price", 0)
         current = flight.get("current_price", booked)
         flight["price_delta"] = booked - current
-        flight["price_delta_pct"] = round((flight["price_delta"] / booked * 100), 1) if booked else 0
+        flight["price_delta_pct"] = (
+            round((flight["price_delta"] / booked * 100), 1) if booked else 0
+        )
         flight["has_savings"] = flight["price_delta"] > 0
         flight["savings"] = flight.get("total_savings", 0)
         flight["last_checked"] = flight.get("last_checked_at")
@@ -514,7 +528,15 @@ class TrackerDB:
         flight["manage_url"] = eligibility.get("manage_url", "")
         return flight
 
-    def log_search(self, origin: str, destination: str, departure_date: str, return_date: Optional[str], price: float, airline: str):
+    def log_search(
+        self,
+        origin: str,
+        destination: str,
+        departure_date: str,
+        return_date: Optional[str],
+        price: float,
+        airline: str,
+    ):
         """Log a search result for historical price trends."""
         conn = self._get_conn()
         try:
@@ -522,7 +544,15 @@ class TrackerDB:
                 """INSERT INTO search_history 
                    (origin, destination, departure_date, return_date, price, airline, searched_at)
                    VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (origin.upper(), destination.upper(), departure_date, return_date, price, airline, datetime.now().isoformat())
+                (
+                    origin.upper(),
+                    destination.upper(),
+                    departure_date,
+                    return_date,
+                    price,
+                    airline,
+                    datetime.now().isoformat(),
+                ),
             )
             conn.commit()
         finally:
@@ -534,7 +564,7 @@ class TrackerDB:
         try:
             row = conn.execute(
                 "SELECT AVG(price) as avg_price FROM search_history WHERE origin = ? AND destination = ?",
-                (origin.upper(), destination.upper())
+                (origin.upper(), destination.upper()),
             ).fetchone()
             if row and row["avg_price"]:
                 return round(row["avg_price"], 2)
@@ -548,40 +578,47 @@ class TrackerDB:
         try:
             rows = conn.execute(
                 "SELECT price FROM search_history WHERE origin = ? AND destination = ? ORDER BY price ASC",
-                (origin.upper(), destination.upper())
+                (origin.upper(), destination.upper()),
             ).fetchall()
             if not rows or len(rows) < 3:
                 return None
-            
+
             prices = [r["price"] for r in rows]
             p15_idx = max(0, int(len(prices) * 0.15))
             p85_idx = min(len(prices) - 1, int(len(prices) * 0.85))
-            
+
             return {
                 "great": prices[p15_idx],
                 "high": prices[p85_idx],
-                "avg": sum(prices) / len(prices)
+                "avg": sum(prices) / len(prices),
             }
         finally:
             conn.close()
 
     # ── TRIP PLANNER METHODS ────────────────────────────────────────────────
-    
+
     def get_trips(self) -> list[dict]:
         conn = self._get_conn()
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT id, name, created_at FROM trips ORDER BY created_at DESC")
-            trips = [{"id": row[0], "name": row[1], "created_at": row[2]} for row in cursor.fetchall()]
+            trips = [
+                {"id": row[0], "name": row[1], "created_at": row[2]} for row in cursor.fetchall()
+            ]
             for trip in trips:
-                cursor.execute("SELECT id, item_type, item_data, order_index FROM trip_items WHERE trip_id = ? ORDER BY order_index ASC, id ASC", (trip["id"],))
+                cursor.execute(
+                    "SELECT id, item_type, item_data, order_index FROM trip_items WHERE trip_id = ? ORDER BY order_index ASC, id ASC",
+                    (trip["id"],),
+                )
                 items = []
                 for i_row in cursor.fetchall():
                     try:
                         data = json.loads(i_row[2])
                     except:
                         data = {}
-                    items.append({"id": i_row[0], "type": i_row[1], "data": data, "order_index": i_row[3]})
+                    items.append(
+                        {"id": i_row[0], "type": i_row[1], "data": data, "order_index": i_row[3]}
+                    )
                 trip["items"] = items
             return trips
         finally:
@@ -593,7 +630,7 @@ class TrackerDB:
             cursor = conn.cursor()
             cursor.execute(
                 "INSERT INTO trips (name, created_at) VALUES (?, ?)",
-                (name, datetime.now().isoformat())
+                (name, datetime.now().isoformat()),
             )
             conn.commit()
             return cursor.lastrowid
@@ -612,7 +649,7 @@ class TrackerDB:
         conn = self._get_conn()
         try:
             cursor = conn.cursor()
-            
+
             # Get max order_index
             cursor.execute("SELECT MAX(order_index) FROM trip_items WHERE trip_id = ?", (trip_id,))
             max_idx = cursor.fetchone()[0]
@@ -620,7 +657,7 @@ class TrackerDB:
 
             cursor.execute(
                 "INSERT INTO trip_items (trip_id, item_type, item_data, added_at, order_index) VALUES (?, ?, ?, ?, ?)",
-                (trip_id, item_type, json.dumps(item_data), datetime.now().isoformat(), next_idx)
+                (trip_id, item_type, json.dumps(item_data), datetime.now().isoformat(), next_idx),
             )
             conn.commit()
             return cursor.lastrowid
@@ -635,7 +672,7 @@ class TrackerDB:
             for item in item_orders:
                 cursor.execute(
                     "UPDATE trip_items SET order_index = ? WHERE id = ?",
-                    (item["order_index"], item["id"])
+                    (item["order_index"], item["id"]),
                 )
             conn.commit()
         finally:
@@ -650,8 +687,8 @@ class TrackerDB:
             conn.close()
 
 
-
 # ── Price Check Engine Integration ───────────────────────────────────────────
+
 
 def check_flight_price(db: TrackerDB, flight_id: int) -> Optional[dict]:
     """Check current price of a tracked flight using fli's search engine.
@@ -677,7 +714,7 @@ def check_flight_price(db: TrackerDB, flight_id: int) -> Optional[dict]:
         if results:
             cheapest = results[0]["price"]
             updated = db.update_price(flight_id, cheapest)
-            
+
             # Send macOS notification if price dropped
             if updated:
                 old_savings = flight.get("total_savings", 0)
@@ -686,13 +723,17 @@ def check_flight_price(db: TrackerDB, flight_id: int) -> Optional[dict]:
                     drop_amount = new_savings - old_savings
                     try:
                         import subprocess
+
                         msg = f"Price dropped ${drop_amount:.0f}! {flight['origin']}→{flight['destination']} is now ${cheapest:.0f}"
                         # Pass msg via argv, never interpolated into the script.
-                        subprocess.run([
-                            "osascript", "-e",
-                            'on run argv\n display notification (item 1 of argv) with title "Travel Planner Pro"\nend run',
-                            msg,
-                        ])
+                        subprocess.run(
+                            [
+                                "osascript",
+                                "-e",
+                                'on run argv\n display notification (item 1 of argv) with title "Travel Planner Pro"\nend run',
+                                msg,
+                            ]
+                        )
                     except Exception as e:
                         logger.error(f"Failed to send notification: {e}")
 
@@ -731,7 +772,7 @@ def check_all_flights(db: TrackerDB) -> dict:
             new_savings = result.get("total_savings", 0)
             if new_savings > old_savings:
                 drops_found += 1
-                total_new_savings += (new_savings - old_savings)
+                total_new_savings += new_savings - old_savings
 
     return {
         "checked": checked,

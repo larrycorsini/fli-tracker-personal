@@ -24,7 +24,7 @@ import os
 import threading
 from typing import TYPE_CHECKING, Any
 
-from tenacity import retry, retry_if_not_exception_type, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_random_exponential
 
 from fli.search._concurrency import TokenBucketRateLimiter
 from fli.search.exceptions import (
@@ -120,6 +120,20 @@ def _ca_bundle_from_env() -> str | None:
     return None
 
 
+def _is_retryable(exc: BaseException) -> bool:
+    """Retry only transient failures.
+
+    Deterministic failures (cert errors, HTTP 4xx other than 429) will fail
+    identically on retry; 429 and 5xx may clear, as may timeouts and
+    connection errors.
+    """
+    if isinstance(exc, SearchCertificateError):
+        return False
+    if isinstance(exc, SearchHTTPError):
+        return exc.status_code == 429 or (exc.status_code or 0) >= 500
+    return isinstance(exc, (SearchTimeoutError, SearchConnectionError))
+
+
 class Client:
     """HTTP client with built-in rate limiting, retry and user agent impersonation functionality.
 
@@ -194,8 +208,8 @@ class Client:
     # decorator's predicate ever runs.
     @retry(
         stop=stop_after_attempt(3),
-        wait=wait_exponential(),
-        retry=retry_if_not_exception_type(SearchCertificateError),
+        wait=wait_random_exponential(multiplier=1, max=30),
+        retry=retry_if_exception(_is_retryable),
         reraise=True,
     )
     def get(self, url: str, **kwargs: Any) -> Response:
@@ -211,8 +225,8 @@ class Client:
 
     @retry(
         stop=stop_after_attempt(3),
-        wait=wait_exponential(),
-        retry=retry_if_not_exception_type(SearchCertificateError),
+        wait=wait_random_exponential(multiplier=1, max=30),
+        retry=retry_if_exception(_is_retryable),
         reraise=True,
     )
     def post(self, url: str, **kwargs: Any) -> Response:

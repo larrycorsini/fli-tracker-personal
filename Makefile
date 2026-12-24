@@ -1,7 +1,7 @@
 # Makefile
 
 # List of directories and files to format and lint
-TARGETS = fli/ scripts/ tests/
+TARGETS = fli/ app/ scripts/ tests/ *.py
 
 # Install dependencies
 install:

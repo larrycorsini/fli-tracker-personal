@@ -14,7 +14,7 @@ import uvicorn
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
 from app.airport_data import search_airports, iata_to_city
@@ -139,6 +139,7 @@ def _flight_options_from_query(
 # SEARCH ROUTES (unchanged from v2.0)
 # ══════════════════════════════════════════════════════════════════════════════
 
+
 @app.get("/", response_class=HTMLResponse)
 async def index():
     """Serve the main SPA page."""
@@ -159,15 +160,17 @@ async def airport_search(q: str = Query("", min_length=0)):
 async def get_search_insights(origin: str, destination: str):
     db = _get_db()
     insights = db.get_historical_percentiles(origin, destination)
-    
+
     # If no history exists, we can't provide insights yet
     if not insights:
         return JSONResponse({"success": False, "message": "Not enough data yet"})
-        
+
     return JSONResponse({"success": True, "insights": insights})
 
+
 @app.get("/api/search/flights")
-async def search_flights_sse(request: Request,
+async def search_flights_sse(
+    request: Request,
     origins: str = Query("PVU"),
     destinations: str = Query("DFW"),
     start_date: str = Query(""),
@@ -201,8 +204,20 @@ async def search_flights_sse(request: Request,
 
     if not dur_list:
         dur_list = [5]
-        
-    dep_days_list = [int(d.strip()) for d in departure_days.split(",") if d.strip()] if departure_days else None
+
+    try:
+        dep_days_list = (
+            [int(d.strip()) for d in departure_days.split(",") if d.strip()]
+            if departure_days
+            else None
+        )
+        if dep_days_list is not None and not all(0 <= d <= 6 for d in dep_days_list):
+            raise ValueError("departure_days must be 0-6")
+    except ValueError:
+        return JSONResponse(
+            {"success": False, "error": "departure_days must be comma-separated 0-6"},
+            status_code=422,
+        )
     search_options = _flight_options_from_query(
         max_stops=max_stops,
         cabin_class=cabin_class,
@@ -257,7 +272,7 @@ async def search_dates_endpoint(
     """Search for cheapest dates (non-streaming, returns JSON)."""
     origin = origin.strip().upper()
     destination = destination.strip().upper()
-    
+
     try:
         dur_list = [int(d.strip()) for d in durations.split(",") if d.strip()]
     except ValueError:
@@ -266,9 +281,9 @@ async def search_dates_endpoint(
         dur_list = [5]
 
     all_results = []
-    
+
     if not is_round_trip:
-        dur_list = [0] # Duration doesn't matter for one-way, just run once
+        dur_list = [0]  # Duration doesn't matter for one-way, just run once
 
     for dur in dur_list:
         results = await search_dates_async(
@@ -303,14 +318,17 @@ async def search_hotels_endpoint(
 ):
     """Search hotels by city and dates."""
     if not city or not checkin or not checkout:
-        return JSONResponse({"success": False, "error": "city, checkin, checkout required"}, status_code=400)
+        return JSONResponse(
+            {"success": False, "error": "city, checkin, checkout required"}, status_code=400
+        )
 
     results = await search_hotels_async(city, checkin, checkout)
     return JSONResponse({"success": True, "hotels": results, "count": len(results)})
 
 
 @app.get("/api/search/combined")
-async def search_combined_sse(request: Request,
+async def search_combined_sse(
+    request: Request,
     origins: str = Query("PVU"),
     destinations: str = Query("DFW"),
     start_date: str = Query(""),
@@ -409,14 +427,16 @@ async def booking_options_endpoint(
 # TRACKER ROUTES (NEW — price drop monitoring)
 # ══════════════════════════════════════════════════════════════════════════════
 
+
 class AddFlightRequest(BaseModel):
     """Request body for adding a tracked flight."""
-    origin: str
-    destination: str
-    departure_date: str
-    return_date: str | None = None
-    airline: str
-    booked_price: float
+
+    origin: str = Field(min_length=3, max_length=3)
+    destination: str = Field(min_length=3, max_length=3)
+    departure_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    return_date: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    airline: str = Field(min_length=1)
+    booked_price: float = Field(gt=0)
     fare_class: str = "main_cabin"
     cabin_class: str = "ECONOMY"
     confirmation_code: str = ""
@@ -457,7 +477,9 @@ async def tracker_check_one(flight_id: int):
     result = await loop.run_in_executor(None, check_flight_price, db, flight_id)
     if result:
         return JSONResponse({"success": True, "flight": result})
-    return JSONResponse({"success": False, "error": "Check failed or flight not found"}, status_code=404)
+    return JSONResponse(
+        {"success": False, "error": "Check failed or flight not found"}, status_code=404
+    )
 
 
 @app.post("/api/tracker/check-all")
@@ -497,28 +519,35 @@ async def refund_eligibility(
         return JSONResponse({"success": False, "error": "airline required"}, status_code=400)
     result = get_refund_eligibility(airline, fare)
     return JSONResponse({"success": True, **result})
-    
+
+
 @app.get("/api/trends")
 async def get_trends(origin: str = Query(""), destination: str = Query("")):
     """Get historical price trends for a route."""
     if not origin or not destination:
-        return JSONResponse({"success": False, "error": "origin and destination required"}, status_code=400)
+        return JSONResponse(
+            {"success": False, "error": "origin and destination required"}, status_code=400
+        )
     db = _get_db()
     percentiles = db.get_historical_percentiles(origin, destination)
     if percentiles:
         return JSONResponse({"success": True, "percentiles": percentiles})
     return JSONResponse({"success": False, "error": "No historical data available"})
 
+
 # ══════════════════════════════════════════════════════════════════════════════
 # TRIP PLANNER ROUTES
 # ══════════════════════════════════════════════════════════════════════════════
 
+
 class TripCreateRequest(BaseModel):
     name: str
+
 
 class TripItemRequest(BaseModel):
     item_type: str
     item_data: dict
+
 
 @app.get("/api/trips")
 async def get_trips():
@@ -526,11 +555,13 @@ async def get_trips():
     trips = db.get_trips()
     return JSONResponse({"success": True, "trips": trips})
 
+
 @app.post("/api/trips")
 async def create_trip(req: TripCreateRequest):
     db = _get_db()
     trip_id = db.create_trip(req.name)
     return JSONResponse({"success": True, "trip_id": trip_id})
+
 
 @app.delete("/api/trips/{trip_id}")
 async def delete_trip(trip_id: int):
@@ -538,11 +569,13 @@ async def delete_trip(trip_id: int):
     db.delete_trip(trip_id)
     return JSONResponse({"success": True})
 
+
 @app.post("/api/trips/{trip_id}/items")
 async def add_trip_item(trip_id: int, req: TripItemRequest):
     db = _get_db()
     item_id = db.add_trip_item(trip_id, req.item_type, req.item_data)
     return JSONResponse({"success": True, "item_id": item_id})
+
 
 @app.delete("/api/trips/items/{item_id}")
 async def delete_trip_item(item_id: int):
@@ -550,14 +583,17 @@ async def delete_trip_item(item_id: int):
     db.delete_trip_item(item_id)
     return JSONResponse({"success": True})
 
+
 class TripItemOrderRequest(BaseModel):
-    items: list[dict] # list of {"id": int, "order_index": int}
+    items: list[dict]  # list of {"id": int, "order_index": int}
+
 
 @app.put("/api/trips/{trip_id}/items/order")
 async def update_trip_items_order(trip_id: int, req: TripItemOrderRequest):
     db = _get_db()
     db.update_trip_items_order(req.items)
     return JSONResponse({"success": True})
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # CURRENCY ROUTES
@@ -571,8 +607,9 @@ EXCHANGE_RATES = {
     "CAD": 1.36,
     "AUD": 1.53,
     "JPY": 150.0,
-    "INR": 83.0
+    "INR": 83.0,
 }
+
 
 @app.get("/api/rates")
 async def get_rates():
@@ -581,9 +618,11 @@ async def get_rates():
 
 # ── Entry Point ──────────────────────────────────────────────────────────────
 
+
 def main():
     """Entry point for the `fli-tracker` CLI command."""
     import webbrowser
+
     print("🛫 Travel Planner Pro: http://localhost:8000")
     webbrowser.open("http://localhost:8000")
     # Loopback only: no auth on this app, so never expose it to the LAN.

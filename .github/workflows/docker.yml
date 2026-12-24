@@ -3,6 +3,14 @@ name: Build & Push Docker Image
 on:
   push:
     branches: ["main"]
+    # Daily fare-report commits only touch public/ — don't rebuild the
+    # multi-arch image for them.
+    paths:
+      - "fli/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "Dockerfile"
+      - ".github/workflows/docker.yml" 
   release:
     types: [published]
 

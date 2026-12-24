@@ -44,6 +44,7 @@ def _get_hotels_core():
     global _hotels_core
     if _hotels_core is None:
         from app.hotels import search_hotels_core
+
         _hotels_core = search_hotels_core
     return _hotels_core
 
@@ -54,6 +55,11 @@ logger = logging.getLogger("engine")
 _flight_search: SearchFlights | None = None
 _date_search: SearchDates | None = None
 _executor = ThreadPoolExecutor(max_workers=8)
+
+# Hard cap on trip permutations per streamed search: origins x destinations
+# x cabins x dates x durations explodes combinatorially and each trip is a
+# real Google search, so an uncapped request burns quota and 429s.
+MAX_TRIP_PERMUTATIONS = 400
 
 
 @dataclass
@@ -186,7 +192,9 @@ def _search_flights_sync(
         airlines_include = parse_airlines(opts.airlines) if opts.airlines else None
         airlines_exclude = parse_airlines(exclude_codes) if exclude_codes else None
         alliances = parse_alliances(opts.alliance) if opts.alliance else None
-        alliances_exclude = parse_alliances(opts.exclude_alliance) if opts.exclude_alliance else None
+        alliances_exclude = (
+            parse_alliances(opts.exclude_alliance) if opts.exclude_alliance else None
+        )
 
         filters = FlightSearchFilters(
             trip_type=trip_type,
@@ -239,7 +247,9 @@ def _search_flights_sync(
             flight_data["return_date"] = return_date
             serialized.append(flight_data)
 
-        serialized.sort(key=lambda x: x.get("price") if x.get("price") is not None else float("inf"))
+        serialized.sort(
+            key=lambda x: x.get("price") if x.get("price") is not None else float("inf")
+        )
 
         if serialized:
             db = TrackerDB()
@@ -272,19 +282,20 @@ def _search_flights_sync(
         logger.warning(f"Flight search {origin}→{destination} on {departure_date}: {e}")
         return []
 
+
 def _extract_layovers(legs) -> list[dict]:
     layovers = []
     if len(legs) > 1:
         for i in range(len(legs) - 1):
             arr = legs[i].arrival_datetime
-            dep = legs[i+1].departure_datetime
+            dep = legs[i + 1].departure_datetime
             if arr and dep:
                 duration_mins = int((dep - arr).total_seconds() / 60)
-                layovers.append({
-                    "airport": str(legs[i].arrival_airport.name),
-                    "duration": duration_mins
-                })
+                layovers.append(
+                    {"airport": str(legs[i].arrival_airport.name), "duration": duration_mins}
+                )
     return layovers
+
 
 def _serialize_flight(flight, is_round_trip: bool = False) -> dict | None:
     """Serialize a fli FlightResult into a flat dict with refund eligibility."""
@@ -304,10 +315,20 @@ def _serialize_flight(flight, is_round_trip: bool = False) -> dict | None:
                     "airline": str(out_leg.airline.name).lstrip("_"),
                     "airline_name": _airline_display_name(out_leg.airline),
                     "flight_number": out_leg.flight_number or "",
-                    "departure_time": out_leg.departure_datetime.strftime("%H:%M") if out_leg.departure_datetime else "",
-                    "arrival_time": out_leg.arrival_datetime.strftime("%H:%M") if out_leg.arrival_datetime else "",
-                    "return_departure_time": return_flight.legs[0].departure_datetime.strftime("%H:%M") if return_flight.legs[0].departure_datetime else "",
-                    "return_arrival_time": ret_leg.arrival_datetime.strftime("%H:%M") if ret_leg.arrival_datetime else "",
+                    "departure_time": out_leg.departure_datetime.strftime("%H:%M")
+                    if out_leg.departure_datetime
+                    else "",
+                    "arrival_time": out_leg.arrival_datetime.strftime("%H:%M")
+                    if out_leg.arrival_datetime
+                    else "",
+                    "return_departure_time": return_flight.legs[0].departure_datetime.strftime(
+                        "%H:%M"
+                    )
+                    if return_flight.legs[0].departure_datetime
+                    else "",
+                    "return_arrival_time": ret_leg.arrival_datetime.strftime("%H:%M")
+                    if ret_leg.arrival_datetime
+                    else "",
                     "duration": outbound.duration or 0,
                     "stops": outbound.stops,
                     "origin": str(out_leg.departure_airport.name),
@@ -327,8 +348,12 @@ def _serialize_flight(flight, is_round_trip: bool = False) -> dict | None:
                     "airline": str(out_leg.airline.name).lstrip("_"),
                     "airline_name": _airline_display_name(out_leg.airline),
                     "flight_number": out_leg.flight_number or "",
-                    "departure_time": out_leg.departure_datetime.strftime("%H:%M") if out_leg.departure_datetime else "",
-                    "arrival_time": out_leg.arrival_datetime.strftime("%H:%M") if out_leg.arrival_datetime else "",
+                    "departure_time": out_leg.departure_datetime.strftime("%H:%M")
+                    if out_leg.departure_datetime
+                    else "",
+                    "arrival_time": out_leg.arrival_datetime.strftime("%H:%M")
+                    if out_leg.arrival_datetime
+                    else "",
                     "duration": first.duration or 0,
                     "stops": first.stops,
                     "origin": str(out_leg.departure_airport.name),
@@ -346,8 +371,12 @@ def _serialize_flight(flight, is_round_trip: bool = False) -> dict | None:
                 "airline": str(leg.airline.name).lstrip("_"),
                 "airline_name": _airline_display_name(leg.airline),
                 "flight_number": leg.flight_number or "",
-                "departure_time": leg.departure_datetime.strftime("%H:%M") if leg.departure_datetime else "",
-                "arrival_time": leg.arrival_datetime.strftime("%H:%M") if leg.arrival_datetime else "",
+                "departure_time": leg.departure_datetime.strftime("%H:%M")
+                if leg.departure_datetime
+                else "",
+                "arrival_time": leg.arrival_datetime.strftime("%H:%M")
+                if leg.arrival_datetime
+                else "",
                 "duration": flight.duration or 0,
                 "stops": flight.stops,
                 "origin": str(leg.departure_airport.name),
@@ -375,10 +404,18 @@ def _airline_display_name(airline_enum) -> str:
     name = str(airline_enum.name).lstrip("_")
     # Common mappings
     known = {
-        "AA": "American Airlines", "DL": "Delta Air Lines", "UA": "United Airlines",
-        "WN": "Southwest Airlines", "B6": "JetBlue", "NK": "Spirit Airlines",
-        "F9": "Frontier Airlines", "AS": "Alaska Airlines", "MX": "Breeze Airways",
-        "G4": "Allegiant Air", "SY": "Sun Country", "HA": "Hawaiian Airlines",
+        "AA": "American Airlines",
+        "DL": "Delta Air Lines",
+        "UA": "United Airlines",
+        "WN": "Southwest Airlines",
+        "B6": "JetBlue",
+        "NK": "Spirit Airlines",
+        "F9": "Frontier Airlines",
+        "AS": "Alaska Airlines",
+        "MX": "Breeze Airways",
+        "G4": "Allegiant Air",
+        "SY": "Sun Country",
+        "HA": "Hawaiian Airlines",
     }
     return known.get(name, name)
 
@@ -387,6 +424,7 @@ def _resolve_airport_safe(code: str):
     """Safely resolve airport code, returning None on failure."""
     try:
         from fli.core import resolve_airport
+
         return resolve_airport(code.strip().upper())
     except Exception:
         return None
@@ -480,15 +518,17 @@ def _search_hotels_sync(city: str, checkin: str, checkout: str) -> list[dict]:
                     pass
 
             hotel_url = f"https://www.google.com/travel/hotels?q=hotels+in+{urllib.parse.quote(city)}+checkin+{checkin}+checkout+{checkout}"
-            hotels.append({
-                "name": h.get("name", "Unknown"),
-                "price_per_night": h.get("price_per_night", "N/A"),
-                "total_price": total_str,
-                "total_price_float": total_f,
-                "rating": h.get("rating", "N/A"),
-                "city": city,
-                "url": hotel_url,
-            })
+            hotels.append(
+                {
+                    "name": h.get("name", "Unknown"),
+                    "price_per_night": h.get("price_per_night", "N/A"),
+                    "total_price": total_str,
+                    "total_price_float": total_f,
+                    "rating": h.get("rating", "N/A"),
+                    "city": city,
+                    "url": hotel_url,
+                }
+            )
         return hotels
 
     except Exception as e:
@@ -608,8 +648,13 @@ async def search_dates_async(
     return await loop.run_in_executor(
         _executor,
         _search_dates_sync,
-        origin, destination, start_date, end_date,
-        trip_duration, is_round_trip, max_stops,
+        origin,
+        destination,
+        start_date,
+        end_date,
+        trip_duration,
+        is_round_trip,
+        max_stops,
     )
 
 
@@ -619,7 +664,9 @@ async def search_hotels_async(city: str, checkin: str, checkout: str) -> list[di
     return await loop.run_in_executor(
         _executor,
         _search_hotels_sync,
-        city, checkin, checkout,
+        city,
+        checkin,
+        checkout,
     )
 
 
@@ -671,14 +718,16 @@ async def stream_flight_search(
                     curr = start_dt
                     while curr <= end_dt:
                         if departure_days is None or curr.weekday() in departure_days:
-                            trips.append({
-                                "origin": orig.strip().upper(),
-                                "destination": dest.strip().upper(),
-                                "depart": curr.strftime("%Y-%m-%d"),
-                                "return": None,
-                                "cabin": cabin,
-                                "label": f"{orig}→{dest} ({curr.strftime('%b %d')}) [{cabin}]",
-                            })
+                            trips.append(
+                                {
+                                    "origin": orig.strip().upper(),
+                                    "destination": dest.strip().upper(),
+                                    "depart": curr.strftime("%Y-%m-%d"),
+                                    "return": None,
+                                    "cabin": cabin,
+                                    "label": f"{orig}→{dest} ({curr.strftime('%b %d')}) [{cabin}]",
+                                }
+                            )
                         curr += timedelta(days=1)
                 else:
                     # Round-trip: each date × each duration
@@ -688,25 +737,39 @@ async def stream_flight_search(
                             if departure_days is None or curr.weekday() in departure_days:
                                 ret_dt = curr + timedelta(days=dur)
                                 if ret_dt <= end_dt + timedelta(days=max(durations)):
-                                    trips.append({
-                                        "origin": orig.strip().upper(),
-                                        "destination": dest.strip().upper(),
-                                        "depart": curr.strftime("%Y-%m-%d"),
-                                        "return": ret_dt.strftime("%Y-%m-%d"),
-                                        "cabin": cabin,
-                                        "label": f"{orig}→{dest} ({curr.strftime('%b %d')}, {dur}d) [{cabin}]",
-                                    })
+                                    trips.append(
+                                        {
+                                            "origin": orig.strip().upper(),
+                                            "destination": dest.strip().upper(),
+                                            "depart": curr.strftime("%Y-%m-%d"),
+                                            "return": ret_dt.strftime("%Y-%m-%d"),
+                                            "cabin": cabin,
+                                            "label": f"{orig}→{dest} ({curr.strftime('%b %d')}, {dur}d) [{cabin}]",
+                                        }
+                                    )
                             curr += timedelta(days=1)
 
     total = len(trips)
-    yield {"event": "status", "data": {"message": f"Scanning {total} flight combinations...", "total": total}}
+    if total > MAX_TRIP_PERMUTATIONS:
+        yield {
+            "event": "error",
+            "data": {
+                "message": f"Too many combinations ({total} > {MAX_TRIP_PERMUTATIONS}). Narrow dates, airports, cabins, or durations.",
+                "total": total,
+            },
+        }
+        return
+    yield {
+        "event": "status",
+        "data": {"message": f"Scanning {total} flight combinations...", "total": total},
+    }
 
     # Process in batches — fli client rate-limits (~10 req/s); 8 parallel stays safe
     BATCH_SIZE = 8
     completed = 0
     for i in range(0, len(trips), BATCH_SIZE):
-        batch = trips[i:i + BATCH_SIZE]
-        
+        batch = trips[i : i + BATCH_SIZE]
+
         async def fetch_trip(trip):
             try:
                 trip_opts = FlightSearchOptions(
@@ -741,14 +804,20 @@ async def stream_flight_search(
                 return trip, []
 
         batch_results = await asyncio.gather(*(fetch_trip(t) for t in batch))
-        
+
         for trip, results in batch_results:
             completed += 1
             if results:
                 best = results[0]
-                flight_url = best.get("booking_url") or best.get("url") or _build_google_flights_url(
-                    trip["origin"], trip["destination"],
-                    trip["depart"], trip.get("return"),
+                flight_url = (
+                    best.get("booking_url")
+                    or best.get("url")
+                    or _build_google_flights_url(
+                        trip["origin"],
+                        trip["destination"],
+                        trip["depart"],
+                        trip.get("return"),
+                    )
                 )
                 yield {
                     "event": "flight_found",
@@ -804,45 +873,76 @@ async def stream_combined_search(
                 while curr <= end_dt:
                     ret_dt = curr + timedelta(days=dur)
                     if ret_dt <= end_dt + timedelta(days=max(durations)):
-                        trips.append({
-                            "origin": orig.strip().upper(),
-                            "destination": dest.strip().upper(),
-                            "depart": curr.strftime("%Y-%m-%d"),
-                            "return": ret_dt.strftime("%Y-%m-%d"),
-                            "label": f"{orig}→{dest} ({curr.strftime('%b %d')}, {dur}d)",
-                        })
+                        trips.append(
+                            {
+                                "origin": orig.strip().upper(),
+                                "destination": dest.strip().upper(),
+                                "depart": curr.strftime("%Y-%m-%d"),
+                                "return": ret_dt.strftime("%Y-%m-%d"),
+                                "label": f"{orig}→{dest} ({curr.strftime('%b %d')}, {dur}d)",
+                            }
+                        )
                     curr += timedelta(days=1)
 
     total = len(trips)
-    yield {"event": "status", "data": {"message": f"Analyzing {total} trip combinations...", "total": total}}
+    if total > MAX_TRIP_PERMUTATIONS:
+        yield {
+            "event": "error",
+            "data": {
+                "message": f"Too many combinations ({total} > {MAX_TRIP_PERMUTATIONS}). Narrow dates, airports, or durations.",
+                "total": total,
+            },
+        }
+        return
+    yield {
+        "event": "status",
+        "data": {"message": f"Analyzing {total} trip combinations...", "total": total},
+    }
 
     all_results = []
     search_opts = options or FlightSearchOptions(max_stops=max_stops)
 
+    loop = asyncio.get_running_loop()
+    errors = 0
     for i, trip in enumerate(trips):
         try:
-            flights = _search_flights_sync(
-                origin=trip["origin"],
-                destination=trip["destination"],
-                departure_date=trip["depart"],
-                return_date=trip["return"],
-                options=search_opts,
+            # Sync searches must run in the executor, never on the event loop.
+            flights = await loop.run_in_executor(
+                _executor,
+                lambda trip=trip: _search_flights_sync(
+                    origin=trip["origin"],
+                    destination=trip["destination"],
+                    departure_date=trip["depart"],
+                    return_date=trip["return"],
+                    options=search_opts,
+                ),
             )
 
             if flights:
                 best_flight = flights[0]
 
                 dest_city = hotel_city_override or iata_to_city(trip["destination"])
-                hotels = _search_hotels_sync(dest_city, trip["depart"], trip["return"])
+                hotels = await loop.run_in_executor(
+                    _executor,
+                    lambda trip=trip, dest_city=dest_city: _search_hotels_sync(
+                        dest_city, trip["depart"], trip["return"]
+                    ),
+                )
 
                 if hotels:
                     best_hotel = hotels[0]
                     h_total = best_hotel.get("total_price_float", 0)
                     total_cost = best_flight["price"] + h_total
 
-                    flight_url = best_flight.get("booking_url") or best_flight.get("url") or _build_google_flights_url(
-                        trip["origin"], trip["destination"],
-                        trip["depart"], trip["return"],
+                    flight_url = (
+                        best_flight.get("booking_url")
+                        or best_flight.get("url")
+                        or _build_google_flights_url(
+                            trip["origin"],
+                            trip["destination"],
+                            trip["depart"],
+                            trip["return"],
+                        )
                     )
 
                     result = {
@@ -852,7 +952,9 @@ async def stream_combined_search(
                         "return_date": trip["return"],
                         "flight": {
                             "price": best_flight["price"],
-                            "airline": best_flight.get("airline_name", best_flight.get("airline", "")),
+                            "airline": best_flight.get(
+                                "airline_name", best_flight.get("airline", "")
+                            ),
                             "departure_time": best_flight.get("departure_time", ""),
                             "stops": best_flight.get("stops", 0),
                             "url": flight_url,
@@ -870,7 +972,9 @@ async def stream_combined_search(
                     all_results.append(result)
 
         except Exception as e:
+            errors += 1
             logger.warning(f"Combined search error for {trip['label']}: {e}")
+            yield {"event": "search_error", "data": {"trip": trip["label"], "error": str(e)}}
 
         yield {
             "event": "progress",
@@ -883,7 +987,10 @@ async def stream_combined_search(
     for result in all_results:
         yield {"event": "trip_found", "data": result}
 
-    yield {"event": "complete", "data": {"message": "Analysis complete", "count": len(all_results)}}
+    yield {
+        "event": "complete",
+        "data": {"message": "Analysis complete", "count": len(all_results), "errors": errors},
+    }
 
 
 def _build_google_flights_url(origin: str, dest: str, depart: str, ret: str | None = None) -> str:
@@ -891,4 +998,6 @@ def _build_google_flights_url(origin: str, dest: str, depart: str, ret: str | No
     if ret:
         return f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}+on+{depart}+through+{ret}"
     else:
-        return f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}+on+{depart}"
+        return (
+            f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}+on+{depart}"
+        )

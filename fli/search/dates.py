@@ -308,6 +308,16 @@ class SearchDates:
         from_date = datetime.strptime(filters.from_date, "%Y-%m-%d")
         to_date = datetime.strptime(filters.to_date, "%Y-%m-%d")
 
+        # Cap applies to every transport, calendar included: check before
+        # the probe so a stub page cannot bypass the limit.
+        range_days = (to_date - from_date).days + 1
+        if range_days > MAX_DATES_PER_SEARCH:
+            raise ValueError(
+                f"This date search covers {range_days} dates, above the "
+                f"{MAX_DATES_PER_SEARCH}-date limit. Narrow the range "
+                "(or run several smaller searches)."
+            )
+
         if browser_fallback_enabled() and not self._page_still_prices(
             filters, currency=currency, language=language, country=country
         ):
