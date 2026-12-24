@@ -39,6 +39,19 @@ def pin_today(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _browser_fallback_only_when_live(monkeypatch, request):
+    """Keep offline tests from launching Chrome.
+
+    Live searches may fall back to a real browser when Google's page no
+    longer inlines flight rows. Every other test feeds canned pages, and a
+    stub payload must keep raising the same parse error it raises today
+    rather than starting Chrome on the developer machine.
+    """
+    if request.node.get_closest_marker("live") is None:
+        monkeypatch.setenv("FLI_BROWSER", "0")
+
+
+@pytest.fixture(autouse=True)
 def _scrub_ca_bundle_env(monkeypatch):
     """Clear FLI_CA_BUNDLE / CURL_CA_BUNDLE / REQUESTS_CA_BUNDLE for every test.
 

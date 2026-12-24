@@ -5,10 +5,12 @@
   command = "echo 'Publishing committed public/'; test -f public/index.html"
   publish = "public"
   # Skip Git builds only when public/ (or this file) is unchanged vs last deploy.
-  # Exit 0 = skip, exit 1 = build. Any other git exit (missing CACHED_COMMIT_REF
-  # after a force-push) must be mapped to 1, or Netlify reports "no content change"
-  # and leaves production on a stale SHA.
-  ignore = "git rev-parse --verify --quiet $CACHED_COMMIT_REF >/dev/null && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- public netlify.toml; test $? -eq 0"
+  # Exit 0 = skip, exit 1 = build.
+  # Netlify treats a skipped ignore as a failed deploy and emails "Deploy failed".
+  # A fresh clone has no cache, so CACHED_COMMIT_REF is empty or equal to
+  # COMMIT_REF; `git diff --quiet` then exits 0 and every daily push is skipped.
+  # Build in that case, and whenever git cannot compare the two SHAs.
+  ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- public netlify.toml; status=$?; if [ \"$status\" -eq 0 ]; then exit 0; else exit 1; fi"
 
 # Security headers for the public flight dashboard
 [[headers]]

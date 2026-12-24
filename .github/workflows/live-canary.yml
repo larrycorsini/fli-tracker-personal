@@ -47,11 +47,12 @@ jobs:
   live-canary:
     name: Live search canary
     runs-on: ubuntu-latest
-    # Worst case: initial 7m pytest + two --last-failed retries (each up to
-    # 7m) + two 30s pauses ≈ 22.5 min, plus setup/issue overhead (~2-3 min).
+    # Worst case: initial 35m pytest + two --last-failed retries (each up to
+    # 20m) + two 30s pauses, plus setup. Browser-backed searches are slower
+    # than the old page fetch, so the previous 7-minute cap is too short.
     # A hang inside a single pytest pass is still caught by that step's own
     # `timeout` well before the job itself would be killed.
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
 
@@ -79,6 +80,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev --extra mcp
 
+      - name: Install Chrome display support
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null; then
+            echo "Google Chrome is required for the live search fallback" >&2
+            exit 1
+          fi
+
       - name: Run live tests (retry failed cases after a transient)
         id: live
         env:
@@ -86,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          timeout 7m uv run pytest tests/ -m live --live -vv --junitxml=live-junit-1.xml
+          timeout 35m uv run pytest tests/ -m live --live -vv --junitxml=live-junit-1.xml
           first_status=$?
           set -e
 
@@ -101,13 +112,13 @@ jobs:
           attempt=1
           max_retries=2
           while [ "$attempt" -le "$max_retries" ]; do
-            echo "First/previous run had failures or hit its 7-minute limit" \
+            echo "First/previous run had failures or hit its 35-minute limit" \
                  "(exit non-zero). Pausing 30s, then retry $attempt/$max_retries" \
                  "of --last-failed only."
             sleep 30
 
             set +e
-            timeout 7m uv run pytest tests/ -m live --live --last-failed -vv \
+            timeout 20m uv run pytest tests/ -m live --live --last-failed -vv \
               --junitxml="live-junit-$((attempt + 1)).xml"
             retry_status=$?
             set -e

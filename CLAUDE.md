@@ -128,13 +128,22 @@ page's JavaScript can produce, so the client issues
 `AF_initDataCallback` blob keyed `ds:1`. Request encoding lives in
 `fli/search/_tfs.py` and `fli/search/_proto.py`.
 
+The public page later started serving a stub `ds:1` with no flight rows.
+When that happens, `fli/search/_browser.py` opens a real Chrome window
+(headed, not WebDriver), fills the Google Flights form, and reads the
+signed shopping or calendar response. `FLI_BROWSER=0` disables that
+fallback; `FLI_CHROME_PATH` overrides the Chrome binary. Headless Chrome
+is rejected by Google, so Linux/CI starts Xvfb when `DISPLAY` is unset.
+
 Consequences to keep in mind when changing search code:
 
 - `emissions`, `bags` and `exclude_basic_economy` have no `tfs` field and no
   post-hoc equivalent; `unsupported_filters()` names them and the caller warns.
 - Airline include/exclude, price cap, max duration and departure windows are
-  applied after fetching by `apply_client_side_filters()`; stops, cabin,
-  passengers, alliances and layover bounds are encoded into the request.
+  applied after fetching by `apply_client_side_filters()`. Stops, cabin,
+  passengers, alliances and layover bounds are encoded into the `tfs`
+  request. The Chrome fallback searches the unfiltered form, so that same
+  pass also enforces stops, alliances and layover bounds.
 - Multi-city raises `SearchUnsupportedError` — the page inlines no rows for it.
 - `get_booking_options` hits `GetBookingResults`, which is still gated, so it
   currently raises `SearchRejectedError`. Booking deep links (`tfs`) are built

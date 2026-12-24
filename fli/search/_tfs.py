@@ -18,10 +18,11 @@ Scope note: ``tfs`` carries trip type, segments, stop limit, cabin,
 passengers, alliances and layover restrictions. Filters with no known
 ``tfs`` field (airline include/exclude, price cap, duration, departure
 window) are applied to the decoded results instead — see
-:func:`apply_client_side_filters`. Anything that can be
-neither encoded nor filtered after the fact is reported by
-:func:`unsupported_filters` so the caller can warn rather than silently
-return results that ignore it.
+:func:`apply_client_side_filters`. The Chrome fallback searches the
+unfiltered form, so that same pass also enforces stops, alliances and
+layover bounds. Anything that can be neither encoded nor filtered after
+the fact is reported by :func:`unsupported_filters` so the caller can
+warn rather than silently return results that ignore it.
 
 Multi-city is out of reach here entirely: the page inlines no rows for it,
 so :func:`build_tfs` refuses those searches rather than returning the first
@@ -82,6 +83,87 @@ def _iata(value: Any) -> str:
     """Return the bare IATA code for an ``Airport``/``Airline`` enum or string."""
     name = getattr(value, "name", None)
     return (name or str(value)).removeprefix("_")
+
+
+# Alliance membership used when a Chrome search returns the unfiltered board.
+# Include the carriers the live alliance tests already treat as members.
+_ALLIANCE_MEMBERS = {
+    "ONEWORLD": frozenset(
+        {
+            "AA",
+            "AS",
+            "AT",
+            "AY",
+            "BA",
+            "CX",
+            "FJ",
+            "IB",
+            "JL",
+            "MH",
+            "QF",
+            "QR",
+            "RJ",
+            "S7",
+            "UL",
+            "WY",
+        }
+    ),
+    "SKYTEAM": frozenset(
+        {
+            "AF",
+            "AM",
+            "AR",
+            "CI",
+            "DL",
+            "GA",
+            "KE",
+            "KL",
+            "KQ",
+            "ME",
+            "MF",
+            "MU",
+            "OK",
+            "RO",
+            "SK",
+            "SU",
+            "SV",
+            "UX",
+            "VN",
+            "VS",
+            "XK",
+        }
+    ),
+    "STAR_ALLIANCE": frozenset(
+        {
+            "A3",
+            "AC",
+            "AI",
+            "AV",
+            "AZ",
+            "BR",
+            "CA",
+            "CM",
+            "ET",
+            "EW",
+            "LH",
+            "LO",
+            "LX",
+            "MS",
+            "NH",
+            "NZ",
+            "OS",
+            "OZ",
+            "SA",
+            "SN",
+            "SQ",
+            "TG",
+            "TK",
+            "TP",
+            "UA",
+            "ZH",
+        }
+    ),
+}
 
 
 def _legs_of(flight: FlightResult) -> list[LegSpec]:
@@ -266,9 +348,20 @@ def apply_client_side_filters(flights: list[Any], filters: Any) -> list[Any]:
     """
     airlines = {_iata(a) for a in (getattr(filters, "airlines", None) or [])}
     excluded = {_iata(a) for a in (getattr(filters, "airlines_exclude", None) or [])}
+    alliances = [
+        _ALLIANCE_MEMBERS.get(getattr(item, "value", item), frozenset())
+        for item in (getattr(filters, "alliances", None) or [])
+    ]
+    excluded_alliances = [
+        _ALLIANCE_MEMBERS.get(getattr(item, "value", item), frozenset())
+        for item in (getattr(filters, "alliances_exclude", None) or [])
+    ]
     max_duration = getattr(filters, "max_duration", None)
     price_limit = getattr(filters, "price_limit", None)
     max_price = getattr(price_limit, "max_price", None)
+    stops = getattr(filters, "stops", None)
+    stop_limit = stops.value - 1 if stops is not None and getattr(stops, "value", 0) else None
+    layovers = getattr(filters, "layover_restrictions", None)
 
     # These rows describe whichever segment the caller is still choosing, not
     # necessarily the outbound one. `_expand_multi_leg` pins a segment by
@@ -294,14 +387,42 @@ def apply_client_side_filters(flights: list[Any], filters: Any) -> list[Any]:
             continue
         if excluded and carriers & excluded:
             continue
+        if alliances and not any(carriers <= members for members in alliances):
+            continue
+        if excluded_alliances and any(carriers & members for members in excluded_alliances):
+            continue
         if max_duration is not None and flight.duration and flight.duration > max_duration:
             continue
         if max_price is not None and flight.price and flight.price > max_price:
+            continue
+        if stop_limit is not None and flight.stops > stop_limit:
+            continue
+        if not _within_layover_limits(flight, layovers):
             continue
         if not _within_window(flight, window):
             continue
         out.append(flight)
     return out
+
+
+def _within_layover_limits(flight: Any, restrictions: Any) -> bool:
+    """Whether every layover honours the requested airports and durations."""
+    if restrictions is None:
+        return True
+    hops = getattr(flight, "layovers", None) or []
+    if getattr(flight, "stops", 0) and not hops:
+        return False
+    airports = {_iata(airport) for airport in (getattr(restrictions, "airports", None) or [])}
+    minimum = getattr(restrictions, "min_duration", None)
+    maximum = getattr(restrictions, "max_duration", None)
+    for hop in hops:
+        if airports and _iata(hop.airport) not in airports:
+            return False
+        if minimum is not None and hop.duration < minimum:
+            return False
+        if maximum is not None and hop.duration > maximum:
+            return False
+    return True
 
 
 def _within_window(flight: Any, restrictions: Any) -> bool:

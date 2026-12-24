@@ -19,6 +19,7 @@ from fli.models import (
     FlightResult,
     FlightSearchFilters,
     FlightSegment,
+    Layover,
     LayoverRestrictions,
     MaxStops,
     PassengerInfo,
@@ -522,6 +523,32 @@ class TestClientSideFilters:
         )
         kept = apply_client_side_filters([_flight(hour=6), _flight(hour=20)], spec)
         assert [f.legs[0].departure_datetime.hour for f in kept] == [6]
+
+    def test_alliance_include_keeps_only_member_carriers(self):
+        flights = [_flight(Airline.AA), _flight(Airline.DL)]
+        spec = _filters([("JFK", "LAX", OUTBOUND_DATE)])
+        spec.alliances = [Alliance.ONEWORLD]
+        kept = apply_client_side_filters(flights, spec)
+        assert [leg.airline for flight in kept for leg in flight.legs] == [Airline.AA]
+
+    def test_alliance_exclude_drops_member_carriers(self):
+        flights = [_flight(Airline.AA), _flight(Airline.DL)]
+        spec = _filters([("JFK", "LAX", OUTBOUND_DATE)])
+        spec.alliances_exclude = [Alliance.ONEWORLD]
+        kept = apply_client_side_filters(flights, spec)
+        assert [leg.airline for flight in kept for leg in flight.legs] == [Airline.DL]
+
+    def test_min_layover_drops_short_connections(self):
+        short = _flight(Airline.AA)
+        short.stops = 1
+        short.layovers = [Layover(airport=Airport.ORD, duration=45)]
+        long = _flight(Airline.DL)
+        long.stops = 1
+        long.layovers = [Layover(airport=Airport.ORD, duration=150)]
+        spec = _filters([("JFK", "LAX", OUTBOUND_DATE)])
+        spec.layover_restrictions = LayoverRestrictions(min_duration=120)
+        kept = apply_client_side_filters([short, long], spec)
+        assert [flight.legs[0].airline for flight in kept] == [Airline.DL]
 
     def test_no_filters_keeps_everything(self):
         flights = [_flight(Airline.AA), _flight(Airline.DL)]

@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from fli.core import extract_currency_from_price_token
 from fli.models import DateSearchFilters, FlightResult, PassengerInfo
 from fli.models.google_flights.base import TripType, earliest_searchable_date
+from fli.search._browser import browser_fallback_enabled, calendar_rows, payload_has_flight_slots
 from fli.search._concurrency import parallel_map
 from fli.search._decoders import parse_flight_row
 from fli.search._tfs import (
@@ -307,6 +308,16 @@ class SearchDates:
         from_date = datetime.strptime(filters.from_date, "%Y-%m-%d")
         to_date = datetime.strptime(filters.to_date, "%Y-%m-%d")
 
+        if browser_fallback_enabled() and not self._page_still_prices(
+            filters, currency=currency, language=language, country=country
+        ):
+            return self._search_from_calendar(
+                filters,
+                currency=currency,
+                language=language,
+                country=country,
+            )
+
         # Build every chunk descriptor up front so the per-date requests share
         # no mutable state. This both enables parallel execution and fixes a
         # latent bug in the previous sequential version: each chunk rewrote
@@ -397,6 +408,93 @@ class SearchDates:
             return False
         logger.warning(SPARSE_PASSENGER_MIX_WARNING)
         return True
+
+    def _page_still_prices(
+        self,
+        filters: DateSearchFilters,
+        *,
+        currency: str | None,
+        language: str | None,
+        country: str | None,
+    ) -> bool:
+        """Whether one search page still carries flight-row slots.
+
+        A transport failure here is not fatal: the Chrome calendar is the
+        fallback. A page that still has the slots keeps the existing sweep,
+        which is what the offline fixtures exercise.
+        """
+        day = filters.parsed_from_date
+        if day.date() < earliest_searchable_date():
+            day = datetime.combine(earliest_searchable_date(), datetime.min.time())
+        dates = [day.strftime("%Y-%m-%d")]
+        if filters.trip_type == TripType.ROUND_TRIP:
+            trip_days = filters.duration or 0
+            dates.append((day + timedelta(days=trip_days)).strftime("%Y-%m-%d"))
+        url = page_url(build_tfs(filters, travel_dates=dates), currency, language, country)
+        try:
+            payload = fetch_payload(self.client, url)
+        except Exception as exc:  # noqa: BLE001 — probe failure means try the calendar
+            logger.info("Date-page probe failed (%s); trying the Chrome calendar", exc)
+            return False
+        return payload_has_flight_slots(payload)
+
+    def _search_from_calendar(
+        self,
+        filters: DateSearchFilters,
+        *,
+        currency: str | None,
+        language: str | None,
+        country: str | None,
+    ) -> list[DatePrice] | None:
+        """Price ``filters`` from Chrome's calendar picker.
+
+        The calendar cannot honour airline include/exclude or a stop limit.
+        Those filters still apply to the later flight search; the prices
+        here are the cheapest fare Google shows for the route and cabin.
+        """
+        if filters.airlines or filters.airlines_exclude or filters.stops.value:
+            logger.warning(
+                "Calendar prices cannot apply airline or stop filters; "
+                "the follow-up flight search still does."
+            )
+        rows = calendar_rows(filters, currency=currency, language=language, country=country)
+        start = filters.parsed_from_date.date()
+        end = filters.parsed_to_date.date()
+        floor = earliest_searchable_date()
+        max_price = filters.price_limit.max_price if filters.price_limit else None
+        results: list[DatePrice] = []
+        for row in rows:
+            price = self.__parse_price(row)
+            if price is None:
+                continue
+            if max_price is not None and price > max_price:
+                continue
+            try:
+                parsed = self.__parse_date(row, filters.trip_type)
+            except (TypeError, ValueError):
+                continue
+            depart = parsed[0].date()
+            if depart < start or depart > end or depart < floor:
+                continue
+            trip_days = filters.duration
+            if trip_days is None and len(filters.flight_segments) > 1:
+                trip_days = (
+                    filters.flight_segments[1].parsed_travel_date
+                    - filters.flight_segments[0].parsed_travel_date
+                ).days
+            if filters.trip_type == TripType.ROUND_TRIP and trip_days:
+                expected = parsed[0] + timedelta(days=trip_days)
+                parsed = (parsed[0], expected)
+            token_currency = self.__parse_currency(row)
+            results.append(
+                DatePrice(
+                    date=parsed,
+                    price=price,
+                    currency=token_currency or currency,
+                )
+            )
+        results.sort(key=lambda item: item.date[0])
+        return results or None
 
     def _days_in(self, filters: DateSearchFilters) -> list[datetime]:
         """List every date in one chunk's ``from_date``..``to_date`` range."""

@@ -24,6 +24,11 @@ from fli.models import (
     SeatType,
 )
 from fli.models.google_flights.base import SortBy, TripType
+from fli.search._browser import (
+    browser_fallback_enabled,
+    payload_has_flight_slots,
+    shopping_payload,
+)
 from fli.search._concurrency import parallel_map
 from fli.search._decoders import (
     _try_parse_booking_row,  # noqa: F401 — back-compat re-export for tests
@@ -349,6 +354,23 @@ class SearchFlights:
 
         url = page_url(build_tfs(filters), currency, language, country)
         inner = fetch_payload(self.client, url)
+        if not payload_has_flight_slots(inner):
+            # The public page now serves a stub ``ds:1`` with no flight rows.
+            # A real Chrome window still gets the signed shopping response.
+            if browser_fallback_enabled():
+                logger.info("Search page carried no flight rows; retrying in Chrome")
+                inner = shopping_payload(
+                    filters,
+                    currency=currency,
+                    language=language,
+                    country=country,
+                )
+            elif inner is None:
+                raise SearchParseError(
+                    "Search page carried no ds:1 payload — Google may have changed "
+                    "the page shape, or served a consent/blocked page instead."
+                )
+
         if inner is None:
             raise SearchParseError(
                 "Search page carried no ds:1 payload — Google may have changed "
