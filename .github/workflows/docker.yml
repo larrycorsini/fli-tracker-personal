@@ -10,6 +10,7 @@ on:
       - "pyproject.toml"
       - "uv.lock"
       - "Dockerfile"
+      - "README.md"
       - ".github/workflows/docker.yml" 
   release:
     types: [published]

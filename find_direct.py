@@ -560,6 +560,9 @@ def main(argv: list[str] | None = None) -> int:
             # Keep still-bookable prior fares instead of checkpointing an
             # empty region for the whole off-season.
             restore_prior_region_if_empty(region_name, all_results, prior_results)
+            # Persist now: off-season regions are last in REGIONS, so no
+            # later checkpoint write would save the restored fares.
+            atomic_write_json(OUTPUT_JSON, all_results)
             continue
         if all_results[region_name] and not args.force:
             log.info(

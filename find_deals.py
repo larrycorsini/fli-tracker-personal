@@ -828,7 +828,9 @@ def main(argv: list[str] | None = None) -> int:
         prior_deals = []
 
     today_dests = destinations_for_run(is_test=args.test)
-    searched_airports = {d["airport"] for d in today_dests}
+    # Only destinations whose search actually ran replace their prior deals;
+    # a failed/empty shortlist preserves yesterday's deals for that airport.
+    searched_airports: set[str] = set()
 
     today = datetime.now()
     start_date = (today + timedelta(days=PREMIUM_DATE_OFFSET_START)).strftime("%Y-%m-%d")
@@ -880,6 +882,7 @@ def main(argv: list[str] | None = None) -> int:
                     log.info("%s: %d award-only deals from seats.aero", airport, len(award_only))
             continue
 
+        searched_airports.add(airport)
         dest_deals: list[dict] = []
         flight_calls = 0
         for _slc_origin, _dest, out_date, ret_date, cabin, trip_duration in shortlist:

@@ -206,6 +206,13 @@ def parse_alliances(codes: list[str] | None) -> list[Alliance] | None:
     if not codes:
         return None
 
+    # Normalize multi-word names before whitespace splitting.
+    codes = [
+        item.lower()
+        .replace("star alliance", "STAR_ALLIANCE")
+        .replace("star-alliance", "STAR_ALLIANCE")
+        for item in codes
+    ]
     expanded: list[str] = [
         token.strip().upper().replace(" ", "_").replace("-", "_")
         for item in codes

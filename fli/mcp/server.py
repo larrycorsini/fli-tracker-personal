@@ -223,6 +223,8 @@ class FlightSearchParams(BaseModel):
     )
     top_n: int = Field(
         5,
+        ge=1,
+        le=10,
         description=(
             "Round-trip only: number of outbound options to expand into return-flight "
             "combinations. Cost is `1 + top_n` page fetches (one outbound search plus one "

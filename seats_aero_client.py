@@ -89,13 +89,22 @@ def _load_usage() -> dict[str, Any]:
             "run_count": 0,
         }
     if not isinstance(data, dict):
-        return {"utc_date": _utc_today(), "daily_count": 0, "run_count": 0}
+        return {
+            "utc_date": _utc_today(),
+            "daily_count": SEATS_AERO_DAILY_LIMIT,
+            "run_count": 0,
+        }
     if data.get("utc_date") != _utc_today():
         return {"utc_date": _utc_today(), "daily_count": 0, "run_count": 0}
+    try:
+        daily_count = int(data.get("daily_count", 0))
+        run_count = int(data.get("run_count", 0))
+    except (TypeError, ValueError):
+        daily_count, run_count = SEATS_AERO_DAILY_LIMIT, 0
     return {
         "utc_date": _utc_today(),
-        "daily_count": int(data.get("daily_count", 0)),
-        "run_count": int(data.get("run_count", 0)),
+        "daily_count": daily_count,
+        "run_count": run_count,
     }
 
 

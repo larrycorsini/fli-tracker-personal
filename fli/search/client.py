@@ -130,8 +130,13 @@ def _is_retryable(exc: BaseException) -> bool:
     if isinstance(exc, SearchCertificateError):
         return False
     if isinstance(exc, SearchHTTPError):
-        return exc.status_code == 429 or (exc.status_code or 0) >= 500
-    return isinstance(exc, SearchTimeoutError | SearchConnectionError)
+        # Unknown status (no response attached) is treated as transient.
+        return exc.status_code is None or exc.status_code == 429 or exc.status_code >= 500
+    if isinstance(exc, SearchTimeoutError | SearchConnectionError):
+        return True
+    # Bare SearchClientError = unclassified curl failure (recv reset, HTTP/2
+    # stream error) — exactly the flaky cases retry exists for.
+    return type(exc) is SearchClientError
 
 
 class Client:

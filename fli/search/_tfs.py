@@ -384,11 +384,11 @@ def apply_client_side_filters(flights: list[Any], filters: Any) -> list[Any]:
     for flight in flights:
         carriers = {_iata(leg.airline) for leg in flight.legs}
         # Include means every leg on a listed carrier, not just any leg.
-        if airlines and not carriers <= airlines:
+        if airlines and (not carriers or not carriers <= airlines):
             continue
         if excluded and carriers & excluded:
             continue
-        if alliances and not any(carriers <= members for members in alliances):
+        if alliances and (not carriers or not any(carriers <= members for members in alliances)):
             continue
         if excluded_alliances and any(carriers & members for members in excluded_alliances):
             continue

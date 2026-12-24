@@ -45,10 +45,21 @@ cd "$PROJECT" || exit 1
 # interleave checkpoint writes and competing git pushes.
 LOCK_DIR="$PROJECT/.daily-search.lock"
 if ! mkdir "$LOCK_DIR" 2>/dev/null; then
-  echo "ERROR: another daily search run holds $LOCK_DIR — exiting" >>"$LOG_FILE"
-  exit 1
+  # Steal a stale lock (SIGKILL/reboot skips the EXIT trap): dead PID or
+  # older than 6 hours means no live run holds it.
+  lock_pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || echo "")"
+  lock_age=$(( $(date +%s) - $(stat -f%m "$LOCK_DIR" 2>/dev/null || echo 0) ))
+  if { [[ -n "$lock_pid" ]] && ! kill -0 "$lock_pid" 2>/dev/null; } || [[ $lock_age -gt 21600 ]]; then
+    echo "WARN: stealing stale daily-search lock (pid=${lock_pid:-unknown} age=${lock_age}s)" >>"$LOG_FILE"
+    rm -rf "$LOCK_DIR"
+    mkdir "$LOCK_DIR" || exit 1
+  else
+    echo "ERROR: another daily search run holds $LOCK_DIR — exiting" >>"$LOG_FILE"
+    exit 1
+  fi
 fi
-trap 'rmdir "$LOCK_DIR" 2>/dev/null' EXIT
+echo $$ >"$LOCK_DIR/pid"
+trap 'rm -rf "$LOCK_DIR" 2>/dev/null' EXIT
 
 # Rotate the log when it passes ~5 MB so it cannot grow forever.
 if [[ -f "$LOG_FILE" ]] && [[ $(stat -f%z "$LOG_FILE" 2>/dev/null || echo 0) -gt 5242880 ]]; then
@@ -69,14 +80,21 @@ deploy_public_via_git() {
   report_date="$(date +%Y-%m-%d)"
   remote_url="$(git remote get-url personal 2>/dev/null || echo "personal (unknown)")"
 
-  git add public/index.html public/heatmap.html public/history.html public/manifest.json public/sw.js public/_headers public/data/flights.json public/data/premium-deals.json public/data/prior_prices.json
+  if [[ "$(git branch --show-current)" != "main" ]]; then
+    echo "ERROR: checkout is not on main — skipping daily commit/push"
+    return 1
+  fi
 
-  if git diff --staged --quiet; then
+  local public_files=(public/index.html public/heatmap.html public/history.html public/manifest.json public/sw.js public/_headers public/data/flights.json public/data/premium-deals.json public/data/prior_prices.json)
+  git add "${public_files[@]}"
+
+  if git diff --staged --quiet -- "${public_files[@]}"; then
     echo "INFO: No public/ changes to commit — skipping git push"
     return 0
   fi
 
-  if ! git commit -m "chore: daily flight report ${report_date}"; then
+  # Commit only the report paths, never anything else already staged.
+  if ! git commit -m "chore: daily flight report ${report_date}" -- "${public_files[@]}"; then
     echo "ERROR: git commit failed"
     return 1
   fi

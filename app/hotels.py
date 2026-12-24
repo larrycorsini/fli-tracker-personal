@@ -3,7 +3,9 @@ import json
 import httpx
 
 
-def traverse_and_extract(obj):
+def traverse_and_extract(obj, _depth=0):
+    if _depth > 30:
+        return []
     hotels = []
 
     if isinstance(obj, dict):
@@ -45,10 +47,10 @@ def traverse_and_extract(obj):
                             "rating": rating,
                         }
                     )
-            hotels.extend(traverse_and_extract(v))
+            hotels.extend(traverse_and_extract(v, _depth + 1))
     elif isinstance(obj, list):
         for item in obj:
-            hotels.extend(traverse_and_extract(item))
+            hotels.extend(traverse_and_extract(item, _depth + 1))
 
     return hotels
 
@@ -106,6 +108,7 @@ def search_hotels_core(city: str, checkin: str, checkout: str) -> list[dict]:
 
     with httpx.Client() as client:
         resp = client.post(url, data=payload, headers=headers)
+        resp.raise_for_status()
 
         text = resp.text
         if text.startswith(")]}'"):

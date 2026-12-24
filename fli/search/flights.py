@@ -492,7 +492,7 @@ class SearchFlights:
                 airline_code=last_leg.airline.name.removeprefix("_"),
                 flight_number=last_leg.flight_number,
                 leg_index=1,
-                price_cents=int(last.price * 100),
+                price_cents=round(last.price * 100),
                 currency=last.currency or currency or "USD",
             )
 
@@ -710,6 +710,13 @@ class SearchFlights:
         candidates = list(flights[:top_n])
 
         def expand(outbound: FlightResult):
+            try:
+                return _expand_one(outbound)
+            except Exception as exc:  # noqa: BLE001 — one candidate must not kill all
+                logger.warning("Expansion failed for one outbound candidate: %s", exc)
+                return outbound, None
+
+        def _expand_one(outbound: FlightResult):
             next_filters = deepcopy(filters)
             next_filters.flight_segments[selected_count].selected_flight = outbound
             sub_flights = self._fetch_flights(

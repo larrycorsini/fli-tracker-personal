@@ -35,8 +35,12 @@ ALERT_LOG = "last_alert.json"
 
 def load_last_alerts() -> dict:
     if os.path.exists(ALERT_LOG):
-        with open(ALERT_LOG, encoding="utf-8") as handle:
-            return json.load(handle)
+        try:
+            with open(ALERT_LOG, encoding="utf-8") as handle:
+                data = json.load(handle)
+            return data if isinstance(data, dict) else {}
+        except (json.JSONDecodeError, OSError):
+            return {}
     return {}
 
 
@@ -127,8 +131,11 @@ def collect_premium_deals() -> list[dict]:
     if not os.path.exists(PREMIUM_DEAL_OUTPUT_JSON):
         return []
 
-    with open(PREMIUM_DEAL_OUTPUT_JSON, encoding="utf-8") as handle:
-        payload = json.load(handle)
+    try:
+        with open(PREMIUM_DEAL_OUTPUT_JSON, encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (json.JSONDecodeError, OSError):
+        return []
 
     deals_in = payload.get("deals", []) if isinstance(payload, dict) else []
     qualifying: list[dict] = []
@@ -178,14 +185,19 @@ def digest_already_sent(
     every morning.
     """
     prior = last_alerts.get(key, {})
+    # Normalize to lists: last_alert.json round-trips tuples as lists, so
+    # comparing list-of-tuples to loaded list-of-lists never matches.
     if key == "_digest":
-        snapshot = sorted((d["region"], d["price"]) for d in deals)
+        snapshot = sorted([d["region"], d["price"]] for d in deals)
     else:
         snapshot = sorted(
-            (d.get("region") or d.get("destination", ""), d.get("price"), d.get("points"))
+            [d.get("region") or d.get("destination", ""), d.get("price"), d.get("points")]
             for d in deals
         )
-    return prior.get("deals") == snapshot
+    prior_deals = prior.get("deals")
+    if isinstance(prior_deals, list):
+        prior_deals = sorted(list(item) for item in prior_deals)
+    return prior_deals == snapshot
 
 
 def run_alerts(*, force: bool = False, preview: bool = False) -> int:

@@ -443,6 +443,14 @@ function handleFlightSearch(e) {
     
     scheduleRenderFlights();
   });
+  es.addEventListener('search_failed', e => {
+    const data = JSON.parse(e.data);
+    state._flightSearchActive = false;
+    setSearching(false, `❌ ${data.message || 'Search failed'}`);
+    setBtn('flightsBtn', false, 'Search');
+    showToast(data.message || 'Search failed', 'error');
+    es.close();
+  });
   es.addEventListener('complete', e => {
     JSON.parse(e.data);
     state._flightSearchActive = false;
@@ -762,6 +770,17 @@ function handleCombinedSearch(e) {
   es.addEventListener('trip_found', e => {
     appendTripCard(JSON.parse(e.data));
     count++;
+  });
+  es.addEventListener('search_failed', e => {
+    const data = JSON.parse(e.data);
+    setSearching(false, `❌ ${data.message || 'Search failed'}`);
+    setBtn('combinedBtn', false, 'Find Best Trip Combos');
+    showToast(data.message || 'Search failed', 'error');
+    es.close();
+  });
+  es.addEventListener('search_error', e => {
+    const data = JSON.parse(e.data);
+    showToast(`Search error (${data.trip || 'trip'}): ${data.error || 'unknown'}`, 'error');
   });
   es.addEventListener('complete', () => {
     setSearching(false, `✅ Found ${count} trip combos`);
@@ -1133,7 +1152,7 @@ function buildTrackerCard(f) {
   else deltaHtml = `<span class="tracker-delta neutral">— No change</span>`;
 
   const confirmHtml = f.confirmation_code
-    ? `<div class="tracker-confirmation">🎫 ${f.confirmation_code}</div>` : '';
+    ? `<div class="tracker-confirmation">🎫 ${escapeAttr(f.confirmation_code)}</div>` : '';
 
   const lastChecked = f.last_checked
     ? `<div class="tracker-last-checked">Last checked: ${fmtRelative(f.last_checked)}</div>` : '';
@@ -1589,7 +1608,7 @@ function renderTrips() {
   container.innerHTML = allTrips.map(trip => `
     <div class="glass-panel trip-planner-card">
       <div class="flex-between trip-planner-row">
-        <h3 class="trip-planner-title">${trip.name}</h3>
+        <h3 class="trip-planner-title">${escapeAttr(trip.name)}</h3>
         <button type="button" class="btn-outline btn-sm btn-danger-outline" onclick="deleteTrip(${trip.id})">Delete trip</button>
       </div>
       ${trip.items.length ? `

@@ -509,10 +509,12 @@ def _search_hotels_sync(city: str, checkin: str, checkout: str) -> list[dict]:
         for h in results:
             total_str = h.get("total_price", "N/A")
             total_f = 0.0
-            if total_str and total_str != "N/A":
+            if isinstance(total_str, int | float):
+                total_f = float(total_str)
+            elif total_str and total_str != "N/A":
                 try:
-                    total_f = float(total_str.replace("$", "").replace(",", ""))
-                except (ValueError, AttributeError):
+                    total_f = float(str(total_str).replace("$", "").replace(",", ""))
+                except ValueError:
                     pass
 
             hotel_url = f"https://www.google.com/travel/hotels?q=hotels+in+{urllib.parse.quote(city)}+checkin+{checkin}+checkout+{checkout}"
@@ -527,6 +529,8 @@ def _search_hotels_sync(city: str, checkin: str, checkout: str) -> list[dict]:
                     "url": hotel_url,
                 }
             )
+        # Cheapest first; unknown totals (0.0) last so hotels[0] is the best.
+        hotels.sort(key=lambda h: h["total_price_float"] or float("inf"))
         return hotels
 
     except Exception as e:
@@ -750,7 +754,7 @@ async def stream_flight_search(
     total = len(trips)
     if total > MAX_TRIP_PERMUTATIONS:
         yield {
-            "event": "error",
+            "event": "search_failed",
             "data": {
                 "message": f"Too many combinations ({total} > {MAX_TRIP_PERMUTATIONS}). Narrow dates, airports, cabins, or durations.",
                 "total": total,
@@ -885,7 +889,7 @@ async def stream_combined_search(
     total = len(trips)
     if total > MAX_TRIP_PERMUTATIONS:
         yield {
-            "event": "error",
+            "event": "search_failed",
             "data": {
                 "message": f"Too many combinations ({total} > {MAX_TRIP_PERMUTATIONS}). Narrow dates, airports, or durations.",
                 "total": total,

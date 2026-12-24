@@ -209,3 +209,9 @@ flight_options_report.*
 /slc_*.json
 /pvu_*.json
 /flight_price_log.csv
+
+# Local tracker database (confirmation codes, search history) and run lock
+app/data/tracker.db
+app/data/tracker.db-wal
+app/data/tracker.db-shm
+/.daily-search.lock/

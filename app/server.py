@@ -7,7 +7,9 @@ REST endpoints, static file serving, and price drop tracking.
 import asyncio
 import json
 import logging
+import sqlite3
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 
 import uvicorn
@@ -97,6 +99,24 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 def _parse_csv_list(value: str) -> list[str] | None:
     items = [part.strip().upper() for part in value.split(",") if part.strip()]
     return items or None
+
+
+def _date_range_error(start_date: str, end_date: str) -> JSONResponse | None:
+    """Return a 422 response when the date range is missing/invalid."""
+    try:
+        start = datetime.strptime(start_date, "%Y-%m-%d")
+        end = datetime.strptime(end_date, "%Y-%m-%d")
+    except (ValueError, TypeError):
+        return JSONResponse(
+            {"success": False, "error": "start_date and end_date must be YYYY-MM-DD"},
+            status_code=422,
+        )
+    if end < start:
+        return JSONResponse(
+            {"success": False, "error": "end_date must be on or after start_date"},
+            status_code=422,
+        )
+    return None
 
 
 def _flight_options_from_query(
@@ -193,6 +213,8 @@ async def search_flights_sse(
     country: str = Query("US"),
 ):
     """Stream flight search results via SSE."""
+    if (err := _date_range_error(start_date, end_date)) is not None:
+        return err
     origin_list = [o.strip().upper() for o in origins.split(",") if o.strip()]
     dest_list = [d.strip().upper() for d in destinations.split(",") if d.strip()]
 
@@ -269,6 +291,8 @@ async def search_dates_endpoint(
     max_stops: str = Query("ANY"),
 ):
     """Search for cheapest dates (non-streaming, returns JSON)."""
+    if (err := _date_range_error(start_date, end_date)) is not None:
+        return err
     origin = origin.strip().upper()
     destination = destination.strip().upper()
 
@@ -280,6 +304,9 @@ async def search_dates_endpoint(
         dur_list = [5]
 
     all_results = []
+
+    # Cap fan-out: each duration is a full date search.
+    dur_list = [d for d in dur_list if 1 <= d <= 30][:5] or [5]
 
     if not is_round_trip:
         dur_list = [0]  # Duration doesn't matter for one-way, just run once
@@ -299,6 +326,8 @@ async def search_dates_endpoint(
     # Deduplicate in case of overlaps or identical results
     unique_map = {}
     for r in all_results:
+        if r.get("price") is None:
+            continue
         key = f"{r.get('date')}_{r.get('return_date', '')}"
         if key not in unique_map or r["price"] < unique_map[key]["price"]:
             unique_map[key] = r
@@ -338,12 +367,16 @@ async def search_combined_sse(
     apply_default_exclusions: bool = Query(True),
 ):
     """Stream combined flight + hotel search results via SSE."""
+    if (err := _date_range_error(start_date, end_date)) is not None:
+        return err
     origin_list = [o.strip().upper() for o in origins.split(",") if o.strip()]
     dest_list = [d.strip().upper() for d in destinations.split(",") if d.strip()]
 
     try:
         dur_list = [int(d.strip()) for d in durations.split(",") if d.strip()]
     except ValueError:
+        dur_list = [5]
+    if not dur_list:
         dur_list = [5]
 
     search_options = FlightSearchOptions(
@@ -572,7 +605,10 @@ async def delete_trip(trip_id: int):
 @app.post("/api/trips/{trip_id}/items")
 async def add_trip_item(trip_id: int, req: TripItemRequest):
     db = _get_db()
-    item_id = db.add_trip_item(trip_id, req.item_type, req.item_data)
+    try:
+        item_id = db.add_trip_item(trip_id, req.item_type, req.item_data)
+    except sqlite3.IntegrityError:
+        return JSONResponse({"success": False, "error": "trip not found"}, status_code=404)
     return JSONResponse({"success": True, "item_id": item_id})
 
 
@@ -583,14 +619,19 @@ async def delete_trip_item(item_id: int):
     return JSONResponse({"success": True})
 
 
+class TripItemOrder(BaseModel):
+    id: int
+    order_index: int
+
+
 class TripItemOrderRequest(BaseModel):
-    items: list[dict]  # list of {"id": int, "order_index": int}
+    items: list[TripItemOrder]
 
 
 @app.put("/api/trips/{trip_id}/items/order")
 async def update_trip_items_order(trip_id: int, req: TripItemOrderRequest):
     db = _get_db()
-    db.update_trip_items_order(req.items)
+    db.update_trip_items_order([item.model_dump() for item in req.items])
     return JSONResponse({"success": True})
 
 
