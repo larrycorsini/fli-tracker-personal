@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import csv
-import os
 import json
+import os
 import subprocess
 from datetime import datetime
 
@@ -133,7 +133,7 @@ def main():
     print(
         f"🚀 Starting Dashboard Flight Check (Scanning {len(TRACKED_TRIPS)} date combinations)..."
     )
-    print(f"--------------------------------------------------")
+    print("--------------------------------------------------")
 
     results = []
 
@@ -147,7 +147,7 @@ def main():
             result["trip"] = trip
             results.append(result)
         else:
-            print(f"❌ None")
+            print("❌ None")
 
     if not results:
         print("\n❌ No nonstop flights found for any of the trip parameters.")

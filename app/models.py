@@ -1,10 +1,8 @@
 """Request and response models for Travel Planner Pro."""
 
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, Field
-
 
 # ── Search Mode ──────────────────────────────────────────────────────────────
 
@@ -39,25 +37,25 @@ class SearchRequest(BaseModel):
     destinations: str = Field(default="", description="Comma-separated destination IATA codes")
 
     # Dates — fixed mode
-    departure_date: Optional[str] = Field(default=None, description="YYYY-MM-DD")
-    return_date: Optional[str] = Field(default=None, description="YYYY-MM-DD")
+    departure_date: str | None = Field(default=None, description="YYYY-MM-DD")
+    return_date: str | None = Field(default=None, description="YYYY-MM-DD")
 
     # Dates — flexible mode
-    date_range_start: Optional[str] = Field(default=None, description="Start of flexible window")
-    date_range_end: Optional[str] = Field(default=None, description="End of flexible window")
-    trip_durations: Optional[str] = Field(
+    date_range_start: str | None = Field(default=None, description="Start of flexible window")
+    date_range_end: str | None = Field(default=None, description="End of flexible window")
+    trip_durations: str | None = Field(
         default=None, description="Comma-separated days, e.g. '3,5,7'"
     )
 
     # Filters
     max_stops: str = Field(default="ANY", description="NON_STOP, ONE_STOP, ANY")
-    airline_filter: Optional[str] = Field(default=None, description="Airline name to filter")
+    airline_filter: str | None = Field(default=None, description="Airline name to filter")
     cabin_class: str = Field(
         default="ECONOMY", description="ECONOMY, PREMIUM_ECONOMY, BUSINESS, FIRST"
     )
 
     # Hotels
-    hotel_city: Optional[str] = Field(default=None, description="Override city for hotel search")
+    hotel_city: str | None = Field(default=None, description="Override city for hotel search")
 
 
 # ── Response Models ──────────────────────────────────────────────────────────
@@ -69,7 +67,7 @@ class FlightResultItem(BaseModel):
     origin: str
     destination: str
     departure_date: str
-    return_date: Optional[str] = None
+    return_date: str | None = None
     price: float
     currency: str = "USD"
     airline: str = ""
@@ -105,6 +103,6 @@ class DatePriceItem(BaseModel):
     """A single date with its cheapest price."""
 
     date: str
-    return_date: Optional[str] = None
+    return_date: str | None = None
     price: float
     currency: str = "USD"

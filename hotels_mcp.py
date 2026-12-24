@@ -1,4 +1,5 @@
 from fastmcp import FastMCP
+
 from app.hotels import search_hotels_core
 
 app = FastMCP("Google Hotels Search")

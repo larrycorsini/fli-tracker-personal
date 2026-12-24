@@ -1804,7 +1804,6 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
         conn.close()
 
     regions = list(REGIONS.keys())
-    first = html.escape(regions[0])
     history_json = json.dumps(history)
 
     lines = get_base_html_head(

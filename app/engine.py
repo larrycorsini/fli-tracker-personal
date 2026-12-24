@@ -5,15 +5,16 @@ with connection pooling, rate limiting, and per-itinerary booking deep links.
 """
 
 import asyncio
-import json
 import logging
 import urllib.parse
+from collections.abc import AsyncGenerator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from functools import lru_cache
-from typing import Any, AsyncGenerator, Optional
+from typing import Any
 
+from app.airport_data import iata_to_city
+from app.tracker import TrackerDB, get_refund_eligibility_by_code
 from fli.core import (
     build_date_search_segments,
     build_flight_segments,
@@ -31,9 +32,6 @@ from fli.models import (
     PassengerInfo,
 )
 from fli.search import SearchDates, SearchFlights
-
-from app.airport_data import iata_to_city
-from app.tracker import get_refund_eligibility_by_code, TrackerDB
 from tracker_config import EXCLUDED_AIRLINES
 
 # Lazy import to avoid circular deps at import time

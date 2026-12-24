@@ -1,7 +1,8 @@
 # Makefile
 
 # List of directories and files to format and lint
-TARGETS = fli/ app/ scripts/ tests/ *.py
+# Root scripts via git ls-files so gitignored scratch files stay out.
+TARGETS = fli/ app/ scripts/ tests/ $(shell git ls-files '*.py' | grep -v /)
 
 # Install dependencies
 install:

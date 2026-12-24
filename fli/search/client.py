@@ -131,7 +131,7 @@ def _is_retryable(exc: BaseException) -> bool:
         return False
     if isinstance(exc, SearchHTTPError):
         return exc.status_code == 429 or (exc.status_code or 0) >= 500
-    return isinstance(exc, (SearchTimeoutError, SearchConnectionError))
+    return isinstance(exc, SearchTimeoutError | SearchConnectionError)
 
 
 class Client:

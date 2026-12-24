@@ -1,12 +1,13 @@
-import httpx
 import json
+
+import httpx
 
 
 def traverse_and_extract(obj):
     hotels = []
 
     if isinstance(obj, dict):
-        for k, v in obj.items():
+        for _k, v in obj.items():
             if isinstance(v, list) and len(v) > 10:
                 if isinstance(v[5], str) and (v[8] is None or isinstance(v[8], list)):
                     name = v[5]
@@ -30,7 +31,7 @@ def traverse_and_extract(obj):
 
                     if price == "Sold Out":
                         price_val = float("inf")
-                    elif isinstance(price, (int, float)):
+                    elif isinstance(price, int | float):
                         price_val = float(price)
                     else:
                         price_val = float(str(price).replace("$", "").replace(",", ""))

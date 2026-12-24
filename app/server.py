@@ -17,12 +17,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from app.airport_data import search_airports, iata_to_city
+from app.airport_data import iata_to_city, search_airports
 from app.engine import (
     FlightSearchOptions,
     get_booking_options_async,
     search_dates_async,
-    search_flights_async,
     search_hotels_async,
     stream_combined_search,
     stream_flight_search,

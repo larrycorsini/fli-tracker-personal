@@ -4,11 +4,11 @@ Monitors booked flights for price drops using fli's search engine.
 Stores price history and determines refund eligibility per airline.
 """
 
+import json
 import logging
 import sqlite3
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger("tracker")
 
@@ -326,7 +326,7 @@ class TrackerDB:
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str],
+        return_date: str | None,
         airline: str,
         booked_price: float,
         fare_class: str = "main_cabin",
@@ -396,7 +396,7 @@ class TrackerDB:
         finally:
             conn.close()
 
-    def get_flight(self, flight_id: int) -> Optional[dict]:
+    def get_flight(self, flight_id: int) -> dict | None:
         """Get a single tracked flight."""
         conn = self._get_conn()
         try:
@@ -498,7 +498,7 @@ class TrackerDB:
         finally:
             conn.close()
 
-    def _get_flight_by_id(self, conn: sqlite3.Connection, flight_id: int) -> Optional[dict]:
+    def _get_flight_by_id(self, conn: sqlite3.Connection, flight_id: int) -> dict | None:
         """Internal: get flight by ID."""
         row = conn.execute("SELECT * FROM tracked_flights WHERE id = ?", (flight_id,)).fetchone()
         if not row:
@@ -533,7 +533,7 @@ class TrackerDB:
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str],
+        return_date: str | None,
         price: float,
         airline: str,
     ):
@@ -558,7 +558,7 @@ class TrackerDB:
         finally:
             conn.close()
 
-    def get_historical_average(self, origin: str, destination: str) -> Optional[float]:
+    def get_historical_average(self, origin: str, destination: str) -> float | None:
         """Get the historical average price for a route."""
         conn = self._get_conn()
         try:
@@ -572,7 +572,7 @@ class TrackerDB:
         finally:
             conn.close()
 
-    def get_historical_percentiles(self, origin: str, destination: str) -> Optional[dict]:
+    def get_historical_percentiles(self, origin: str, destination: str) -> dict | None:
         """Get 15th and 85th percentiles to determine if a price is Great/Typical/High."""
         conn = self._get_conn()
         try:
@@ -614,7 +614,7 @@ class TrackerDB:
                 for i_row in cursor.fetchall():
                     try:
                         data = json.loads(i_row[2])
-                    except:
+                    except (json.JSONDecodeError, TypeError):
                         data = {}
                     items.append(
                         {"id": i_row[0], "type": i_row[1], "data": data, "order_index": i_row[3]}
@@ -690,7 +690,7 @@ class TrackerDB:
 # ── Price Check Engine Integration ───────────────────────────────────────────
 
 
-def check_flight_price(db: TrackerDB, flight_id: int) -> Optional[dict]:
+def check_flight_price(db: TrackerDB, flight_id: int) -> dict | None:
     """Check current price of a tracked flight using fli's search engine.
 
     Returns the updated flight record, or None if check failed.

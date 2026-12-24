@@ -5,7 +5,6 @@ search by IATA code, city, state, or airport name.
 """
 
 import json
-import os
 from pathlib import Path
 
 _DATA_DIR = Path(__file__).parent / "data"
@@ -21,7 +20,7 @@ def _load():
     path = _DATA_DIR / "airports_lite.json"
     if not path.exists():
         return
-    with open(path, "r") as f:
+    with open(path) as f:
         _airports = json.load(f)
     for a in _airports:
         city = a.get("city", "")

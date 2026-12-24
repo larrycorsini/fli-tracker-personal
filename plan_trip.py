@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 import json
 import subprocess
-import sys
-from datetime import datetime, timedelta
+
 from app.hotels import search_hotels_core
 
 
