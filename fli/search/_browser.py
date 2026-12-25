@@ -452,11 +452,15 @@ class _ChromeSession:
 
     def calendar(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         """Return ``(YYYY-MM-DD, price)`` pairs shown by the date picker."""
-        for attempt in range(2):
+        for attempt in range(3):
             priced = self._calendar_once(spec)
             if priced:
                 return priced
-            logger.info("Chrome calendar attempt %d found no priced dates", attempt + 1)
+            logger.warning("Chrome calendar attempt %d found no priced dates", attempt + 1)
+            if attempt < 2:
+                # Error 13 on the calendar RPC looks like throttling after
+                # repeated searches; cool down before retrying the flow.
+                time.sleep(25)
         logger.warning("Calendar picker diagnostics: %s", self._calendar_diagnostics())
         return []
 
