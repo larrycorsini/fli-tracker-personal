@@ -507,8 +507,8 @@ class _ChromeSession:
                     dates_in_body[:5],
                     body[:400],
                 )
-        except SearchClientError:
-            logger.info("Calendar RPC was not observed; reading prices from the picker")
+        except SearchClientError as exc:
+            logger.warning("Calendar RPC not usable (%s); reading prices from the picker", exc)
         if not found:
             # Prices can render after the RPC lands (slower in CI); poll the
             # picker instead of scraping once immediately.
@@ -541,7 +541,17 @@ class _ChromeSession:
                 time.sleep(1.2)
         start = spec["from_date"]
         stop = spec["to_date"]
-        return sorted((day, price) for day, price in found.items() if start <= day <= stop)
+        priced = sorted((day, price) for day, price in found.items() if start <= day <= stop)
+        if not priced:
+            days = sorted(found)
+            logger.warning(
+                "Calendar priced none in %s..%s; found %d dates %s",
+                start,
+                stop,
+                len(days),
+                (days[0], days[-1]) if days else None,
+            )
+        return priced
 
     def _scrape_calendar(self) -> list[tuple[str, float]]:
         rows = self._evaluate(
