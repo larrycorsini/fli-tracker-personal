@@ -499,7 +499,7 @@ class _ChromeSession:
             if not found:
                 import re
 
-                dates_in_body = re.findall(r"20\\d\\d-\\d\\d-\\d\\d", body)
+                dates_in_body = re.findall(r"20\d\d-\d\d-\d\d", body)
                 logger.warning(
                     "Calendar RPC body unparsed: len=%d dates=%d sample=%r head=%r",
                     len(body),
