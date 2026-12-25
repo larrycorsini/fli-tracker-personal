@@ -321,7 +321,22 @@ class SearchDates:
         if browser_fallback_enabled() and not self._page_still_prices(
             filters, currency=currency, language=language, country=country
         ):
-            return self._search_from_calendar(
+            try:
+                priced = self._search_from_calendar(
+                    filters,
+                    currency=currency,
+                    language=language,
+                    country=country,
+                )
+            except SearchClientError as exc:
+                logger.warning("Calendar search failed (%s); sampling flight searches", exc)
+                priced = None
+            if priced:
+                return priced
+            # Google intermittently rejects the calendar RPC (error 13)
+            # while flight search still works; sample dates through it
+            # rather than failing the whole date search.
+            return self._search_sampled(
                 filters,
                 currency=currency,
                 language=language,
@@ -504,6 +519,83 @@ class SearchDates:
                 )
             )
         results.sort(key=lambda item: item.date[0])
+        return results or None
+
+    def _search_sampled(
+        self,
+        filters: DateSearchFilters,
+        *,
+        currency: str | None,
+        language: str | None,
+        country: str | None,
+    ) -> list[DatePrice] | None:
+        """Price sampled dates via flight search when the calendar fails.
+
+        At most ten evenly spaced departure dates, cheapest itinerary each.
+        Sequential: Chrome fallback searches share one browser lock.
+        """
+        from fli.models import FlightSearchFilters
+        from fli.search.flights import SearchFlights
+
+        days = self._days_in(filters)
+        floor = earliest_searchable_date()
+        days = [day for day in days if day.date() >= floor]
+        if len(days) > 10:
+            stride = (len(days) + 9) // 10
+            days = days[::stride][:10]
+        trip_days = filters.duration
+        if trip_days is None and len(filters.flight_segments) > 1:
+            trip_days = (
+                filters.flight_segments[1].parsed_travel_date
+                - filters.flight_segments[0].parsed_travel_date
+            ).days
+        shared = {
+            field: getattr(filters, field)
+            for field in (
+                "trip_type",
+                "passenger_info",
+                "stops",
+                "seat_type",
+                "price_limit",
+                "airlines",
+                "airlines_exclude",
+                "alliances",
+                "alliances_exclude",
+                "max_duration",
+                "layover_restrictions",
+                "emissions",
+                "bags",
+            )
+        }
+        searcher = SearchFlights()
+        results: list[DatePrice] = []
+        for day in days:
+            segments = []
+            for index, segment in enumerate(filters.flight_segments):
+                seg_day = day + timedelta(days=trip_days or 0) if index else day
+                segments.append(
+                    segment.model_copy(update={"travel_date": seg_day.strftime("%Y-%m-%d")})
+                )
+            try:
+                found = searcher.search(
+                    FlightSearchFilters(flight_segments=segments, **shared),
+                    top_n=1,
+                    currency=currency,
+                    language=language,
+                    country=country,
+                )
+            except Exception as exc:  # noqa: BLE001 — one date must not sink the sample
+                logger.warning("Sampled pricing %s failed: %s", day.date(), exc)
+                continue
+            prices = []
+            for item in found or []:
+                legs = item if isinstance(item, tuple) else (item,)
+                # Round-trip price rides on the outbound leg as the total.
+                if legs and legs[0].price:
+                    prices.append(legs[0].price)
+            if prices:
+                date = (day, day + timedelta(days=trip_days or 0)) if trip_days else (day,)
+                results.append(DatePrice(date=date, price=min(prices), currency=currency))
         return results or None
 
     def _days_in(self, filters: DateSearchFilters) -> list[datetime]:
