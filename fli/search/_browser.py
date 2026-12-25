@@ -496,6 +496,17 @@ class _ChromeSession:
             # renders them (observed in CI: 365 dated cells, no prices).
             for day, price in _extract_calendar_prices(body):
                 found[day] = price
+            if not found:
+                import re
+
+                dates_in_body = re.findall(r"20\\d\\d-\\d\\d-\\d\\d", body)
+                logger.warning(
+                    "Calendar RPC body unparsed: len=%d dates=%d sample=%r head=%r",
+                    len(body),
+                    len(dates_in_body),
+                    dates_in_body[:5],
+                    body[:400],
+                )
         except SearchClientError:
             logger.info("Calendar RPC was not observed; reading prices from the picker")
         if not found:
