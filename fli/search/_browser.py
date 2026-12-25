@@ -423,7 +423,34 @@ class _ChromeSession:
             if priced:
                 return priced
             logger.info("Chrome calendar attempt %d found no priced dates", attempt + 1)
+        logger.warning("Calendar picker diagnostics: %s", self._calendar_diagnostics())
         return []
+
+    def _calendar_diagnostics(self) -> str:
+        """Describe the picker DOM when no priced dates were found."""
+        try:
+            info = self._evaluate(
+                """
+                (() => {
+                  const labels = [...document.querySelectorAll('[aria-label]')]
+                    .map(el => el.getAttribute('aria-label') || '');
+                  const dated = labels.filter(l => /, [A-Za-z]+ \\d{1,2}, \\d{4}/.test(l));
+                  const priced = labels.filter(l => /\\$[0-9,]+/.test(l));
+                  return {
+                    url: location.href,
+                    title: document.title,
+                    datedCells: dated.length,
+                    pricedLabels: priced.length,
+                    sampleDated: dated.slice(0, 3),
+                    samplePriced: priced.slice(0, 3),
+                    bodyStart: (document.body.innerText || '').slice(0, 300),
+                  };
+                })()
+                """
+            )
+        except Exception as exc:  # diagnostics must never mask the failure
+            return f"unavailable ({exc})"
+        return repr(info)
 
     def _calendar_once(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         self._open_home(spec["home"])
