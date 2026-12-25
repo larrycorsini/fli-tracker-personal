@@ -273,6 +273,40 @@ def _decode_shopping(body: str) -> list[Any]:
     return payload
 
 
+def _extract_calendar_prices(body: str) -> list[tuple[str, float]]:
+    """Pull ``(YYYY-MM-DD, price)`` pairs out of a GetCalendarPicker body.
+
+    Calendar rows look like ``[depart, return, [[null, price], token], ...]``
+    nested inside the wrb payload; walk the decoded structure and collect
+    every list matching that shape rather than assuming a fixed index.
+    """
+    try:
+        payload = parse_first_wrb_payload(body)
+    except Exception:
+        return []
+    found: dict[str, float] = {}
+    stack: list[Any] = [payload]
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, list):
+            continue
+        if (
+            len(node) > 2
+            and isinstance(node[0], str)
+            and len(node[0]) == 10
+            and node[0][4] == "-"
+            and node[0][7] == "-"
+            and isinstance(node[2], list)
+            and node[2]
+            and isinstance(node[2][0], list)
+            and len(node[2][0]) > 1
+            and isinstance(node[2][0][1], int | float)
+        ):
+            found[node[0]] = float(node[2][0][1])
+        stack.extend(item for item in node if isinstance(item, list))
+    return sorted(found.items())
+
+
 def _get_session() -> _ChromeSession:
     global _session
     if _session is None or not _session.alive():
@@ -455,17 +489,22 @@ class _ChromeSession:
     def _calendar_once(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         self._open_home(spec["home"])
         self._run_form(spec, calendar=True)
+        found: dict[str, float] = {}
         try:
-            self._wait_for_rpc(_CALENDAR, timeout=20)
+            body = self._wait_for_rpc(_CALENDAR, timeout=20)
+            # Prices live in the RPC body even when the picker DOM never
+            # renders them (observed in CI: 365 dated cells, no prices).
+            for day, price in _extract_calendar_prices(body):
+                found[day] = price
         except SearchClientError:
             logger.info("Calendar RPC was not observed; reading prices from the picker")
-        # Prices can render after the RPC lands (slower in CI); poll the
-        # picker instead of scraping once immediately.
-        for _ in range(15):
-            if self._scrape_calendar():
-                break
-            time.sleep(1.0)
-        found: dict[str, float] = {}
+        if not found:
+            # Prices can render after the RPC lands (slower in CI); poll the
+            # picker instead of scraping once immediately.
+            for _ in range(15):
+                if self._scrape_calendar():
+                    break
+                time.sleep(1.0)
         for _ in range(14):
             for day, price in self._scrape_calendar():
                 found[day] = price
@@ -483,7 +522,12 @@ class _ChromeSession:
                 """
             ):
                 break
-            time.sleep(1.2)
+            try:
+                body = self._wait_for_rpc(_CALENDAR, timeout=6)
+                for day, price in _extract_calendar_prices(body):
+                    found[day] = price
+            except SearchClientError:
+                time.sleep(1.2)
         start = spec["from_date"]
         stop = spec["to_date"]
         return sorted((day, price) for day, price in found.items() if start <= day <= stop)
