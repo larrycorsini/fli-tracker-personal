@@ -219,7 +219,9 @@ async def search_flights_sse(
     dest_list = [d.strip().upper() for d in destinations.split(",") if d.strip()]
 
     try:
-        dur_list = [int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1]
+        dur_list = [
+            int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1
+        ]
     except ValueError:
         dur_list = [5]
 
@@ -297,7 +299,9 @@ async def search_dates_endpoint(
     destination = destination.strip().upper()
 
     try:
-        dur_list = [int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1]
+        dur_list = [
+            int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1
+        ]
     except ValueError:
         dur_list = [5]
     if not dur_list:
@@ -373,7 +377,9 @@ async def search_combined_sse(
     dest_list = [d.strip().upper() for d in destinations.split(",") if d.strip()]
 
     try:
-        dur_list = [int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1]
+        dur_list = [
+            int(d.strip()) for d in durations.split(",") if d.strip() and int(d.strip()) >= 1
+        ]
     except ValueError:
         dur_list = [5]
     if not dur_list:

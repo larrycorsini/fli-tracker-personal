@@ -741,9 +741,7 @@ def build_region_groups(
         groups_out.append(
             {
                 "stale": any(f.get("stale") for f in group_flights),
-                "searchedAt": max(
-                    (f.get("searched_at") or "" for f in group_flights), default=""
-                )
+                "searchedAt": max((f.get("searched_at") or "" for f in group_flights), default="")
                 or None,
                 "origin": origin,
                 "destination": dest,
@@ -1323,10 +1321,12 @@ def render_index(
             "            <h4 class='text-xs font-bold uppercase tracking-wider text-gray-500 mb-3'>Best deals right now</h4>",
             "            <div class='flex flex-wrap gap-2'>",
             "                <template x-for='deal in deals' :key='deal.region'>",
+            "                    <span>",
             "                    <button type='button' x-show='deal.price !== null' @click='setTab(deal.region)'",
             "                        class='deal-chip focus-ring' x-text=\"deal.region + ' $' + deal.price\"></button>",
             "                    <span x-show='deal.price === null' class='deal-chip deal-chip-disabled' aria-disabled='true'",
             "                        :title=\"'No fares yet — check back after the morning update'\" x-text=\"deal.region + ' —'\"></span>",
+            "                    </span>",
             "                </template>",
             "            </div>",
             "        </div>",
@@ -1820,7 +1820,9 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
     lines = get_base_html_head(
         "Fli-Tracker | Price History",
         "14-day price trends for flights from SLC/PVU by destination region.",
-        extra_scripts=["    <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>"],
+        extra_scripts=[
+            "    <script src='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js'></script>"
+        ],
     )
     lines.extend(
         [
@@ -1868,10 +1870,10 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
             "                    const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };",
             "                    return d.labels && d.labels.length > 0;",
             "                },",
-            "                init() { this.renderChart(); this.$watch('activeRegion', () => this.renderChart()); },",
+            "                init() { this.$nextTick(() => this.renderChart()); this.$watch('activeRegion', () => this.$nextTick(() => this.renderChart())); },",
             "                renderChart() {",
             "                    const canvas = document.getElementById('priceChart');",
-            "                    if (!canvas) return;",
+            "                    if (!canvas || typeof Chart === 'undefined') return;",
             "                    const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };",
             "                    if (this.chart) this.chart.destroy();",
             "                    if (!d.labels.length) { this.chart = null; return; }",
@@ -1910,7 +1912,9 @@ def main() -> None:
         render_premium_deals_report(last_updated, last_updated_at)
         return
 
-    has_priced = any(priced_flights(drop_expired_flights(flights)) for flights in all_results.values())
+    has_priced = any(
+        priced_flights(drop_expired_flights(flights)) for flights in all_results.values()
+    )
     if not has_priced:
         render_premium_deals_report(last_updated, last_updated_at)
         if _existing_flights_json_has_data():

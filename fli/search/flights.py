@@ -494,7 +494,11 @@ class SearchFlights:
                 leg_index=1,
                 price_cents=round(
                     last.price
-                    * (1 if (last.currency or currency or "USD") in {"JPY", "KRW", "VND", "CLP"} else 100)
+                    * (
+                        1
+                        if (last.currency or currency or "USD") in {"JPY", "KRW", "VND", "CLP"}
+                        else 100
+                    )
                 ),
                 currency=last.currency or currency or "USD",
             )

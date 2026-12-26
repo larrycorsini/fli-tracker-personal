@@ -167,9 +167,8 @@ def get_refund_eligibility(airline_identifier: str, fare_class: str = "main_cabi
         # Try fuzzy match
         for name, p in AIRLINE_POLICIES.items():
             if (
-                (len(airline_identifier) >= 3 and airline_identifier.lower() in name.lower())
-                or airline_identifier.upper() == p["code"]
-            ):
+                len(airline_identifier) >= 3 and airline_identifier.lower() in name.lower()
+            ) or airline_identifier.upper() == p["code"]:
                 policy = p
                 airline_name = name
                 break

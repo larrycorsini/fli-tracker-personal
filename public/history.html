@@ -245,7 +245,7 @@
         }
         [x-cloak] { display: none !important; }
     </style>
-    <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js'></script>
 </head>
 <body class='antialiased bg-gray-50 text-gray-800 overflow-x-hidden'>
     <a href='#main-content' class='skip-link focus-ring'>Skip to chart</a>
@@ -295,10 +295,10 @@
                     const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };
                     return d.labels && d.labels.length > 0;
                 },
-                init() { this.renderChart(); this.$watch('activeRegion', () => this.renderChart()); },
+                init() { this.$nextTick(() => this.renderChart()); this.$watch('activeRegion', () => this.$nextTick(() => this.renderChart())); },
                 renderChart() {
                     const canvas = document.getElementById('priceChart');
-                    if (!canvas) return;
+                    if (!canvas || typeof Chart === 'undefined') return;
                     const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };
                     if (this.chart) this.chart.destroy();
                     if (!d.labels.length) { this.chart = null; return; }
