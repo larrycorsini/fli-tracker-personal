@@ -486,7 +486,7 @@ def _search_dates_sync(
                 dp["date"] = r.date.strftime("%Y-%m-%d")
             date_prices.append(dp)
 
-        date_prices.sort(key=lambda x: x["price"])
+        date_prices.sort(key=lambda x: x["price"] if x["price"] is not None else float("inf"))
         return date_prices
 
     except Exception as e:

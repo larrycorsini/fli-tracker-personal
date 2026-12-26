@@ -1169,7 +1169,7 @@ def render_premium_deals_section() -> list[str]:
         "                    });",
         "                },",
         "                get filtersActive() {",
-        "                    return this.cashOnly || this.domesticOnly || this.maxOneStop || this.maxPrice !== null || this.paymentFilter !== 'cash';",
+        "                    return !this.cashOnly || this.domesticOnly || this.maxOneStop || this.maxPrice !== null || this.paymentFilter !== 'cash';",
         "                },",
         "                setMaxPrice(value) {",
         "                    this.maxPrice = value;",
@@ -1245,7 +1245,7 @@ def render_index(
     )
     write_flights_json(payload)
 
-    regions_json = json.dumps(payload["regions"])
+    regions_json = json.dumps(payload["regions"]).replace("</", "<\\/")
     max_price_init = payload["maxPriceDefault"]
 
     lines = get_base_html_head(
@@ -1717,7 +1717,7 @@ def render_heatmap(all_results: dict[str, list[dict]]) -> None:
         heatmap_data[region_name] = by_date
 
     regions = list(REGIONS.keys())
-    data_json = json.dumps(heatmap_data)
+    data_json = json.dumps(heatmap_data).replace("</", "<\\/")
     thresholds_json = json.dumps(HEATMAP_THRESHOLDS)
     region_types_json = json.dumps(
         {name: cfg.get("type", "domestic") for name, cfg in REGIONS.items()}
@@ -1815,7 +1815,7 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
         conn.close()
 
     regions = list(REGIONS.keys())
-    history_json = json.dumps(history)
+    history_json = json.dumps(history).replace("</", "<\\/")
 
     lines = get_base_html_head(
         "Fli-Tracker | Price History",

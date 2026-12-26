@@ -36,7 +36,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT="$SCRIPT_DIR"
 LOG_DIR="$PROJECT/logs"
 LOG_FILE="$LOG_DIR/daily_flight_search.log"
-UV="${UV:-$(command -v uv)}"
+UV="${UV:-$(command -v uv || true)}"
 
 mkdir -p "$LOG_DIR"
 cd "$PROJECT" || exit 1
