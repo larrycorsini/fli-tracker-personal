@@ -1155,7 +1155,7 @@ def render_premium_deals_section() -> list[str]:
         "                ],",
         "                get filteredDeals() {",
         "                    return this.allDeals.filter((deal) => {",
-        "                        if (this.cashOnly && !deal.hasCashPrice) return false;",
+        "                        if (this.cashOnly && this.paymentFilter === 'cash' && !deal.hasCashPrice) return false;",
         "                        if (this.domesticOnly && !deal.isDomestic) return false;",
         "                        if (this.maxOneStop && deal.stops !== null && deal.stops !== undefined && deal.stops > 1) {",
         "                            return false;",

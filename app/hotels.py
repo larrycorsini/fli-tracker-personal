@@ -106,7 +106,7 @@ def search_hotels_core(city: str, checkin: str, checkout: str) -> list[dict]:
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
     }
 
-    with httpx.Client() as client:
+    with httpx.Client(timeout=30) as client:
         resp = client.post(url, data=payload, headers=headers)
         resp.raise_for_status()
 

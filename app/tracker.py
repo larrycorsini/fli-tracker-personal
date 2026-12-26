@@ -167,7 +167,7 @@ def get_refund_eligibility(airline_identifier: str, fare_class: str = "main_cabi
         # Try fuzzy match
         for name, p in AIRLINE_POLICIES.items():
             if (
-                airline_identifier.lower() in name.lower()
+                (len(airline_identifier) >= 3 and airline_identifier.lower() in name.lower())
                 or airline_identifier.upper() == p["code"]
             ):
                 policy = p
@@ -369,7 +369,6 @@ class TrackerDB:
                     None,
                 ),
             )
-            conn.commit()
             flight_id = cursor.lastrowid
 
             # Log initial price
@@ -668,16 +667,22 @@ class TrackerDB:
         finally:
             conn.close()
 
-    def update_trip_items_order(self, item_orders: list[dict]) -> None:
+    def update_trip_items_order(self, item_orders: list[dict], trip_id: int | None = None) -> None:
         """item_orders is a list of {"id": int, "order_index": int}"""
         conn = self._get_conn()
         try:
             cursor = conn.cursor()
             for item in item_orders:
-                cursor.execute(
-                    "UPDATE trip_items SET order_index = ? WHERE id = ?",
-                    (item["order_index"], item["id"]),
-                )
+                if trip_id is None:
+                    cursor.execute(
+                        "UPDATE trip_items SET order_index = ? WHERE id = ?",
+                        (item["order_index"], item["id"]),
+                    )
+                else:
+                    cursor.execute(
+                        "UPDATE trip_items SET order_index = ? WHERE id = ? AND trip_id = ?",
+                        (item["order_index"], item["id"], trip_id),
+                    )
             conn.commit()
         finally:
             conn.close()
