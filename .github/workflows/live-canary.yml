@@ -72,13 +72,13 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
-          version: "latest"
+          version: "0.14.0"
 
       - name: Set up Python
         run: uv python install 3.13
 
       - name: Install dependencies
-        run: uv sync --extra dev --extra mcp
+        run: uv sync --frozen --extra dev --extra mcp
 
       - name: Install Chrome display support
         run: |
@@ -97,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          timeout 35m uv run pytest tests/ -m live --live -vv --junitxml=live-junit-1.xml
+          timeout --signal=INT --kill-after=60s 35m uv run pytest tests/ -m live --live -vv --junitxml=live-junit-1.xml
           first_status=$?
           set -e
 
@@ -118,7 +118,7 @@ jobs:
             sleep 30
 
             set +e
-            timeout 20m uv run pytest tests/ -m live --live --last-failed -vv \
+            timeout --signal=INT --kill-after=60s 20m uv run pytest tests/ -m live --live --last-failed -vv \
               --junitxml="live-junit-$((attempt + 1)).xml"
             retry_status=$?
             set -e
