@@ -394,7 +394,7 @@ function handleFlightSearch(e) {
           <div class="insights-icon" aria-hidden="true">📊</div>
           <div class="insights-content insights-content-main">
             <h4>Best time to book</h4>
-            <p>Based on our tracking history for <strong>${origins} &rarr; ${destinations}</strong>. Typical prices are around ${formatPrice(ins.avg)}.</p>
+            <p>Based on our tracking history for <strong>${escapeAttr(origins)} &rarr; ${escapeAttr(destinations)}</strong>. Typical prices are around ${formatPrice(ins.avg)}.</p>
             <div class="insights-price-bar">
               <span class="insights-price-marker great">Great: &lt; ${formatPrice(ins.great)}</span>
               <span class="insights-price-marker">Typical</span>

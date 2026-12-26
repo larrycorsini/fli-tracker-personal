@@ -65,8 +65,8 @@ class _locked:
     """Chrome lock with a deadline so one slow search cannot queue forever."""
 
     def __enter__(self):
-        if not _lock.acquire(timeout=180):
-            raise SearchClientError("Chrome search queue timed out after 180s")
+        if not _lock.acquire(timeout=600):
+            raise SearchClientError("Chrome search queue timed out after 600s")
         return self
 
     def __exit__(self, *exc):
@@ -186,6 +186,8 @@ def calendar_rows(
             )
         rows.append([day, returned, [[None, price], None], 1])
     if not rows:
+        with _lock:
+            _invalidate_session()
         raise SearchParseError(
             "Chrome calendar search returned no priced dates — Google Flights "
             "may have changed the date picker."
@@ -484,6 +486,8 @@ class _ChromeSession:
             except SearchClientError as exc:
                 last_error = exc
                 logger.info("Chrome search attempt %d failed: %s", attempt + 1, exc)
+                if attempt == 0:
+                    time.sleep(5)
         assert last_error is not None
         raise last_error
 

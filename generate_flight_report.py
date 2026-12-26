@@ -709,7 +709,7 @@ def build_region_groups(
     capped = cap_region_flights(flights)
     priced = priced_flights(capped)
     if not priced:
-        return {"groups": [], "best": None, "groupCount": 0}
+        return {"groups": [], "best": None, "groupCount": 0, "stale": False}
 
     prior_prices = prior_prices or {}
     prior_region_best = prior_prices.get(region_name)
@@ -740,6 +740,11 @@ def build_region_groups(
 
         groups_out.append(
             {
+                "stale": any(f.get("stale") for f in group_flights),
+                "searchedAt": max(
+                    (f.get("searched_at") or "" for f in group_flights), default=""
+                )
+                or None,
                 "origin": origin,
                 "destination": dest,
                 "airline": airline,

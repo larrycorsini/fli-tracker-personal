@@ -49,7 +49,7 @@ if ! mkdir "$LOCK_DIR" 2>/dev/null; then
   # older than 6 hours means no live run holds it.
   lock_pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || echo "")"
   lock_age=$(( $(date +%s) - $(stat -f%m "$LOCK_DIR" 2>/dev/null || echo 0) ))
-  if { [[ -n "$lock_pid" ]] && ! kill -0 "$lock_pid" 2>/dev/null; } || [[ $lock_age -gt 21600 ]]; then
+  if [[ -n "$lock_pid" ]] && ! kill -0 "$lock_pid" 2>/dev/null; then
     echo "WARN: stealing stale daily-search lock (pid=${lock_pid:-unknown} age=${lock_age}s)" >>"$LOG_FILE"
     rm -rf "$LOCK_DIR"
     mkdir "$LOCK_DIR" || exit 1
@@ -112,20 +112,21 @@ deploy_public_via_git() {
   return 0
 }
 
-if ! git pull --rebase personal main; then
+if ! git pull --rebase --autostash personal main; then
+  git rebase --abort 2>/dev/null || true
   echo "ERROR: git pull --rebase personal main failed — resolve divergence manually"
   exit 1
 fi
 
 SEARCH_OK=0
-"$UV" run python find_direct.py --force && SEARCH_OK=1 || echo "ERROR: find_direct.py failed"
+"$UV" run --frozen python find_direct.py --force && SEARCH_OK=1 || echo "ERROR: find_direct.py failed"
 
 if [[ "$SEARCH_OK" -eq 1 ]]; then
   DEALS_START=$(date +%s)
-  "$UV" run python find_deals.py || echo "WARN: find_deals.py failed (non-fatal)"
+  "$UV" run --frozen python find_deals.py || echo "WARN: find_deals.py failed (non-fatal)"
   DEALS_ELAPSED=$(( $(date +%s) - DEALS_START ))
   echo "INFO: find_deals.py finished in ${DEALS_ELAPSED}s"
-  "$UV" run python generate_flight_report.py || {
+  "$UV" run --frozen python generate_flight_report.py || {
     echo "ERROR: generate_flight_report.py failed"
     exit 1
   }
@@ -135,7 +136,7 @@ if [[ "$SEARCH_OK" -eq 1 ]]; then
   fi
   # Alert only after the site is live, so links never point at stale data
   # and dedupe state is not burned on a failed deploy.
-  "$UV" run python alert.py || echo "WARN: alert.py failed (non-fatal)"
+  "$UV" run --frozen python alert.py || echo "WARN: alert.py failed (non-fatal)"
 else
   echo "ERROR: Skipping report generation and deploy due to search failure"
   exit 1

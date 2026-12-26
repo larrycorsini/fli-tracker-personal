@@ -11,6 +11,7 @@ import json
 import logging
 import math
 import os
+import random
 import time
 from datetime import datetime, timedelta
 from threading import Lock
@@ -379,7 +380,7 @@ def _search_dates_route(
                 break
             except Exception as exc:
                 if attempt < MAX_RETRIES - 1:
-                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1) + random.uniform(0, 2))
                 else:
                     raise exc
 
@@ -738,7 +739,7 @@ def _search_pair(
                 break
             except Exception as exc:
                 if attempt < MAX_RETRIES - 1:
-                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1) + random.uniform(0, 2))
                 else:
                     raise exc
 
@@ -748,7 +749,7 @@ def _search_pair(
             return matches
 
         for result in results:
-            booking_url = searcher.build_flight_booking_url(result)
+            booking_url = searcher.build_flight_booking_url(result, seat_type=seat)
             flight = serialize_flight_result(result, booking_url=booking_url)
             deal = _deal_from_flight(
                 flight,
