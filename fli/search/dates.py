@@ -540,9 +540,9 @@ class SearchDates:
         days = self._days_in(filters)
         floor = earliest_searchable_date()
         days = [day for day in days if day.date() >= floor]
-        if len(days) > 10:
-            stride = (len(days) + 9) // 10
-            days = days[::stride][:10]
+        if len(days) > 8:
+            stride = (len(days) + 7) // 8
+            days = days[::stride][:8]
         trip_days = filters.duration
         if trip_days is None and len(filters.flight_segments) > 1:
             trip_days = (
@@ -596,6 +596,8 @@ class SearchDates:
             if prices:
                 date = (day, day + timedelta(days=trip_days or 0)) if trip_days else (day,)
                 results.append(DatePrice(date=date, price=min(prices), currency=currency))
+                if len(results) >= 4:
+                    break
         return results or None
 
     def _days_in(self, filters: DateSearchFilters) -> list[datetime]:

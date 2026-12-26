@@ -452,15 +452,13 @@ class _ChromeSession:
 
     def calendar(self, spec: dict[str, Any]) -> list[tuple[str, float]]:
         """Return ``(YYYY-MM-DD, price)`` pairs shown by the date picker."""
-        for attempt in range(3):
+        for attempt in range(2):
             priced = self._calendar_once(spec)
             if priced:
                 return priced
             logger.warning("Chrome calendar attempt %d found no priced dates", attempt + 1)
-            if attempt < 2:
-                # Error 13 on the calendar RPC looks like throttling after
-                # repeated searches; cool down before retrying the flow.
-                time.sleep(25)
+            if attempt < 1:
+                time.sleep(10)
         logger.warning("Calendar picker diagnostics: %s", self._calendar_diagnostics())
         return []
 
@@ -512,7 +510,11 @@ class _ChromeSession:
                     body[:400],
                 )
         except SearchClientError as exc:
-            logger.warning("Calendar RPC not usable (%s); reading prices from the picker", exc)
+            # Rejected RPC means no picker prices either (observed in CI);
+            # bail now so the caller can sample flight searches instead of
+            # burning minutes polling and paging an unpriced picker.
+            logger.warning("Calendar RPC not usable (%s); giving up on picker", exc)
+            return []
         if not found:
             # Prices can render after the RPC lands (slower in CI); poll the
             # picker instead of scraping once immediately.
