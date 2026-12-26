@@ -1819,7 +1819,7 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
 
     lines = get_base_html_head(
         "Fli-Tracker | Price History",
-        "14-day price trends for flights from SLC/PVU by destination region.",
+        "Price trends over the last 14 recorded days for flights from SLC/PVU by destination region.",
         extra_scripts=[
             "    <script src='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js'></script>"
         ],
@@ -1836,7 +1836,7 @@ def render_history(all_results: dict[str, list[dict]]) -> None:
             ),
             "    <section id='main-content' class='py-12 px-6 max-w-5xl mx-auto scroll-mt-24' x-data='historyPage()' x-init='init()'>",
             "        <div class='mb-8 text-center'>",
-            "            <h3 class='text-3xl font-bold text-gray-800 mb-2'>14-Day Price Trends</h3>",
+            "            <h3 class='text-3xl font-bold text-gray-800 mb-2'>Price Trends — Last 14 Recorded Days</h3>",
             "            <p class='text-gray-500'>Lowest fare for <span x-text='activeRegion'></span></p>",
             "        </div>",
             "        <div class='mb-6 overflow-x-auto tab-scroll tab-fade'>",
