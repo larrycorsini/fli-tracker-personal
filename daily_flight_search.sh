@@ -37,6 +37,8 @@ PROJECT="$SCRIPT_DIR"
 LOG_DIR="$PROJECT/logs"
 LOG_FILE="$LOG_DIR/daily_flight_search.log"
 UV="${UV:-$(command -v uv || true)}"
+# seats.aero subscription ended; ignore any stale key in launchd plist.
+export SEATS_AERO_DISABLED=1
 
 mkdir -p "$LOG_DIR"
 cd "$PROJECT" || exit 1
