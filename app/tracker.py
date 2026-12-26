@@ -236,15 +236,19 @@ def get_refund_eligibility_by_code(airline_code: str) -> dict:
 class TrackerDB:
     """Lightweight SQLite database for tracking booked flights and price history."""
 
+    _initialized_paths: set[str] = set()
+
     def __init__(self, db_path: str | Path | None = None):
         """Initialize the tracker database."""
         self.db_path = str(db_path or DB_PATH)
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self._init_db()
+        if self.db_path not in TrackerDB._initialized_paths:
+            self._init_db()
+            TrackerDB._initialized_paths.add(self.db_path)
 
     def _get_conn(self) -> sqlite3.Connection:
         """Get a database connection with row_factory."""
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=30)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode=WAL")
         # Without this, ON DELETE CASCADE is dead and deletes orphan rows.
