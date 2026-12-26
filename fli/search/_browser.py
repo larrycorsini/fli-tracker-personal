@@ -763,7 +763,7 @@ class _ChromeSession:
                 if (!text || text.length > 500) return false;
                 return text.includes(depart)
                   && (!airline || text.includes(airline))
-                  && (!prices.length || prices.some((price) => text.includes(price)));
+                  && (!prices.length || prices.some((price) => new RegExp('(^|[^0-9])' + price.replace(/[$]/g, '\\$') + '([^0-9]|$)').test(text)));
               }});
               if (!card) return null;
               card.scrollIntoView({{block: 'center'}});

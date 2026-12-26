@@ -540,10 +540,12 @@
             <h4 class='text-xs font-bold uppercase tracking-wider text-gray-500 mb-3'>Best deals right now</h4>
             <div class='flex flex-wrap gap-2'>
                 <template x-for='deal in deals' :key='deal.region'>
+                    <span>
                     <button type='button' x-show='deal.price !== null' @click='setTab(deal.region)'
                         class='deal-chip focus-ring' x-text="deal.region + ' $' + deal.price"></button>
                     <span x-show='deal.price === null' class='deal-chip deal-chip-disabled' aria-disabled='true'
                         :title="'No fares yet — check back after the morning update'" x-text="deal.region + ' —'"></span>
+                    </span>
                 </template>
             </div>
         </div>

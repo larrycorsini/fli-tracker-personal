@@ -287,10 +287,10 @@
     </section>
     <script>window.HISTORY_DATA = {"DFW": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [299.0, 299.0, 299.0, 299.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 219.0, 219.0, 219.0]}, "Seattle": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0, 514.0]}, "California Coast": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [197.0, 197.0, 217.0, 197.0, 237.0, 197.0, 197.0, 197.0, 197.0, 197.0, 197.0, 178.0, 177.0, 177.0]}, "Georgia": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [257.0, 257.0, 442.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0, 285.0]}, "Cancun": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [647.0, 663.0, 658.0, 595.0, 583.0, 583.0, 583.0, 583.0, 583.0, 583.0, 583.0, 583.0, 566.0, 564.0]}, "El Salvador": {"labels": ["Sat Dec 05", "Sun Dec 06", "Mon Dec 07", "Tue Dec 08", "Wed Dec 09", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13", "Mon Dec 14", "Tue Dec 15", "Thu Dec 24", "Fri Dec 25", "Sat Dec 26"], "prices": [702.0, 914.0, 914.0, 688.0, 700.0, 700.0, 700.0, 713.0, 713.0, 688.0, 676.0, 676.0, 700.0, 700.0]}, "Europe": {"labels": ["Sat Jun 27", "Tue Jun 30", "Sun Sep 06", "Mon Sep 07", "Sat Sep 12", "Sun Sep 13", "Mon Sep 14", "Sat Sep 19", "Sun Sep 27", "Mon Sep 28", "Tue Sep 29", "Sat Oct 03", "Tue Oct 20", "Thu Oct 22"], "prices": [915.0, 857.0, 835.0, 822.0, 716.0, 716.0, 705.0, 703.0, 703.0, 748.0, 773.0, 797.0, 820.0, 834.0]}, "Greece": {"labels": ["Tue Jun 23", "Wed Jun 24", "Thu Jun 25", "Fri Jun 26", "Sat Jun 27", "Sat Sep 12", "Sun Sep 13", "Sat Sep 19", "Sun Sep 27", "Tue Sep 29", "Sat Oct 03", "Tue Oct 20", "Thu Oct 22", "Sun Oct 25"], "prices": [921.0, 921.0, 921.0, 921.0, 844.0, 657.0, 657.0, 656.0, 656.0, 807.0, 815.0, 815.0, 825.0, 815.0]}, "Japan": {"labels": ["Tue Nov 17", "Wed Nov 18", "Thu Nov 19", "Fri Nov 20", "Sat Nov 21", "Sun Nov 22", "Mon Nov 23", "Tue Nov 24", "Wed Nov 25", "Thu Nov 26", "Fri Nov 27", "Sat Nov 28", "Sun Nov 29", "Mon Nov 30"], "prices": [946.0, 946.0, 1128.0, 946.0, 946.0, 946.0, 946.0, 946.0, 947.0, 1131.0, 1272.0, 1131.0, 1615.0, 1494.0]}, "South Korea": {"labels": ["Tue Nov 17", "Wed Nov 18", "Thu Nov 19", "Fri Nov 20", "Sat Nov 21", "Sun Nov 22", "Mon Nov 23", "Tue Nov 24", "Wed Nov 25", "Thu Nov 26", "Fri Nov 27", "Sat Nov 28", "Sun Nov 29", "Mon Nov 30"], "prices": [1109.0, 1109.0, 1164.0, 1164.0, 1164.0, 1164.0, 1164.0, 1163.0, 1661.0, 1661.0, 1661.0, 1661.0, 3618.0, 1226.0]}}; window.HISTORY_DEFAULT = "DFW";</script>
     <script>
+        let _priceChart = null;
         function historyPage() {
             return {
                 activeRegion: window.HISTORY_DEFAULT,
-                chart: null,
                 get hasData() {
                     const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };
                     return d.labels && d.labels.length > 0;
@@ -300,10 +300,10 @@
                     const canvas = document.getElementById('priceChart');
                     if (!canvas || typeof Chart === 'undefined') return;
                     const d = window.HISTORY_DATA[this.activeRegion] || { labels: [], prices: [] };
-                    if (this.chart) this.chart.destroy();
-                    if (!d.labels.length) { this.chart = null; return; }
+                    if (_priceChart) _priceChart.destroy();
+                    if (!d.labels.length) { _priceChart = null; return; }
                     const pointRadius = d.labels.length <= 2 ? 6 : 3;
-                    this.chart = new Chart(canvas.getContext('2d'), {
+                    const ctx = canvas.getContext('2d'); if (!ctx) return; _priceChart = new Chart(ctx, {
                         type: 'line',
                         data: {
                             labels: d.labels,
