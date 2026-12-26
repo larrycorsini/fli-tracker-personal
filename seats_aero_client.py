@@ -113,8 +113,13 @@ def _save_usage(data: dict[str, Any]) -> None:
     atomic_write_json(str(USAGE_PATH), data)
 
 
+_auth_failed = False
+
+
 def begin_run() -> None:
     """Reset per-run call counter (daily counter persists until UTC midnight)."""
+    global _auth_failed
+    _auth_failed = False
     usage = _load_usage()
     usage["run_count"] = 0
     _save_usage(usage)
@@ -132,6 +137,8 @@ def get_usage_summary() -> dict[str, int]:
 
 
 def _can_make_call() -> bool:
+    if _auth_failed:
+        return False
     usage = _load_usage()
     if usage["daily_count"] >= _daily_budget():
         log.warning(
@@ -253,6 +260,12 @@ def cached_search(
             response.raise_for_status()
             payload = response.json()
     except httpx.HTTPError as exc:
+        if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401, 403):
+            global _auth_failed
+            _auth_failed = True
+            log.warning(
+                "seats.aero auth rejected (%s) — skipping rest of run", exc.response.status_code
+            )
         log.warning("seats.aero cached search failed %s→%s: %s", origin, dest, exc)
         return []
     except (json.JSONDecodeError, ValueError) as exc:
@@ -304,6 +317,12 @@ def cached_search_destination(
             response.raise_for_status()
             payload = response.json()
     except httpx.HTTPError as exc:
+        if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401, 403):
+            global _auth_failed
+            _auth_failed = True
+            log.warning(
+                "seats.aero auth rejected (%s) — skipping rest of run", exc.response.status_code
+            )
         log.warning("seats.aero cached search failed →%s: %s", dest, exc)
         return []
     except (json.JSONDecodeError, ValueError) as exc:
