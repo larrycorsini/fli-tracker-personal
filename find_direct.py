@@ -11,6 +11,7 @@ import argparse
 import json
 import logging
 import os
+import random
 import time
 from datetime import datetime, timedelta
 from threading import Lock
@@ -136,6 +137,8 @@ def restore_prior_region_if_empty(
     kept = current_flights(prior_results.get(region_name, []), today=today)
     if not kept:
         return
+    for flight in kept:
+        flight["stale"] = True
     all_results[region_name] = kept
     log.info("%s: empty search — keeping %d prior current fares", region_name, len(kept))
 
@@ -244,7 +247,7 @@ def _search_dates_route(
                         dest,
                         exc,
                     )
-                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1) + random.uniform(0, 2))
                 else:
                     raise exc
 
@@ -428,7 +431,7 @@ def _search_pair(
                         ret_date_str,
                         exc,
                     )
-                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1) + random.uniform(0, 2))
                 else:
                     raise exc
 
@@ -461,6 +464,8 @@ def _search_pair(
                     "ret_arr": flight["return"]["legs"][-1]["arrival_time"],
                     "url": flight.get("booking_url") or "",
                     "adults": adults,
+                    "searched_at": datetime.now().isoformat(timespec="seconds"),
+                    "stale": False,
                 }
             )
 

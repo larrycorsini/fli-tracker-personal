@@ -521,7 +521,7 @@ def get_footer(nav_links: list[tuple[str, str]] | None = None) -> list[str]:
         "                <p class='text-gray-400 text-sm'>Generated automatically. Updated every morning at 6 AM.</p>",
         "            </div>",
         f"            <div class='text-sm flex flex-wrap justify-center gap-4'>{links_html}</div>",
-        "            <div class='text-sm text-gray-600'>&copy; 2026 Fli-Tracker</div>",
+        f"            <div class='text-sm text-gray-600'>&copy; {datetime.now().year} Fli-Tracker</div>",
         "        </div>",
         "    </footer>",
         "    <script>",
@@ -1905,7 +1905,7 @@ def main() -> None:
         render_premium_deals_report(last_updated, last_updated_at)
         return
 
-    has_priced = any(priced_flights(flights) for flights in all_results.values())
+    has_priced = any(priced_flights(drop_expired_flights(flights)) for flights in all_results.values())
     if not has_priced:
         render_premium_deals_report(last_updated, last_updated_at)
         if _existing_flights_json_has_data():

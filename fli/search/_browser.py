@@ -18,6 +18,7 @@ import atexit
 import json
 import logging
 import os
+import pathlib
 import shutil
 import socket
 import subprocess
@@ -58,6 +59,30 @@ _CHROME_CANDIDATES = (
 
 _lock = threading.Lock()
 _session: _ChromeSession | None = None
+
+
+class _locked:
+    """Chrome lock with a deadline so one slow search cannot queue forever."""
+
+    def __enter__(self):
+        if not _lock.acquire(timeout=180):
+            raise SearchClientError("Chrome search queue timed out after 180s")
+        return self
+
+    def __exit__(self, *exc):
+        _lock.release()
+        return False
+
+
+def _invalidate_session() -> None:
+    """Drop the shared Chrome session after a failure; next call restarts it."""
+    global _session
+    if _session is not None:
+        try:
+            _session.close()
+        except Exception:  # noqa: BLE001
+            pass
+        _session = None
 
 
 def browser_fallback_enabled() -> bool:
@@ -114,9 +139,13 @@ def shopping_payload(
     """
     _require_browser()
     spec = _search_spec(filters, currency=currency, language=language, country=country)
-    with _lock:
+    with _locked():
         session = _get_session()
-        body = session.shop(spec)
+        try:
+            body = session.shop(spec)
+        except Exception:
+            _invalidate_session()
+            raise
     return _decode_shopping(body)
 
 
@@ -140,9 +169,13 @@ def calendar_rows(
     spec["to_date"] = filters.to_date
     if filters.trip_type == TripType.ROUND_TRIP:
         spec["duration"] = _round_trip_days(filters)
-    with _lock:
+    with _locked():
         session = _get_session()
-        priced = session.calendar(spec)
+        try:
+            priced = session.calendar(spec)
+        except Exception:
+            _invalidate_session()
+            raise
     rows: list[Any] = []
     duration = _round_trip_days(filters) if filters.trip_type == TripType.ROUND_TRIP else None
     for day, price in priced:
@@ -351,6 +384,7 @@ class _ChromeSession:
         self._msg_id = 0
         self._events: list[dict[str, Any]] = []
         self._port = 0
+        self._owned_display: str | None = None
 
     def alive(self) -> bool:
         return self._proc is not None and self._proc.poll() is None and self._sock is not None
@@ -423,6 +457,9 @@ class _ChromeSession:
             except subprocess.TimeoutExpired:
                 self._xvfb.kill()
         self._xvfb = None
+        if self._owned_display and os.environ.get("DISPLAY") == self._owned_display:
+            del os.environ["DISPLAY"]
+        self._owned_display = None
         if self._profile is not None:
             try:
                 self._profile.cleanup()
@@ -838,10 +875,18 @@ class _ChromeSession:
             raise SearchClientError("Chrome debugging connection is closed.")
         self._msg_id += 1
         msg_id = self._msg_id
-        self._sock.send(json.dumps({"id": msg_id, "method": method, "params": params or {}}))
+        try:
+            self._sock.send(json.dumps({"id": msg_id, "method": method, "params": params or {}}))
+        except Exception as exc:  # noqa: BLE001 — dead socket = transport failure
+            raise SearchClientError(f"Chrome DevTools send failed: {exc}") from exc
         deadline = time.time() + timeout
         while time.time() < deadline:
-            raw = self._sock.recv(timeout=max(0.1, deadline - time.time()))
+            try:
+                raw = self._sock.recv(timeout=max(0.1, deadline - time.time()))
+            except TimeoutError:
+                continue
+            except Exception as exc:  # noqa: BLE001
+                raise SearchClientError(f"Chrome DevTools recv failed: {exc}") from exc
             data = json.loads(raw)
             if data.get("id") == msg_id:
                 if "error" in data:
@@ -874,7 +919,14 @@ class _ChromeSession:
             stderr=subprocess.DEVNULL,
         )
         os.environ["DISPLAY"] = display
-        time.sleep(0.3)
+        self._owned_display = display
+        # Poll until Xvfb accepts connections instead of a fixed sleep.
+        for _ in range(50):
+            if self._xvfb.poll() is not None:
+                raise SearchClientError("Xvfb exited before Chrome could start")
+            if pathlib.Path(f"/tmp/.X11-unix/X{display[1:]}").exists():
+                break
+            time.sleep(0.1)
 
 
 def _is_rejection(body: str) -> bool:

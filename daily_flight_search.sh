@@ -59,7 +59,7 @@ if ! mkdir "$LOCK_DIR" 2>/dev/null; then
   fi
 fi
 echo $$ >"$LOCK_DIR/pid"
-trap 'rm -rf "$LOCK_DIR" 2>/dev/null' EXIT
+trap '[[ "$(cat "$LOCK_DIR/pid" 2>/dev/null)" == "$$" ]] && rm -rf "$LOCK_DIR" 2>/dev/null' EXIT
 
 # Rotate the log when it passes ~5 MB so it cannot grow forever.
 if [[ -f "$LOG_FILE" ]] && [[ $(stat -f%z "$LOG_FILE" 2>/dev/null || echo 0) -gt 5242880 ]]; then
@@ -112,6 +112,11 @@ deploy_public_via_git() {
   return 0
 }
 
+if ! git pull --rebase personal main; then
+  echo "ERROR: git pull --rebase personal main failed — resolve divergence manually"
+  exit 1
+fi
+
 SEARCH_OK=0
 "$UV" run python find_direct.py --force && SEARCH_OK=1 || echo "ERROR: find_direct.py failed"
 
@@ -120,12 +125,17 @@ if [[ "$SEARCH_OK" -eq 1 ]]; then
   "$UV" run python find_deals.py || echo "WARN: find_deals.py failed (non-fatal)"
   DEALS_ELAPSED=$(( $(date +%s) - DEALS_START ))
   echo "INFO: find_deals.py finished in ${DEALS_ELAPSED}s"
-  "$UV" run python alert.py || echo "WARN: alert.py failed (non-fatal)"
   "$UV" run python generate_flight_report.py || {
     echo "ERROR: generate_flight_report.py failed"
     exit 1
   }
-  deploy_public_via_git || echo "ERROR: Git deploy failed (search and report succeeded)"
+  if ! deploy_public_via_git; then
+    echo "ERROR: Git deploy failed (search and report succeeded)"
+    exit 1
+  fi
+  # Alert only after the site is live, so links never point at stale data
+  # and dedupe state is not burned on a failed deploy.
+  "$UV" run python alert.py || echo "WARN: alert.py failed (non-fatal)"
 else
   echo "ERROR: Skipping report generation and deploy due to search failure"
   exit 1

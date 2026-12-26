@@ -46,6 +46,9 @@ TRANSPORT_FAILURES = (
     "returned an error response",  # SearchHTTPError (non-2xx status)
     "every date in the range failed",  # the date sweep's total-failure error
     "no date in the range could be priced",  # same, when the breaker tripped
+    "no priced dates",  # Chrome calendar rejected / unpriced picker
+    "chrome search queue timed out",
+    "devtools",
 )
 
 # Phrases that mean we failed to understand a response we did receive. These

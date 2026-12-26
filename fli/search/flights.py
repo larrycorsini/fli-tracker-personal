@@ -492,7 +492,10 @@ class SearchFlights:
                 airline_code=last_leg.airline.name.removeprefix("_"),
                 flight_number=last_leg.flight_number,
                 leg_index=1,
-                price_cents=round(last.price * 100),
+                price_cents=round(
+                    last.price
+                    * (1 if (last.currency or currency or "USD") in {"JPY", "KRW", "VND", "CLP"} else 100)
+                ),
                 currency=last.currency or currency or "USD",
             )
 
