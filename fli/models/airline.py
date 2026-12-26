@@ -1120,6 +1120,7 @@ AIRLINE_NAMES: dict[str, str] = {
     "ONEWORLD": "Oneworld",
     "SKYTEAM": "SkyTeam",
     "STAR_ALLIANCE": "Star Alliance",
+    "UNKNOWN": "Unknown Airline",
 }
 
 Airline = Enum("Airline", AIRLINE_NAMES)

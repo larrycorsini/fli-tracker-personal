@@ -81,7 +81,7 @@ def parse_flight_row(row: list) -> FlightResult:
 
 def _parse_leg(fl: list) -> FlightLeg:
     airline_info = fl[22] or []
-    airline = _safe_airline(safe_get(airline_info, 0))
+    airline = _safe_airline(safe_get(airline_info, 0)) or Airline.UNKNOWN
     flight_number = as_str(safe_get(airline_info, 1)) or ""
     op_code = safe_get(airline_info, 2)
     operating_airline = _safe_airline(op_code) if op_code else None
