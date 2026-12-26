@@ -118,7 +118,7 @@ jobs:
             sleep 30
 
             set +e
-            timeout --signal=INT --kill-after=60s 20m uv run pytest tests/ -m live --live --last-failed -vv \
+            timeout --signal=INT --kill-after=60s 20m uv run pytest tests/ -m live --live --last-failed --last-failed-no-failures none -vv \
               --junitxml="live-junit-$((attempt + 1)).xml"
             retry_status=$?
             set -e
