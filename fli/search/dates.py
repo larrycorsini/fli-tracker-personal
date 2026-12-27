@@ -569,6 +569,8 @@ class SearchDates:
         }
         searcher = SearchFlights()
         results: list[DatePrice] = []
+        failures = 0
+        last_exc: Exception | None = None
         for day in days:
             segments = []
             for index, segment in enumerate(filters.flight_segments):
@@ -585,6 +587,8 @@ class SearchDates:
                     country=country,
                 )
             except Exception as exc:  # noqa: BLE001 — one date must not sink the sample
+                failures += 1
+                last_exc = exc
                 logger.warning("Sampled pricing %s failed: %s", day.date(), exc)
                 continue
             prices = []
@@ -598,6 +602,17 @@ class SearchDates:
                 results.append(DatePrice(date=date, price=min(prices), currency=currency))
                 if len(results) >= 4:
                     break
+        if not results and days and failures == len(days):
+            # Every sampled date was rejected (e.g. Google error 13):
+            # that is a dead transport, not "no flights". Raise so
+            # callers and live tests see a transport failure, matching
+            # _collect and search()'s documented contract. A sample
+            # where searches succeed but price nothing still returns
+            # None below.
+            raise SearchClientError(
+                f"Sampled date search failed on all {failures} sampled "
+                f"dates; last error: {last_exc}"
+            ) from last_exc
         return results or None
 
     def _days_in(self, filters: DateSearchFilters) -> list[datetime]:
