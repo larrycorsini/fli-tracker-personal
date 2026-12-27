@@ -90,8 +90,8 @@ def deal_sort_key(deal: dict) -> tuple[int, float]:
     return (_premium_deal_rank_tier(deal), _premium_deal_sort_value(deal))
 
 
-ALPINE_CORE = "https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
-ALPINE_COLLAPSE = "https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.9/dist/cdn.min.js"
+ALPINE_CORE = "/vendor/alpine.min.js"
+ALPINE_COLLAPSE = "/vendor/alpine-collapse.min.js"
 
 
 def _parse_datetime(dt_str: str) -> datetime | None:
