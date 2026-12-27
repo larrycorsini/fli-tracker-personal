@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fli-tracker-assets-v3';
+const CACHE_NAME = 'fli-tracker-assets-v4';
 const urlsToCache = [
   '/manifest.json',
   '/apple-touch-icon.png'
