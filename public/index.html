@@ -271,7 +271,7 @@
             <p class='text-sm font-bold tracking-[3px] text-gray-500 uppercase mb-4'>Weekend Escapes &amp; Global Travel</p>
             <h1 class='page-header text-left'>Track your next adventure.</h1>
             <p class='hero-text'>Daily curated fares from SLC and PVU across every tracked region. Points values optimized for Chase Sapphire Preferred.</p>
-            <p class='text-sm text-gray-500 mb-6' x-data x-text="fliLastUpdatedLabel(window.__FLI_META) || 'Last updated: Sat, Dec 26, 2026 at 06:54 AM MST'"></p>
+            <p class='text-sm text-gray-500 mb-6' x-data x-text="fliLastUpdatedLabel(window.__FLI_META) || 'Last updated: Sun, Dec 27, 2026 at 06:55 AM MST'"></p>
             <div class='hero-cta-group'>
                 <a href='#premium-deals' class='dt-btn-primary focus-ring'>Premium deals</a>
                 <a href='#flights' class='dt-btn-outline focus-ring'>Economy regions</a>
@@ -434,7 +434,7 @@
                 ],
                 get filteredDeals() {
                     return this.allDeals.filter((deal) => {
-                        if (this.cashOnly && !deal.hasCashPrice) return false;
+                        if (this.cashOnly && this.paymentFilter === 'cash' && !deal.hasCashPrice) return false;
                         if (this.domesticOnly && !deal.isDomestic) return false;
                         if (this.maxOneStop && deal.stops !== null && deal.stops !== undefined && deal.stops > 1) {
                             return false;
@@ -448,7 +448,7 @@
                     });
                 },
                 get filtersActive() {
-                    return this.cashOnly || this.domesticOnly || this.maxOneStop || this.maxPrice !== null || this.paymentFilter !== 'cash';
+                    return !this.cashOnly || this.domesticOnly || this.maxOneStop || this.maxPrice !== null || this.paymentFilter !== 'cash';
                 },
                 setMaxPrice(value) {
                     this.maxPrice = value;
