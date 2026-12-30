@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "Tue, Dec 29, 2026 at 08:02 AM MST",
-  "lastUpdatedAt": "2026-12-29T15:02:47.023308+00:00",
+  "lastUpdated": "Wed, Dec 30, 2026 at 08:21 AM MST",
+  "lastUpdatedAt": "2026-12-30T15:21:02.715158+00:00",
   "origins": [
     "SLC",
     "PVU"
@@ -463,6 +463,30 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20FRA%20on%202027-01-31%20through%202027-02-14"
     },
     {
+      "destination": "Mexico City",
+      "airport": "MEX",
+      "regionLabel": "Mexico & Caribbean",
+      "origin": "SLC",
+      "cabin": "Premium Economy",
+      "price": 1059,
+      "points": 84720,
+      "paymentType": "both",
+      "valueScore": "cash",
+      "hasCashPrice": true,
+      "isRoundTrip": true,
+      "tripDuration": 5,
+      "outDate": "2027-01-07",
+      "retDate": "2027-01-12",
+      "outDateFmt": "Thu, Jan 07",
+      "retDateFmt": "Tue, Jan 12",
+      "airline": "Delta Air Lines",
+      "duration": 656,
+      "stops": 1,
+      "isDomestic": false,
+      "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAxLTA3Ih8KA1NMQxIKMjAyNy0wMS0wNxoDTUVYKgJETDIDNjI4agcIARIDU0xDcgcIARIDTUVYGmASCjIwMjctMDEtMTIiHwoDTUVYEgoyMDI3LTAxLTEyGgNHREwqAkFNMgMyMzAiHwoDR0RMEgoyMDI3LTAxLTEyGgNTTEMqAkFNMgM3OTJqBwgBEgNNRVhyBwgBEgNTTENAAUgCcAGCAQsI____________AZgBAQ",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20MEX%20on%202027-01-07%20through%202027-01-12"
+    },
+    {
       "destination": "Newark",
       "airport": "EWR",
       "regionLabel": "US East",
@@ -701,30 +725,6 @@
       "isDomestic": true,
       "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpAEgoyMDI3LTAzLTA0IiAKA1NMQxIKMjAyNy0wMy0wNBoDSE5MKgJBUzIEMTQ0OWoHCAESA1NMQ3IHCAESA0hOTBpiEgoyMDI3LTAzLTE4IiAKA0hOTBIKMjAyNy0wMy0xOBoDTEFYKgJVQTIEMTIyMSIgCgNMQVgSCjIwMjctMDMtMTgaA1NMQyoCVUEyBDUzMDdqBwgBEgNITkxyBwgBEgNTTENAAUgDcAGCAQsI____________AZgBAQ",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20HNL%20on%202027-03-04%20through%202027-03-18"
-    },
-    {
-      "destination": "New York",
-      "airport": "JFK",
-      "regionLabel": "US East",
-      "origin": "SLC",
-      "cabin": "Business",
-      "price": 1350,
-      "points": 108000,
-      "paymentType": "both",
-      "valueScore": "cash",
-      "hasCashPrice": true,
-      "isRoundTrip": true,
-      "tripDuration": 3,
-      "outDate": "2027-01-31",
-      "retDate": "2027-02-03",
-      "outDateFmt": "Sun, Jan 31",
-      "retDateFmt": "Wed, Feb 03",
-      "airline": "American Airlines",
-      "duration": 920,
-      "stops": 2,
-      "isDomestic": true,
-      "booking_url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpiEgoyMDI3LTAxLTMxIiAKA1NMQxIKMjAyNy0wMS0zMRoDREZXKgJBQTIEMjA2NiIgCgNERlcSCjIwMjctMDEtMzEaA0pGSyoCQUEyBDE2NTRqBwgBEgNTTENyBwgBEgNKRksaYhIKMjAyNy0wMi0wMyIgCgNKRksSCjIwMjctMDItMDMaA0RGVyoCQUEyBDMwNjciIAoDREZXEgoyMDI3LTAyLTAzGgNTTEMqAkFBMgQxNjY0agcIARIDSkZLcgcIARIDU0xDQAFIAXABggELCP___________wGYAQE",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20from%20SLC%20to%20JFK%20on%202027-01-31%20through%202027-02-03"
     }
   ]
 }
