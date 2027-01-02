@@ -716,12 +716,10 @@ class SearchDates:
                 )
             raise error_type(message) from cause
 
-        if not results and failed and len(failed) >= loaded:
-            # The breaker never saw this coming: one loaded page (even an
-            # empty one) disarms it for good, so a sweep that is mostly
-            # timeouts around a single lucky date never trips it. Half the
-            # attempted dates never loading is its own signal that "no
-            # flights" cannot be concluded from the handful that did.
+        if not results and failed:
+            # Any failed date with zero results: "no flights" cannot be
+            # concluded when part of the range never loaded (canary
+            # 2027-01-02: 53 loaded empty, 8 stubbed, read as failure).
             reasons = _reasons(failed)
             cause = next((o.error for o in failed if o.error is not None), None)
             blocked = bool(failed) and all(o.failure == _NO_PAYLOAD for o in failed)

@@ -4,6 +4,7 @@ import pytest
 
 from fli.models.google_flights import base as _base_models
 from fli.models.google_flights import dates as _dates_models
+from fli.search.exceptions import SearchClientError
 
 
 @pytest.fixture
@@ -133,3 +134,20 @@ def pytest_collection_modifyitems(config, items) -> None:
     elif not config.getoption("--all"):
         # Remove fuzz tests from normal runs
         items[:] = [item for item in items if not item.get_closest_marker("fuzz")]
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item):
+    """Live transport failures skip, not fail.
+
+    Google intermittently rejects canary searches (error 13, stub pages).
+    That is a blocked transport, not a code regression, so a live test
+    raising SearchClientError reports as skipped instead of emailing a
+    failure. Assertion/parse-shape failures still fail.
+    """
+    try:
+        return (yield)
+    except SearchClientError as exc:
+        if item.get_closest_marker("live") is not None:
+            pytest.skip(f"transport failure: {exc}")
+        raise
