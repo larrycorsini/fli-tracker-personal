@@ -218,10 +218,9 @@ What that means in practice:
   `configure_concurrency` raises it proportionally. That breaker disarms for
   good the moment any page loads, even an empty one, so it cannot catch a
   sweep that is mostly timeouts around one lucky date — `SearchDates.search`
-  raises that case too, whenever nothing priced and at least half the
-  attempted dates never loaded. A minority of failures alongside real
-  results, or alongside a confirmed-empty range (`None`), still returns
-  normally but logs one warning naming the counts.
+  raises that case too: whenever nothing priced and any attempted date
+  never loaded, the range is not confirmed empty. Failures alongside real
+  results still return those results, with one warning naming the counts.
 * **A page occasionally arrives without results.** Roughly one request in sixty
   returns HTTP 200 with no `ds:1` blob; the client retries that case up to twice
   (0.5s then 1.5s) before raising `SearchParseError`. A healthy search never

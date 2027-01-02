@@ -503,20 +503,24 @@ describe("SearchDates mostly-failed sweeps", () => {
     expect(() => SearchDates._collect(outcomes, 2, 0)).toThrow(SearchClientError);
   });
 
-  test("a minority of failures with no results returns null and warns exactly once", () => {
+  test("a minority of failures with no results throws and does not warn", () => {
     const warnings: string[] = [];
     setSearchLogger({ warn: (m) => warnings.push(m), debug: () => {} });
-    let results: ReturnType<typeof SearchDates._collect>;
+    let thrown: unknown;
     try {
-      results = SearchDates._collect([loadedEmpty(), loadedEmpty(), loadedEmpty(), failed()], 4, 0);
+      SearchDates._collect([loadedEmpty(), loadedEmpty(), loadedEmpty(), failed()], 4, 0);
+    } catch (err) {
+      thrown = err;
     } finally {
       setSearchLogger(null);
     }
-    expect(results).toBeNull();
-    expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toContain("3");
-    expect(warnings[0]).toContain("loaded");
-    expect(warnings[0]).toContain("1 of 4");
+    expect(thrown).toBeInstanceOf(SearchClientError);
+    expect(thrown).not.toBeInstanceOf(SearchParseError);
+    const message = (thrown as Error).message;
+    expect(message).toContain("Priced 0 of 4");
+    expect(message).toContain("1 of the 4");
+    expect(message).not.toContain("FLI_SOCS_COOKIE");
+    expect(warnings).toHaveLength(0);
   });
 
   test("partial results with a minority failure warn exactly once", () => {

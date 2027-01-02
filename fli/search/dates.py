@@ -283,8 +283,8 @@ class SearchDates:
             ValueError: The range covers more than :data:`MAX_DATES_PER_SEARCH`
                 dates, which would cost one page fetch each.
             SearchClientError: Every date in the range failed to load, or
-                nothing priced because at least half the attempted dates
-                never loaded — see :meth:`_collect`.
+                nothing priced and at least one attempted date never
+                loaded — see :meth:`_collect`.
 
         Notes:
             Every date in the range costs its own search-page fetch — the page
@@ -398,10 +398,10 @@ class SearchDates:
     ) -> bool:
         """Warn once when an empty sweep may be Google's pricing gap, not a dead range.
 
-        ``_collect`` already turns "every attempted date failed" or a tripped
-        breaker into a raise, and a minority of load failures into its own
-        summary warning (see its docstring) — so this only has something to
-        add when nothing priced *and* not one attempted date failed to load.
+        ``_collect`` already raises whenever nothing priced and any
+        attempted date failed to load (see its docstring) — so this only
+        has something to add when nothing priced *and* not one attempted
+        date failed to load.
 
         That alone is not enough, though: a date whose page loaded and
         decoded rows that the caller's own airline/price/duration/window
@@ -650,17 +650,17 @@ class SearchDates:
 
         The breaker is not the only way a sweep can go quietly wrong, though:
         it disarms for good the instant any page loads, empty or not, so "1
-        loaded, 29 timeouts" sails straight past it — one date out of thirty
-        is not enough evidence that a route has no flights. When nothing
-        priced and at least half the attempted dates never loaded (``failed
-        >= loaded``), that is raised too. A page did load in that case, which
-        rules out an EU/EEA consent wall — those block every request alike —
-        so this path never adds the ``FLI_SOCS_COOKIE`` hint the branch above
-        does.
+        loaded, 29 timeouts" sails straight past it. Nor is a mostly-loaded
+        empty sweep proof of no flights: on 2027-01-02 the canary loaded 53
+        empty dates while 8 came back stubbed, and reading that as a
+        confirmed-empty range was wrong. So when nothing priced and *any*
+        attempted date never loaded, that is raised too. A page did load in
+        that case, which rules out an EU/EEA consent wall — those block
+        every request alike — so this path never adds the
+        ``FLI_SOCS_COOKIE`` hint the branch above does.
 
-        Short of either raise, a sweep that lost some dates but not enough to
-        doubt the rest still owes the caller exactly one line saying so,
-        whether or not it ends up with anything to return.
+        Short of either raise — prices in hand, some dates lost — the caller
+        still owes exactly one line saying the answer is incomplete.
 
         Args:
             outcomes: One entry per date in the range, in date order.
@@ -758,20 +758,6 @@ class SearchDates:
                 len(results),
                 total,
                 len(failed),
-            )
-        elif failed:
-            # No results, but too few dates failed to raise: most of the
-            # sweep loaded fine and simply found nothing. Still worth a line —
-            # otherwise a caller sees only `None`, indistinguishable from a
-            # sweep where every date loaded and truly had no flights.
-            logger.warning(
-                "Date sweep found no flights on the %d dates that loaded; %d of %d dates "
-                "failed to load, so treat this as provisional rather than a confirmed "
-                "empty range. Reasons: %s",
-                loaded,
-                len(failed),
-                len(attempted),
-                "; ".join(_reasons(failed)),
             )
         return results or None
 

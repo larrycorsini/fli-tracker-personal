@@ -34,7 +34,7 @@ from fli.models import (
 )
 from fli.models.google_flights.base import TripType
 from fli.search import dates as dates_module
-from fli.search.exceptions import SearchParseError
+from fli.search.exceptions import SearchClientError, SearchParseError
 from fli.search.flights import SPARSE_PASSENGER_MIX_WARNING, SearchFlights
 from tests.search._pages import as_search_page
 from tests.search.test_parse_flights_data import _leg, _row
@@ -529,14 +529,13 @@ class TestSparsePassengerMixWarningDatesUnit:
         assert len(_date_warnings(caplog)) == 1
         assert warned is True
 
-    def test_one_failed_plus_three_empty_with_child_warns_exactly_once_total(self, caplog):
-        """1 failed + 3 empty + child: exactly ONE warning overall, and it is #249's.
+    def test_one_failed_plus_three_empty_with_child_raises_without_sparse_warning(self, caplog):
+        """1 failed + 3 empty + child: ``_collect`` raises, no sparse warning.
 
-        Exercises ``_collect`` and ``_warn_if_sparse_passenger_mix`` together,
-        in the same order ``SearchDates.search`` calls them, so the "cannot
-        stack" contract between the two is pinned directly rather than only
-        inferred from a full network sweep (which would also carry
-        ``_price_one_date``'s own per-date failure warning and muddy the count).
+        A partial empty sweep is not a confirmed-empty range, so the raise
+        fires before ``_warn_if_sparse_passenger_mix`` ever runs in
+        ``SearchDates.search`` — the sparse-mix warning must not stack on
+        top of it.
         """
         outcomes = [
             dates_module._DateOutcome(rows_before_filters=0),
@@ -544,17 +543,12 @@ class TestSparsePassengerMixWarningDatesUnit:
             dates_module._DateOutcome(rows_before_filters=0),
             dates_module._DateOutcome(failure="SearchConnectionError: transient"),
         ]
-        with caplog.at_level(logging.WARNING, logger="fli.search.dates"):
-            result = dates_module.SearchDates._collect(outcomes, 4, skipped=0)
-            dates_module.SearchDates._warn_if_sparse_passenger_mix(
-                outcomes, result, PassengerInfo(adults=1, children=1)
-            )
-        assert result is None
-        warnings = _date_warnings(caplog)
-        assert len(warnings) == 1, f"expected exactly one warning, got {len(warnings)}"
-        # The one warning must be #249's minority-failure summary, not ours.
-        assert warnings[0].getMessage() != dates_module.SPARSE_PASSENGER_MIX_WARNING
-        assert "loaded" in warnings[0].getMessage()
+        with (
+            caplog.at_level(logging.WARNING, logger="fli.search.dates"),
+            pytest.raises(SearchClientError),
+        ):
+            dates_module.SearchDates._collect(outcomes, 4, skipped=0)
+        assert _date_warnings(caplog) == []
 
 
 class TestSparsePassengerMixWarningDatesIntegration:

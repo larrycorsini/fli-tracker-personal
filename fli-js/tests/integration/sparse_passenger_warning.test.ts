@@ -40,6 +40,7 @@ import {
   SPARSE_PASSENGER_MIX_WARNING as FLIGHTS_SPARSE_WARNING,
   SearchFlights,
 } from "../../src/search/flights.ts";
+import { SearchClientError } from "../../src/search/exceptions.ts";
 import { setSearchLogger } from "../../src/search/logging.ts";
 
 const ADULT_ONLY: PassengerInfo = {
@@ -530,10 +531,10 @@ describe("SearchDates._warnIfSparsePassengerMix (unit)", () => {
     expect(warned).toBe(true);
   });
 
-  test("1 failed + 3 empty + child: exactly one warning total, and it is the sweep's own", () => {
-    // Exercises `_collect` and `_warnIfSparsePassengerMix` together, in the
-    // same order `SearchDates.search` calls them, so the "cannot stack"
-    // contract between the two is pinned directly.
+  test("1 failed + 3 empty + child: _collect throws, no sparse warning", () => {
+    // A partial empty sweep is not a confirmed-empty range, so the throw
+    // fires before `_warnIfSparsePassengerMix` ever runs in
+    // `SearchDates.search` — the sparse-mix warning must not stack on it.
     const outcomes = [
       loadedEmptyRawZero(),
       loadedEmptyRawZero(),
@@ -542,17 +543,16 @@ describe("SearchDates._warnIfSparsePassengerMix (unit)", () => {
     ];
     const warnings: string[] = [];
     setSearchLogger({ warn: (m) => warnings.push(m), debug: () => {} });
-    let result: DatePrice[] | null;
+    let thrown: unknown;
     try {
-      result = SearchDates._collect(outcomes, 4, 0);
-      SearchDates._warnIfSparsePassengerMix(outcomes, result, WITH_CHILD);
+      SearchDates._collect(outcomes, 4, 0);
+    } catch (err) {
+      thrown = err;
     } finally {
       setSearchLogger(null);
     }
-    expect(result).toBeNull();
-    expect(warnings).toHaveLength(1);
-    expect(warnings[0]).not.toBe(DATES_SPARSE_WARNING);
-    expect(warnings[0]).toContain("loaded");
+    expect(thrown).toBeInstanceOf(SearchClientError);
+    expect(warnings).toHaveLength(0);
   });
 });
 

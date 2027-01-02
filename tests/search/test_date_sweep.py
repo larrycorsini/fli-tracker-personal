@@ -730,8 +730,9 @@ class TestSweepCircuitBreaker:
 
 class TestMostlyFailedSweepIsLoud:
     """The breaker cannot catch "1 loaded, 29 timeouts" — it disarms for good
-    the moment any page loads, empty or not. If nothing priced and at least
-    half the attempted dates never made it to a page, that is raised too.
+    the moment any page loads, empty or not. If nothing priced and any
+    attempted date never made it to a page, that is raised too: a partial
+    empty sweep is not a confirmed-empty range (canary 2027-01-02).
     """  # noqa: D205
 
     def _timeout(self) -> dates_module._DateOutcome:
@@ -765,21 +766,25 @@ class TestMostlyFailedSweepIsLoud:
         with pytest.raises(SearchClientError):
             dates_module.SearchDates._collect(outcomes, 2, skipped=0)
 
-    def test_minority_failures_with_no_results_return_none_and_warn_once(self, caplog):
+    def test_minority_failures_with_no_results_raise(self, caplog):
         outcomes = [
             dates_module._DateOutcome(),
             dates_module._DateOutcome(),
             dates_module._DateOutcome(),
             self._timeout(),
         ]
-        with caplog.at_level(logging.WARNING, logger="fli.search.dates"):
-            results = dates_module.SearchDates._collect(outcomes, 4, skipped=0)
-        assert results is None
-        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
-        assert len(warnings) == 1, f"expected exactly one warning, got {len(warnings)}"
-        message = warnings[0].getMessage()
-        assert "3" in message and "loaded" in message, message
-        assert "1 of 4" in message, message
+        with (
+            caplog.at_level(logging.WARNING, logger="fli.search.dates"),
+            pytest.raises(SearchClientError) as excinfo,
+        ):
+            dates_module.SearchDates._collect(outcomes, 4, skipped=0)
+        assert not isinstance(excinfo.value, SearchParseError)
+        message = str(excinfo.value)
+        assert "Priced 0 of 4" in message, message
+        assert "1 of the 4" in message, message
+        assert "FLI_SOCS_COOKIE" not in message, message
+        assert isinstance(excinfo.value.__cause__, SearchConnectionError)
+        assert not [r for r in caplog.records if r.levelno == logging.WARNING]
 
     def test_partial_results_with_a_minority_failure_warns_once(self, caplog):
         priced_a = dates_module.DatePrice(date=(FIRST_DAY,), price=100.0, currency="USD")

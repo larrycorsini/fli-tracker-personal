@@ -337,8 +337,8 @@ export class SearchDates {
    * @throws {SearchParseError} Every date came back without a payload —
    *   a consent or block page, not an empty route.
    * @throws {SearchClientError} Every date failed for some other reason,
-   *   or nothing priced because at least half the attempted dates never
-   *   loaded — see {@link SearchDates._collect}.
+   *   or nothing priced and at least one attempted date never loaded —
+   *   see {@link SearchDates._collect}.
    */
   async search(
     filters: DateSearchFilters,
@@ -407,10 +407,9 @@ export class SearchDates {
   /**
    * Warn once when an empty sweep may be Google's pricing gap, not a dead range.
    *
-   * `_collect` already turns "every attempted date failed" or a tripped
-   * breaker into a throw, and a minority of load failures into its own
-   * summary warning (see its docstring) — so this only has something to add
-   * when nothing priced *and* not one attempted date failed to load.
+   * `_collect` already throws whenever nothing priced and any attempted
+   * date failed to load (see its docstring) — so this only has something
+   * to add when nothing priced *and* not one attempted date failed.
    *
    * That alone is not enough, though: a date whose page loaded and decoded
    * rows that the caller's own airline/price/duration/window filter then
@@ -467,17 +466,17 @@ export class SearchDates {
    *
    * The breaker is not the only way a sweep can go quietly wrong, though:
    * it disarms for good the instant any page loads, empty or not, so "1
-   * loaded, 29 timeouts" sails straight past it — one date out of thirty
-   * is not enough evidence that a route has no flights. When nothing
-   * priced and at least half the attempted dates never loaded (`failed
-   * >= loaded`), that is raised too. A page did load in that case, which
-   * rules out an EU/EEA consent wall — those block every request alike —
-   * so this path never adds the `FLI_SOCS_COOKIE` hint the branch above
-   * does.
+   * loaded, 29 timeouts" sails straight past it. Nor is a mostly-loaded
+   * empty sweep proof of no flights: on 2027-01-02 the canary loaded 53
+   * empty dates while 8 came back stubbed, and reading that as a
+   * confirmed-empty range was wrong. So when nothing priced and *any*
+   * attempted date never loaded, that is thrown too. A page did load in
+   * that case, which rules out an EU/EEA consent wall — those block every
+   * request alike — so this path never adds the `FLI_SOCS_COOKIE` hint
+   * the branch above does.
    *
-   * Short of either throw, a sweep that lost some dates but not enough to
-   * doubt the rest still owes the caller exactly one line saying so,
-   * whether or not it ends up with anything to return.
+   * Short of either throw — prices in hand, some dates lost — the caller
+   * still owes exactly one line saying the answer is incomplete.
    *
    * Internal — underscore-prefixed rather than `private` so tests can
    * drive it with a fixed set of outcomes instead of racing the sweep's
@@ -538,12 +537,10 @@ export class SearchDates {
       throw new ErrorType(message, cause != null ? { cause } : undefined);
     }
 
-    if (results.length === 0 && failed.length > 0 && failed.length >= loaded) {
-      // The breaker never saw this coming: one loaded page (even an empty
-      // one) disarms it for good, so a sweep that is mostly timeouts
-      // around a single lucky date never trips it. Half the attempted
-      // dates never loading is its own signal that "no flights" cannot be
-      // concluded from the handful that did.
+    if (results.length === 0 && failed.length > 0) {
+      // Any failed date with zero results: "no flights" cannot be
+      // concluded when part of the range never loaded (canary
+      // 2027-01-02: 53 loaded empty, 8 stubbed, read as failure).
       const reasons = reasonsFor(failed);
       const cause = failed.find((o) => o.error != null)?.error;
       const blocked = failed.length > 0 && failed.every((o) => o.failure === NO_PAYLOAD);
@@ -575,17 +572,6 @@ export class SearchDates {
       getSearchLogger().warn(
         `Date sweep priced ${results.length} of ${total} dates: ${failed.length} failed ` +
           "to load. The prices below are real but incomplete.",
-      );
-    } else if (failed.length > 0) {
-      // No results, but too few dates failed to throw: most of the sweep
-      // loaded fine and simply found nothing. Still worth a line —
-      // otherwise a caller sees only `null`, indistinguishable from a
-      // sweep where every date loaded and truly had no flights.
-      const reasons = reasonsFor(failed);
-      getSearchLogger().warn(
-        `Date sweep found no flights on the ${loaded} dates that loaded; ${failed.length} ` +
-          `of ${attempted.length} dates failed to load, so treat this as provisional ` +
-          `rather than a confirmed empty range. Reasons: ${reasons.join("; ")}`,
       );
     }
     return results.length > 0 ? results : null;
