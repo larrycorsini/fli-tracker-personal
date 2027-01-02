@@ -36,11 +36,11 @@ import {
   type DatePrice,
   SearchDates,
 } from "../../src/search/dates.ts";
+import { SearchClientError } from "../../src/search/exceptions.ts";
 import {
   SPARSE_PASSENGER_MIX_WARNING as FLIGHTS_SPARSE_WARNING,
   SearchFlights,
 } from "../../src/search/flights.ts";
-import { SearchClientError } from "../../src/search/exceptions.ts";
 import { setSearchLogger } from "../../src/search/logging.ts";
 
 const ADULT_ONLY: PassengerInfo = {
