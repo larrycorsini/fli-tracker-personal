@@ -21,9 +21,14 @@ from fli.search.exceptions import SearchClientError
 def _search_or_skip(search, params):
     """Live date search; transport rejection (error 13) skips, not fails."""
     try:
-        return search.search(params)
+        results = search.search(params)
     except SearchClientError as exc:
         pytest.skip(f"transport failure: {exc}")
+    if not results:
+        # Degraded transport can also read as empty (canary 2027-01-02:
+        # SFO-JFK nonstop priced nothing). Structure tests need data.
+        pytest.skip("live search returned no results (degraded transport)")
+    return results
 
 
 @pytest.fixture
